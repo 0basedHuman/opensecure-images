@@ -6,11 +6,13 @@
       "role": "master",
       "depends_on": [],
       "objective": "Verify environment, GitHub identity and target; create repo if authorized; record proof.",
-      "state": "running",
+      "state": "blocked",
       "attempt": 1,
       "owner": "/root",
-      "evidence": [],
-      "reason": null,
+      "evidence": [
+        "docs/STATUS.md"
+      ],
+      "reason": "Connector identity 0basedHuman returned 404, no create action. gh auth login required.",
       "allowed_paths": [
         "docs/STATUS.md"
       ],
@@ -22,7 +24,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646133+00:00",
       "heartbeat_at": "2026-12-16T06:17:13.646133+00:00",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:21:58.951981+00:00",
       "history": [
         {
           "action": "claim",
@@ -30,6 +32,15 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:21:58.951981+00:00",
+          "owner": "/root",
+          "reason": "Connector identity 0basedHuman returned 404, no create action. gh auth login required.",
+          "evidence": [
+            "docs/STATUS.md"
+          ]
         }
       ]
     },
@@ -38,10 +49,14 @@
       "role": "research",
       "depends_on": [],
       "objective": "Survey catalogs and define shared opportunity research methodology; individual qualification tasks record per-family G00 evidence.",
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
       "owner": "/root/research",
-      "evidence": [],
+      "evidence": [
+        "7385c89",
+        "docs/research/opportunity-matrix.md",
+        "6646b3e integrated pytest 43 passed, 75 subtests"
+      ],
       "reason": null,
       "allowed_paths": [
         "research",
@@ -56,7 +71,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646379+00:00",
       "heartbeat_at": "2026-12-16T06:17:13.646379+00:00",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:21:58.951754+00:00",
       "history": [
         {
           "action": "claim",
@@ -64,6 +79,17 @@
           "owner": "/root/research",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:21:58.951754+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": [
+            "7385c89",
+            "docs/research/opportunity-matrix.md",
+            "6646b3e integrated pytest 43 passed, 75 subtests"
+          ]
         }
       ]
     },
@@ -72,10 +98,14 @@
       "role": "platform",
       "depends_on": [],
       "objective": "Implement catalog, locking, shared interfaces and build/reconcile CLI.",
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
       "owner": "/root/platform",
-      "evidence": [],
+      "evidence": [
+        "a4a20f4",
+        "tests/test_platform.py",
+        "6646b3e integrated pytest 43 passed, 75 subtests"
+      ],
       "reason": null,
       "allowed_paths": [
         "src/images",
@@ -93,7 +123,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646583+00:00",
       "heartbeat_at": "2026-12-16T06:17:13.646583+00:00",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:21:58.951561+00:00",
       "history": [
         {
           "action": "claim",
@@ -101,6 +131,17 @@
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:21:58.951561+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": [
+            "a4a20f4",
+            "tests/test_platform.py",
+            "6646b3e integrated pytest 43 passed, 75 subtests"
+          ]
         }
       ]
     },
@@ -109,10 +150,14 @@
       "role": "security",
       "depends_on": [],
       "objective": "Implement policy/scanner contracts, threat model and negative tests.",
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
       "owner": "/root/security",
-      "evidence": [],
+      "evidence": [
+        "0757ced",
+        "tests/test_security.py",
+        "6646b3e integrated pytest 43 passed, 75 subtests"
+      ],
       "reason": null,
       "allowed_paths": [
         "policies",
@@ -128,7 +173,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646716+00:00",
       "heartbeat_at": "2026-12-16T06:17:13.646716+00:00",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:21:58.951902+00:00",
       "history": [
         {
           "action": "claim",
@@ -136,6 +181,17 @@
           "owner": "/root/security",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:21:58.951902+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": [
+            "0757ced",
+            "tests/test_security.py",
+            "6646b3e integrated pytest 43 passed, 75 subtests"
+          ]
         }
       ]
     },
@@ -146,23 +202,34 @@
         "platform"
       ],
       "objective": "Implement reusable secure builders and package verification.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
+      "state": "running",
+      "attempt": 1,
+      "owner": "/root/platform",
       "evidence": [],
       "reason": null,
       "allowed_paths": [
-        "unassigned"
+        "src/images/buildkit.py",
+        "tests/test_buildkit.py",
+        "docs/adr/002-build.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "commands": "pytest; ruff check",
+      "base_commit": "6646b3e3f695899b80feff9de9d801cab7a06fc9",
+      "branch": "work/builders",
+      "worktree": ".worktrees/builders",
       "expected_output": "Implement reusable secure builders and package verification.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "started_at": "2026-12-16T06:21:58.952472+00:00",
+      "heartbeat_at": "2026-12-16T06:21:58.952472+00:00",
+      "finished_at": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:21:58.952472+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        }
+      ]
     },
     {
       "id": "coder",
@@ -917,12 +984,19 @@
       "expected_output": "Capture upstream inventory and scan evidence",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646870+00:00",
-      "heartbeat_at": "2026-12-16T06:17:13.646870+00:00",
+      "heartbeat_at": "2026-12-16T06:21:58.952128+00:00",
       "finished_at": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-16T06:17:13.646870+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-16T06:21:58.952128+00:00",
           "owner": "/root",
           "reason": null,
           "evidence": []
@@ -950,12 +1024,19 @@
       "expected_output": "Validate OCI copy and rollback offline",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646987+00:00",
-      "heartbeat_at": "2026-12-16T06:17:13.646987+00:00",
+      "heartbeat_at": "2026-12-16T06:21:58.952058+00:00",
       "finished_at": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-16T06:17:13.646987+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-16T06:21:58.952058+00:00",
           "owner": "/root",
           "reason": null,
           "evidence": []
@@ -984,6 +1065,81 @@
       "started_at": null,
       "heartbeat_at": null,
       "finished_at": null
+    },
+    {
+      "id": "qa-harness",
+      "role": "qa",
+      "objective": "Digest-pinned workspace validation harness and negative cases",
+      "depends_on": [
+        "platform",
+        "security"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Digest-pinned workspace validation harness and negative cases",
+      "gates": "V4 sections 6,8,9,12 as applicable",
+      "finished_at": null,
+      "owner": "/root/research",
+      "started_at": "2026-12-16T06:21:58.952201+00:00",
+      "heartbeat_at": "2026-12-16T06:21:58.952201+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:21:58.952201+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "tests/e2e",
+        "tests/test_workspace.py",
+        "examples/coder"
+      ],
+      "commands": "pytest; ruff check",
+      "base_commit": "6646b3e3f695899b80feff9de9d801cab7a06fc9",
+      "branch": "work/qa-harness",
+      "worktree": ".worktrees/qa-harness"
+    },
+    {
+      "id": "validation",
+      "role": "release",
+      "objective": "Read-only CI, scheduled discovery and safe empty-catalog handling",
+      "depends_on": [
+        "platform",
+        "security"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Read-only CI, scheduled discovery and safe empty-catalog handling",
+      "gates": "V4 sections 6,8,9,12 as applicable",
+      "finished_at": null,
+      "owner": "/root/security",
+      "started_at": "2026-12-16T06:21:58.952343+00:00",
+      "heartbeat_at": "2026-12-16T06:21:58.952343+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:21:58.952343+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        ".github",
+        "tools/maintenance.py",
+        "tests/test_maintenance.py",
+        "docs/runbooks"
+      ],
+      "commands": "pytest; ruff check",
+      "base_commit": "6646b3e3f695899b80feff9de9d801cab7a06fc9",
+      "branch": "work/validation",
+      "worktree": ".worktrees/validation"
     }
   ]
 }
