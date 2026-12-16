@@ -6,7 +6,7 @@ from tools.swarm_ledger import ready, transition, validate
 
 class LedgerTests(unittest.TestCase):
     def setUp(self):
-        self.data=json.loads((Path(__file__).resolve().parents[1]/'docs/swarm-tasks.json').read_text())
+        self.data=json.loads((Path(__file__).resolve().parent/'initial-ledger.json').read_text())
     def test_initial(self):
         self.assertEqual({t['id'] for t in ready(self.data)},{'bootstrap','research','platform','security'})
     def test_dependency_gate(self):
