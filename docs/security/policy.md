@@ -44,3 +44,7 @@ Required operating controls below remain unverified until exercised and reviewed
 | Reports to catalog, injected markup or misleading claims | Schema validate, escape output, reject stale evidence and unsupported claims | Misclassified input | Docs |
 
 Reference formats and controls consulted December 16 UTC, 2026 include [Grype JSON](https://oss.anchore.com/docs/guides/vulnerability/json/), [Trivy image options](https://trivy.dev/docs/latest/references/configuration/cli/trivy_image/) and [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use).
+
+## Consumer readback
+
+The proposed identity is the designated repository's promote.yml at refs/heads/main with GitHub Actions OIDC. No signer or release workflow is active. The [Sigstore verification guide](https://docs.sigstore.dev/cosign/verifying/verify/) describes the exact identity and issuer checks. With a reviewed platform digest, pinned Cosign and Crane binaries, a clean ephemeral home, no ambient credentials and a bounded disk quota, run `python3 -m tools.consumer FAMILY DIGEST ARCH`. This checks the signature then downloads and hashes the complete platform layout. An index requires separate verification. The tool never publishes or modifies aliases. Successful output is insufficient for A11 without independent public evidence retrieval and attestation verification.

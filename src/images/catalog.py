@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -137,6 +138,12 @@ def digest(data):
     )
 
 
+def require_stable(tag):
+    Schema(TAG).validate(tag)
+    if not re.fullmatch(r"v?(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2}", tag):
+        raise ValueError("unsupported stable version")
+
+
 @dataclass(frozen=True)
 class Variant:
     intent: dict
@@ -160,6 +167,8 @@ class Variant:
             and self.lock["version"] != "snapshot-" + self.lock["source"]
         ):
             raise ValueError("wrong snapshot")
+        if self.intent["selection"] == "stable-release":
+            require_stable(self.lock["version"])
         if any(
             self.intent[k] != self.lock[k]["reference"]
             for k in ("base", "upstream", "toolchain")

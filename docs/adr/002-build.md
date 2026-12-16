@@ -50,3 +50,16 @@ Run uv run --locked pytest tests/test_buildkit.py for the fixture suite.
 The socket and buildctl are simulated. Live builder compatibility,
 package installation, isolation, runtime and reproducibility remain
 unverified until an eligible family runs on an authorized builder.
+
+## Prebuild decision
+
+The builder requires a second independently authenticated canonical digest for
+`research/<variant-id>-<architecture>.json`. The record binds variant ID,
+architecture, lock digest, exact upstream platform reference, an explicit
+no-equivalent determination and the survey timestamp. The default survey
+freshness limit is 30 days, chosen for this implementation. Refresh sooner
+on material upstream changes. Review the underlying nine evidence objects
+listed in `src/images/opportunity.py` before approving the digest. The code
+checks identifiers and digest syntax. It cannot establish legal rights,
+verify underlying evidence or authorize itself. No production decision or
+approved digest has been supplied. See the fixture in tests/test_buildkit.py.

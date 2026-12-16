@@ -1,5 +1,6 @@
 import hashlib
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -45,7 +46,33 @@ def job(setup, monkeypatch):
     stage = b.Stage("build", "amd64", b.digest(lock), v, None)
     socket = root / "builder.sock"
     monkeypatch.setattr(Path, "is_socket", lambda path: path == socket)
-    return b.BuildKit(stage.lock_hash, cache, root / "result", socket, 1), stage
+    decision = {
+        "variant": key,
+        "arch": "amd64",
+        "lock": stage.lock_hash,
+        "baseline": stage.reference("upstream"),
+        "surveyed": datetime.now(timezone.utc).isoformat(),
+        "equivalent": False,
+        "evidence": {
+            k: checksum(k.encode())
+            for k in (
+                "need",
+                "gap",
+                "improvement",
+                "rights",
+                "cost",
+                "contribution",
+                "survey",
+                "inventory",
+                "runtime",
+            )
+        },
+    }
+    Path("research").mkdir()
+    Path("research/fixture-cpu-amd64.json").write_text(json.dumps(decision))
+    return b.BuildKit(
+        stage.lock_hash, cache, root / "result", socket, 1, b.digest(decision)
+    ), stage
 
 
 def fake_build(args, **kwargs):
@@ -156,3 +183,30 @@ def test_missing_builder(job, monkeypatch):
     monkeypatch.setattr(Path, "is_socket", lambda _: False)
     with pytest.raises(ValueError, match="missing builder"):
         job[0](job[1])
+
+
+@pytest.mark.parametrize(
+    "problem", ["equivalent", "stale", "digest", "rights", "unreviewed", "prerelease"]
+)
+def test_opportunity(job, problem):
+    builder, stage = job
+    path = Path("research/fixture-cpu-amd64.json")
+    data = json.loads(path.read_text())
+    if problem == "equivalent":
+        data["equivalent"] = True
+    if problem == "stale":
+        data["surveyed"] = (datetime.now(timezone.utc) - timedelta(days=31)).isoformat()
+    if problem == "digest":
+        data["baseline"] = "quay.io/fixture/app@" + checksum(b"other")
+    if problem == "rights":
+        del data["evidence"]["rights"]
+    if problem == "prerelease":
+        stage.variant.lock["version"] = "v0.9.0-rc.3"
+        with pytest.raises(ValueError, match="unsupported stable"):
+            builder(stage)
+        return
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError):
+        b.qualify(
+            stage, checksum(b"wrong") if problem == "unreviewed" else b.digest(data)
+        )

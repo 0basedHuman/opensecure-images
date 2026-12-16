@@ -13,6 +13,7 @@ from tools.transport import verify
 from .adapters import Stage
 from .catalog import DIGEST, LOCK, MANIFEST, Schema, digest, many, read, record, string
 from .discovery import context_hash
+from .opportunity import qualify
 
 # Each step is an explicitly reviewed shell command. No Dockerfile instructions,
 # multiline escapes, generated shell substitutions or remote frontend directives.
@@ -79,6 +80,7 @@ class BuildKit:
     output: Path
     socket: Path
     epoch: int
+    reviewed_opportunity: str
 
     def __call__(self, stage: Stage):
         variant = stage.variant
@@ -101,6 +103,7 @@ class BuildKit:
             or self.epoch < 0
         ):
             raise ValueError("unreviewed or ineligible inputs")
+        qualify(stage, self.reviewed_opportunity)
         recipe = read(Path("images") / key / "build.json")
         dockerfile = render(stage, recipe)
         if context_hash(key) != lock["context"]:

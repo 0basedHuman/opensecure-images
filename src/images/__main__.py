@@ -9,7 +9,7 @@ from jsonschema import ValidationError
 
 from .adapters import dispatch
 from .catalog import DIGEST, Schema, digest, load, read
-from .discovery import context_hash, reconcile, require_stable, resolve
+from .discovery import context_hash, reconcile, resolve
 
 ALL = ("validate", "discover", "report", "plan")
 SINGLE = ("resolve", "build", "test", "scan", "rescan", "compare", "verify", "promote")
@@ -98,8 +98,6 @@ def execute(args, v):
         }
     context = context_hash(data["id"])
     lock = v.checked(context)
-    if data["selection"] == "stable-release":
-        require_stable(lock["version"])
     if cmd == "validate":
         return "locked"
     if cmd == "plan":

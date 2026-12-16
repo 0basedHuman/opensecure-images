@@ -3,14 +3,13 @@
 import hashlib
 import json
 import os
-import re
 import subprocess
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib import error, request
 
-from .catalog import DIGEST, LOCK, TAG, Schema, Variant, digest, unique
+from .catalog import DIGEST, LOCK, Schema, Variant, digest, require_stable, unique
 
 
 def context_hash(key):
@@ -89,12 +88,6 @@ def resolve_image(ref, arches):
             raise ValueError("wrong image platform")
         platforms.append({"arch": arch, "digest": sha})
     return {"reference": ref, "index": index, "platforms": platforms}
-
-
-def require_stable(tag):
-    Schema(TAG).validate(tag)
-    if not re.fullmatch(r"v?(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2}", tag):
-        raise ValueError("unsupported stable version")
 
 
 def resolve(v: Variant):
