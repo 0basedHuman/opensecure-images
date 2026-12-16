@@ -63,3 +63,9 @@ listed in `src/images/opportunity.py` before approving the digest. The code
 checks identifiers and digest syntax. It cannot establish legal rights,
 verify underlying evidence or authorize itself. No production decision or
 approved digest has been supplied. See the fixture in tests/test_buildkit.py.
+
+Each evidence hash resolves to a sanitized supporting document at
+`research/evidence/<lowercase-sha256-hex>` up to 16 MiB. The verifier reads
+and checks its bytes. Store a reviewed redacted index when primary records
+must remain private. The external reviewer must check the index against
+the original records.

@@ -66,6 +66,8 @@ def runtime(root, evidence, manifest, now):
     report = read(root, "runtime-report.json", evidence["runtime_sha256"])
     require(re.fullmatch(r"[1-9][0-9]{0,19}", evidence["run_id"]))
     require(report["run_id"] == evidence["run_id"])
+    require(re.fullmatch(r"[1-9][0-9]{0,9}", evidence["run_attempt"]))
+    require(report["run_attempt"] == evidence["run_attempt"])
     for key in ("digest", "arch", "lock_sha256", "family", "variant"):
         require(report[key] == manifest[key])
     require(fresh(report["completed"], now))
@@ -85,6 +87,7 @@ def runtime(root, evidence, manifest, now):
         set(suite.attrib)
         <= {
             "run_id",
+            "run_attempt",
             "digest",
             "arch",
             "name",
@@ -97,7 +100,7 @@ def runtime(root, evidence, manifest, now):
         }
     )
     require(suite.tag == "testsuite" and len(suite) > 0)
-    for key in ("run_id", "digest", "arch"):
+    for key in ("run_id", "run_attempt", "digest", "arch"):
         require(suite.get(key) == report[key])
     require(suite.get("tests") == str(len(suite)) and suite.get("failures") == "0")
     require(all(suite.get(k, "0") == "0" for k in ("skipped", "errors", "disabled")))

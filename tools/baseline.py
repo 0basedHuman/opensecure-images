@@ -9,16 +9,19 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from tools.transport import verify
+
 ROOT = Path(".private").resolve()
-ENV = dict(
-    os.environ,
-    DOCKER_CONFIG=str(ROOT / "anonymous"),
-    GRYPE_DB_AUTO_UPDATE="false",
-    GRYPE_DB_CACHE_DIR=str(ROOT / "grype"),
-    TRIVY_CACHE_DIR=str(ROOT / "trivy"),
-    SYFT_CHECK_FOR_APP_UPDATE="false",
-    GRYPE_CHECK_FOR_APP_UPDATE="false",
-)
+ENV = {
+    "PATH": os.environ["PATH"],
+    "HOME": str(ROOT / "anonymous"),
+    "DOCKER_CONFIG": str(ROOT / "anonymous"),
+    "GRYPE_DB_AUTO_UPDATE": "false",
+    "GRYPE_DB_CACHE_DIR": str(ROOT / "grype"),
+    "TRIVY_CACHE_DIR": str(ROOT / "trivy"),
+    "SYFT_CHECK_FOR_APP_UPDATE": "false",
+    "GRYPE_CHECK_FOR_APP_UPDATE": "false",
+}
 
 
 OUTPUTS = {
@@ -77,9 +80,7 @@ def scan(name):
     }:
         raise ValueError("unknown family")
     digest = (directory / "digest").read_text().strip()
-    (manifest,) = json.loads((directory / "oci/index.json").read_text())["manifests"]
-    if manifest["digest"] != digest:
-        raise ValueError("digest substitution")
+    verify(directory / "oci", digest, "amd64")
     fresh_directory(directory)
     steps = {
         "syft": "syft scan oci-dir:oci -q -o syft-json=sbom.syft.json -o spdx-json=sbom.spdx.json -o cyclonedx-json=sbom.cdx.json",
@@ -126,6 +127,7 @@ def scan(name):
         print(name, step, code, flush=True)
         if step == "syft" and code:
             return False
+    verify(directory / "oci", digest, "amd64")
     return all(
         json.loads((directory / (s + ".status")).read_text())["exit"] == 0
         for s in steps

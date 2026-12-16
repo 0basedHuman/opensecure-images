@@ -68,7 +68,9 @@ def job(setup, monkeypatch):
             )
         },
     }
-    Path("research").mkdir()
+    Path("research/evidence").mkdir(parents=True)
+    for key, sha in decision["evidence"].items():
+        (Path("research/evidence") / sha[7:]).write_bytes(key.encode())
     Path("research/fixture-cpu-amd64.json").write_text(json.dumps(decision))
     return b.BuildKit(
         stage.lock_hash, cache, root / "result", socket, 1, b.digest(decision)
@@ -210,3 +212,10 @@ def test_opportunity(job, problem):
         b.qualify(
             stage, checksum(b"wrong") if problem == "unreviewed" else b.digest(data)
         )
+
+
+def test_changed_evidence(job):
+    builder, stage = job
+    next(Path("research/evidence").iterdir()).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="substituted evidence"):
+        builder(stage)

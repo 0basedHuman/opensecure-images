@@ -36,10 +36,15 @@ class Preflight(unittest.TestCase):
             exceptions=[],
         )
         self.runtime = dict(
-            subject, run_id="123", completed=STAMP, passed=True, cleanup=True
+            subject,
+            run_id="123",
+            run_attempt="2",
+            completed=STAMP,
+            passed=True,
+            cleanup=True,
         )
         self.junit = (
-            f'<testsuite run_id="123" digest="{DIGEST}" arch="amd64" tests="1" failures="0">'
+            f'<testsuite run_id="123" run_attempt="2" digest="{DIGEST}" arch="amd64" tests="1" failures="0">'
             '<testcase name="agent-restart"/></testsuite>'
         )
         self.files = {}
@@ -110,6 +115,7 @@ class Preflight(unittest.TestCase):
     def test_runtime_subject(self):
         for key, value in (
             ("run_id", "999"),
+            ("run_attempt", "1"),
             ("cleanup", False),
             ("passed", 1),
             ("digest", "wrong"),
@@ -169,7 +175,9 @@ class Preflight(unittest.TestCase):
         (self.root / "junit.xml").write_bytes(raw)
         self.runtime["junit_sha256"] = hashlib.sha256(raw).hexdigest()
         self.files["A08.json"].update(
-            run_id="123", runtime_sha256=self.write("runtime-report.json", self.runtime)
+            run_id="123",
+            run_attempt="2",
+            runtime_sha256=self.write("runtime-report.json", self.runtime),
         )
         for name, data in self.files.items():
             sha = self.write(name, data)

@@ -147,10 +147,12 @@ def test_junit_identity(monkeypatch, tmp_path):
 
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "2")
     monkeypatch.setattr("sys.argv", ["probe", IMAGE, NAME])
     monkeypatch.setattr(workspace, "probe", lambda *_: None)
     assert workspace.main() == 0
-    suite = ET.parse("workspace.junit.xml").getroot()
+    suite = ET.parse("junit.xml").getroot()
+    assert suite.get("run_attempt") == "2"
     assert suite.get("run_id") == "123"
     assert suite.get("digest") == IMAGE.split("@")[1]
     assert suite.get("arch") == "amd64"

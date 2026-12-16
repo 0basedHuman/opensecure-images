@@ -174,6 +174,8 @@ def main():
         suite.set("digest", args.image.split("@")[1])
     if os.environ.get("GITHUB_RUN_ID", "").isdigit():
         suite.set("run_id", os.environ["GITHUB_RUN_ID"])
+    if os.environ.get("GITHUB_RUN_ATTEMPT", "").isdigit():
+        suite.set("run_attempt", os.environ["GITHUB_RUN_ATTEMPT"])
     case = ET.SubElement(suite, "testcase", name="agent-restart")
     try:
         probe(args.image, args.workspace)
@@ -195,7 +197,7 @@ def main():
         print(json.dumps({"workspace_probe": "passed", "image": args.image}))
         return 0
     finally:
-        ET.ElementTree(suite).write("workspace.junit.xml", encoding="utf-8")
+        ET.ElementTree(suite).write("junit.xml", encoding="utf-8")
 
 
 if __name__ == "__main__":

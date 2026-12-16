@@ -22,7 +22,7 @@ This Docker template is a QA example for one isolated **Linux amd64** host. The 
    python3 "$REPO/tests/e2e/workspace.py" "$IMAGE" "$WORKSPACE"
    ```
 
-4. Require exit zero, fresh JSON stdout identifying the tested digest and a matching workspace.junit.xml. Discard old output on retry. Destroy workspace, template, home volume, account, control plane and ephemeral VM in the runner cleanup step. Treat any cleanup failure as a failed run.
+4. Require exit zero, fresh JSON stdout identifying the tested digest and a matching junit.xml. Discard old output on retry. Destroy workspace, template, home volume, account, control plane and ephemeral VM in the runner cleanup step. Treat any cleanup failure as a failed run.
 
 The template requires an external fixture lifecycle. A successful probe alone leaves custom CA and TLS validation, full network policy, signal handling, native hardware attestation, upstream parity and Kubernetes checks outstanding. No live connectivity claim follows from the unit tests or Terraform validation.
 

@@ -1,5 +1,6 @@
 """Check a separately reviewed G00 decision before invoking the builder."""
 
+import hashlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -35,3 +36,12 @@ def qualify(stage, reviewed):
         raise ValueError("missing opportunity evidence")
     for value in record["evidence"].values():
         Schema(DIGEST).validate(value)
+        path = Path("research/evidence") / value[7:]
+        if (
+            path.is_symlink()
+            or not path.is_file()
+            or path.stat().st_size > 16 * 1024 * 1024
+        ):
+            raise ValueError("invalid evidence object")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != value[7:]:
+            raise ValueError("substituted evidence")
