@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -90,6 +91,12 @@ def resolve_image(ref, arches):
     return {"reference": ref, "index": index, "platforms": platforms}
 
 
+def require_stable(tag):
+    Schema(TAG).validate(tag)
+    if not re.fullmatch(r"v?(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2}", tag):
+        raise ValueError("unsupported stable version")
+
+
 def resolve(v: Variant):
     v.current()
     data = v.intent
@@ -99,7 +106,7 @@ def resolve(v: Variant):
         if release["draft"] is not False or release["prerelease"] is not False:
             raise ValueError("nonstable release")
         tag = release["tag_name"]
-        Schema(TAG).validate(tag)
+        require_stable(tag)
         sha = retry(github, repo + "/commits/refs/tags/" + tag)["sha"]
     else:
         sha = retry(github, repo + "/commits/HEAD")["sha"]

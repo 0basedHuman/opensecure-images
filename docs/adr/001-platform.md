@@ -40,6 +40,9 @@ toolchain, package pin or context change triggers review with the same
 application version. No update PR is created automatically.
 
 Stable releases use GitHub releases/latest and resolve the tag to a commit.
+Only three decimal components with optional lowercase v and no leading
+zeros, prerelease suffix or build metadata qualify under this profile.
+Reject conflicting upstream stable labels and review other naming schemes.
 Snapshots use HEAD and an explicit snapshot identifier. Registry reads bind
 platform resolution to the index digest and check architecture and OS in the
 config. A release and a registry tag observed together can still refer to
@@ -63,7 +66,10 @@ egress-restricted discovery jobs with pinned tools and workflow timeouts.
   deltas. Only use sanitized evidence directories.
 * verify ID and promote ID accept --directory DIR --arch ARCH --digest SHA256
   --manifest-sha256 HEX. Supply the preflight manifest hash via a trusted
-  channel. The manifest lock_sha256 uses raw lock file bytes. Both commands
+  channel. The manifest lock_sha256 uses the same canonical JSON digest as
+  lock_hash with the sha256 prefix removed. Use images.catalog.digest
+  on the parsed lock, independent of whitespace and object key order.
+  Checksums of transported files still cover exact raw bytes. Both commands
   run the security preflight only. No publishing credentials, registry writes,
   aliases or approval mechanisms exist in this CLI.
 
