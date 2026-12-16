@@ -1,0 +1,177 @@
+{
+  "observed": "2026-12-16T06:18:25.905278+00:00",
+  "policy": "G00",
+  "method": "docs/research/opportunity-matrix.md",
+  "candidates": [
+    {
+      "family": "coder-workspace",
+      "role": "primary",
+      "status": "blocked",
+      "scores": {
+        "need": 2,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/coder/images/blob/c7cd0c472cdb9cee13d1c812f0e0ca2bd0015fbe/images/minimal/ubuntu.Dockerfile",
+      "survey": "research/upstream.json#coder-workspace",
+      "reference": "codercom/example-minimal:ubuntu-resolute-20261214",
+      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+    },
+    {
+      "family": "llama-cpp",
+      "role": "primary",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/ggml-org/llama.cpp/blob/3f4c934b9534bc311f8cc3ed8259e6c58455ac91/.devops/cpu.Dockerfile",
+      "survey": "research/upstream.json#llama-cpp",
+      "reference": "ghcr.io/ggml-org/llama.cpp:server",
+      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+    },
+    {
+      "family": "infinity",
+      "role": "primary",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/michaelfeil/infinity/blob/d9073968443369d57cdb378db2e0ff957c5ec027/libs/infinity-v3/Dockerfile",
+      "survey": "research/upstream.json#infinity",
+      "reference": "ghcr.io/michaelfeil/infinity_v3:cpu-3.0.1",
+      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+    },
+    {
+      "family": "docling-serve",
+      "role": "primary",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/docling-project/docling-serve/blob/3f20a08e030e5ba8884988fcb5e0f6ff29f80818/Containerfile",
+      "survey": "research/upstream.json#docling-serve",
+      "reference": "quay.io/docling-project/docling-serve-cpu:v1.43.0",
+      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+    },
+    {
+      "family": "speaches",
+      "role": "primary",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/speaches-ai/speaches/blob/c78b77d5ce56f8c1042f6bc11209697cca2b2445/Dockerfile",
+      "survey": "research/upstream.json#speaches",
+      "reference": "ghcr.io/speaches-ai/speaches:0.8.3-cpu",
+      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+    },
+    {
+      "family": "xinference",
+      "role": "primary",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/xorbitsai/inference/blob/a48bd176469e9fa945629309a1a813064a21ebb3/xinference/deploy/docker/Dockerfile.cpu",
+      "survey": "research/upstream.json#xinference",
+      "reference": "xprobe/xinference:v5.0.0-cpu",
+      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+    },
+    {
+      "family": "ollama",
+      "role": "reserve",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/ollama/ollama/blob/e6d2dbc2842c67bbb5d5c3fa84139e7c226fe694/Dockerfile",
+      "survey": "research/upstream.json#ollama",
+      "reference": null,
+      "reason": "Alternative identified. Distinct gap and baseline unverified"
+    },
+    {
+      "family": "litellm",
+      "role": "reserve",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/BerriAI/litellm/blob/ebe477db33621b20f16c2f4c99522e01242cd334/litellm/deploy/docker/Dockerfile",
+      "survey": "research/upstream.json#litellm",
+      "reference": null,
+      "reason": "Alternative identified. Distinct gap and baseline unverified"
+    },
+    {
+      "family": "tei",
+      "role": "reserve",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/huggingface/text-embeddings-inference/blob/e5bae877d23aa17f2f5d44717efb0a7c72e7de44/Dockerfile",
+      "survey": "research/upstream.json#tei",
+      "reference": null,
+      "reason": "Alternative identified. Distinct gap and baseline unverified"
+    },
+    {
+      "family": "vllm",
+      "role": "reserve",
+      "status": "blocked",
+      "scores": {
+        "need": null,
+        "gap": null,
+        "improvement": null,
+        "rights": null,
+        "cost": null,
+        "contribution": null
+      },
+      "recipe": "https://github.com/vllm-project/vllm/blob/4cc0dd4cb95e7cbe783e2532778520cfda95b914/docker/Dockerfile",
+      "survey": "research/upstream.json#vllm",
+      "reference": null,
+      "reason": "Alternative identified. Distinct gap and baseline unverified"
+    }
+  ]
+}

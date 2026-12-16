@@ -1,0 +1,650 @@
+{
+  "observed": "2026-12-16T06:18:25.905278+00:00",
+  "coder-workspace": {
+    "url": "https://github.com/coder/images",
+    "errors": [],
+    "pushed_at": "2026-12-09T02:20:17Z",
+    "license_hint": "NOASSERTION",
+    "archived": false,
+    "releases": [],
+    "issue_sample": [
+      "https://github.com/coder/images/issues/335",
+      "https://github.com/coder/images/issues/291",
+      "https://github.com/coder/images/issues/287",
+      "https://github.com/coder/images/issues/238"
+    ],
+    "public_advisory_sample": [],
+    "survey_ref": "HEAD",
+    "survey_commit": "c7cd0c472cdb9cee13d1c812f0e0ca2bd0015fbe"
+  },
+  "llama-cpp": {
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "errors": [],
+    "pushed_at": "2026-12-16T06:07:18Z",
+    "license_hint": "MIT",
+    "archived": false,
+    "releases": [
+      [
+        "b13361",
+        "2026-12-16T06:00:33Z",
+        true
+      ],
+      [
+        "b13360",
+        "2026-12-16T04:34:03Z",
+        true
+      ],
+      [
+        "b13359",
+        "2026-12-16T04:04:54Z",
+        true
+      ],
+      [
+        "b13358",
+        "2026-12-15T23:19:42Z",
+        true
+      ],
+      [
+        "b13357",
+        "2026-12-15T23:00:21Z",
+        true
+      ],
+      [
+        "b13356",
+        "2026-12-15T22:43:51Z",
+        true
+      ],
+      [
+        "b13355",
+        "2026-12-15T22:25:14Z",
+        true
+      ],
+      [
+        "b13350",
+        "2026-12-15T21:54:37Z",
+        true
+      ],
+      [
+        "b13346",
+        "2026-12-15T21:40:57Z",
+        true
+      ],
+      [
+        "b13345",
+        "2026-12-15T21:17:42Z",
+        true
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/ggml-org/llama.cpp/issues/34862",
+      "https://github.com/ggml-org/llama.cpp/issues/34859",
+      "https://github.com/ggml-org/llama.cpp/issues/34857"
+    ],
+    "public_advisory_sample": [
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-j8rj-fmpv-wcxw",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-96jg-mvhq-q7q7",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-8947-pfff-2f3c",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-vgg9-87g3-85w8",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-7rxv-5jhh-j6xx",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-g4cc-763q-h9h6",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-8wwf-w4qm-gpqr",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-wcr5-566p-9cwj",
+      "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-5vm9-p64x-gqw9"
+    ],
+    "survey_ref": "HEAD",
+    "survey_commit": "3f4c934b9534bc311f8cc3ed8259e6c58455ac91"
+  },
+  "infinity": {
+    "url": "https://github.com/michaelfeil/infinity",
+    "errors": [],
+    "pushed_at": "2026-12-09T03:08:51Z",
+    "license_hint": "MIT",
+    "archived": false,
+    "releases": [
+      [
+        "v3.0.2-beta.3",
+        "2026-11-09T07:07:50Z",
+        true
+      ],
+      [
+        "0.0.80",
+        "2026-11-09T03:45:56Z",
+        false
+      ],
+      [
+        "0.0.79",
+        "2026-11-08T20:58:18Z",
+        false
+      ],
+      [
+        "v3.0.2-beta.1",
+        "2026-10-31T20:19:04Z",
+        true
+      ],
+      [
+        "v3.0.1-beta.3",
+        "2026-10-28T16:35:20Z",
+        true
+      ],
+      [
+        "v3.0.1-beta.2",
+        "2026-10-27T17:11:39Z",
+        true
+      ],
+      [
+        "v3.0.1-beta.1",
+        "2026-10-26T22:40:13Z",
+        true
+      ],
+      [
+        "v3.0.0",
+        "2026-10-26T03:02:21Z",
+        false
+      ],
+      [
+        "v3.0.0-alpha.9",
+        "2026-10-20T20:16:51Z",
+        true
+      ],
+      [
+        "v3.0.0-alpha.8",
+        "2026-10-20T17:56:20Z",
+        true
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/michaelfeil/infinity/issues/994",
+      "https://github.com/michaelfeil/infinity/issues/989"
+    ],
+    "public_advisory_sample": [],
+    "survey_ref": "refs/tags/0.0.80",
+    "survey_commit": "53dd6f2cb3083e72b65fbe2406913bc09ab75952"
+  },
+  "docling-serve": {
+    "url": "https://github.com/docling-project/docling-serve",
+    "errors": [],
+    "pushed_at": "2026-12-15T12:59:27Z",
+    "license_hint": "MIT",
+    "archived": false,
+    "releases": [
+      [
+        "v1.43.0",
+        "2026-12-14T13:38:54Z",
+        false
+      ],
+      [
+        "v1.42.0",
+        "2026-12-10T17:19:02Z",
+        false
+      ],
+      [
+        "v1.41.0",
+        "2026-12-01T09:53:43Z",
+        false
+      ],
+      [
+        "v1.40.0",
+        "2026-11-26T07:48:29Z",
+        false
+      ],
+      [
+        "v1.39.0",
+        "2026-11-23T15:49:29Z",
+        false
+      ],
+      [
+        "v1.38.2",
+        "2026-10-27T08:42:51Z",
+        false
+      ],
+      [
+        "v1.38.1",
+        "2026-10-23T14:52:52Z",
+        false
+      ],
+      [
+        "v1.38.0",
+        "2026-10-22T17:24:26Z",
+        false
+      ],
+      [
+        "v1.37.0",
+        "2026-10-13T14:10:40Z",
+        false
+      ],
+      [
+        "v1.36.0",
+        "2026-10-01T15:33:27Z",
+        false
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/docling-project/docling-serve/issues/841",
+      "https://github.com/docling-project/docling-serve/issues/833"
+    ],
+    "public_advisory_sample": [],
+    "survey_ref": "refs/tags/v1.43.0",
+    "survey_commit": "3f20a08e030e5ba8884988fcb5e0f6ff29f80818"
+  },
+  "speaches": {
+    "url": "https://github.com/speaches-ai/speaches",
+    "errors": [],
+    "pushed_at": "2026-12-15T17:50:21Z",
+    "license_hint": "MIT",
+    "archived": false,
+    "releases": [
+      [
+        "v0.9.0-rc.3",
+        "2025-12-27T18:55:06Z",
+        false
+      ],
+      [
+        "v0.9.0-rc.2",
+        "2025-11-11T16:55:23Z",
+        false
+      ],
+      [
+        "v0.9.0-rc.1",
+        "2025-09-25T15:48:21Z",
+        true
+      ],
+      [
+        "v0.8.3",
+        "2025-09-19T03:49:28Z",
+        false
+      ],
+      [
+        "v0.8.2",
+        "2025-09-19T03:49:12Z",
+        false
+      ],
+      [
+        "v0.8.1",
+        "2025-09-19T03:48:54Z",
+        false
+      ],
+      [
+        "v0.8.0",
+        "2025-09-19T03:48:36Z",
+        false
+      ],
+      [
+        "v0.7.0",
+        "2025-01-30T16:59:52Z",
+        false
+      ],
+      [
+        "v0.6.0",
+        "2025-01-13T01:02:37Z",
+        false
+      ]
+    ],
+    "issue_sample": [],
+    "public_advisory_sample": [],
+    "survey_ref": "refs/tags/v0.8.3",
+    "survey_commit": "c78b77d5ce56f8c1042f6bc11209697cca2b2445"
+  },
+  "xinference": {
+    "url": "https://github.com/xorbitsai/inference",
+    "errors": [],
+    "pushed_at": "2026-12-15T17:11:12Z",
+    "license_hint": "Apache-2.0",
+    "archived": false,
+    "releases": [
+      [
+        "v5.0.0",
+        "2026-12-05T19:32:02Z",
+        false
+      ],
+      [
+        "v4.3.0",
+        "2026-11-26T08:29:12Z",
+        false
+      ],
+      [
+        "v4.2.0",
+        "2026-11-07T13:07:47Z",
+        false
+      ],
+      [
+        "v4.1.0",
+        "2026-10-25T07:33:58Z",
+        false
+      ],
+      [
+        "v4.0.1",
+        "2026-10-16T11:38:24Z",
+        false
+      ],
+      [
+        "v4.0.0",
+        "2026-10-10T01:53:01Z",
+        false
+      ],
+      [
+        "v3.5.0",
+        "2026-09-25T19:35:05Z",
+        false
+      ],
+      [
+        "v3.4.0",
+        "2026-09-11T16:37:55Z",
+        false
+      ],
+      [
+        "v3.3.0",
+        "2026-08-30T12:31:29Z",
+        false
+      ],
+      [
+        "v3.2.0",
+        "2026-08-15T09:13:07Z",
+        false
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/xorbitsai/inference/issues/6469",
+      "https://github.com/xorbitsai/inference/issues/6450"
+    ],
+    "public_advisory_sample": [
+      "https://github.com/xorbitsai/inference/security/advisories/GHSA-v43j-w7xm-2vwh",
+      "https://github.com/xorbitsai/inference/security/advisories/GHSA-2gq8-2q98-6w29",
+      "https://github.com/xorbitsai/inference/security/advisories/GHSA-h97g-6mc6-66hm",
+      "https://github.com/xorbitsai/inference/security/advisories/GHSA-jv65-rccw-j2j6",
+      "https://github.com/xorbitsai/inference/security/advisories/GHSA-x2rj-828p-hx9m",
+      "https://github.com/xorbitsai/inference/security/advisories/GHSA-3jw7-r8gq-5ggj",
+      "https://github.com/xorbitsai/inference/security/advisories/GHSA-2hj6-h88x-mv4j"
+    ],
+    "survey_ref": "refs/tags/v5.0.0",
+    "survey_commit": "a48bd176469e9fa945629309a1a813064a21ebb3"
+  },
+  "ollama": {
+    "url": "https://github.com/ollama/ollama",
+    "errors": [],
+    "pushed_at": "2026-12-16T06:12:04Z",
+    "license_hint": "MIT",
+    "archived": false,
+    "releases": [
+      [
+        "v0.40.23-rc0",
+        "2026-12-14T20:48:44Z",
+        true
+      ],
+      [
+        "v0.40.22",
+        "2026-12-05T16:41:42Z",
+        false
+      ],
+      [
+        "v0.40.21",
+        "2026-12-04T03:20:31Z",
+        false
+      ],
+      [
+        "v0.40.20",
+        "2026-11-28T23:06:39Z",
+        false
+      ],
+      [
+        "v0.40.19",
+        "2026-11-26T17:52:02Z",
+        false
+      ],
+      [
+        "v0.40.18",
+        "2026-11-24T04:18:13Z",
+        false
+      ],
+      [
+        "v0.40.17",
+        "2026-11-10T22:25:00Z",
+        false
+      ],
+      [
+        "v0.40.16",
+        "2026-11-09T18:21:19Z",
+        false
+      ],
+      [
+        "v0.40.15",
+        "2026-11-03T22:52:31Z",
+        false
+      ],
+      [
+        "v0.40.14",
+        "2026-11-03T01:40:40Z",
+        false
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/ollama/ollama/issues/20555",
+      "https://github.com/ollama/ollama/issues/20554"
+    ],
+    "public_advisory_sample": [],
+    "survey_ref": "refs/tags/v0.40.22",
+    "survey_commit": "e6d2dbc2842c67bbb5d5c3fa84139e7c226fe694"
+  },
+  "litellm": {
+    "url": "https://github.com/BerriAI/litellm",
+    "errors": [],
+    "pushed_at": "2026-12-16T06:18:13Z",
+    "license_hint": "NOASSERTION",
+    "archived": false,
+    "releases": [
+      [
+        "v1.113.5",
+        "2026-12-15T04:05:24Z",
+        false
+      ],
+      [
+        "v1.112.7",
+        "2026-12-15T03:32:16Z",
+        false
+      ],
+      [
+        "v1.113.4",
+        "2026-12-13T04:22:53Z",
+        false
+      ],
+      [
+        "v1.112.6",
+        "2026-12-13T03:29:26Z",
+        false
+      ],
+      [
+        "v1.108.31",
+        "2026-12-13T02:52:44Z",
+        false
+      ],
+      [
+        "v1.115.0-dev.2",
+        "2026-12-13T00:07:31Z",
+        true
+      ],
+      [
+        "v1.113.3",
+        "2026-12-12T04:39:42Z",
+        false
+      ],
+      [
+        "v1.112.5",
+        "2026-12-12T04:18:52Z",
+        false
+      ],
+      [
+        "v1.114.0-rc.3",
+        "2026-12-12T00:26:17Z",
+        true
+      ],
+      [
+        "v1.108.30",
+        "2026-12-11T01:40:20Z",
+        false
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/BerriAI/litellm/issues/59064",
+      "https://github.com/BerriAI/litellm/issues/59059",
+      "https://github.com/BerriAI/litellm/issues/59058",
+      "https://github.com/BerriAI/litellm/issues/59057"
+    ],
+    "public_advisory_sample": [
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-2rwg-2wh4-7c4f",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-2364-6whj-g7vx",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-fjxr-j47c-4x2x",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-p377-4hwj-f3fh",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-3cv6-jpf6-8222",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-m8fp-3f3g-j5p7",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-4g5m-c9r5-49xf"
+    ],
+    "survey_ref": "refs/tags/v1.113.5",
+    "survey_commit": "ebe477db33621b20f16c2f4c99522e01242cd334"
+  },
+  "tei": {
+    "url": "https://github.com/huggingface/text-embeddings-inference",
+    "errors": [],
+    "pushed_at": "2026-12-08T14:44:30Z",
+    "license_hint": "Apache-2.0",
+    "archived": false,
+    "releases": [
+      [
+        "v1.10.1",
+        "2026-12-02T18:04:44Z",
+        false
+      ],
+      [
+        "v1.10.0",
+        "2026-11-25T14:44:42Z",
+        false
+      ],
+      [
+        "v1.9.4",
+        "2026-09-15T09:28:03Z",
+        false
+      ],
+      [
+        "v1.9.3",
+        "2026-03-23T11:57:19Z",
+        false
+      ],
+      [
+        "v1.9.2",
+        "2026-02-25T11:17:59Z",
+        false
+      ],
+      [
+        "v1.9.1",
+        "2026-02-17T20:59:31Z",
+        false
+      ],
+      [
+        "v1.9.0",
+        "2026-02-17T13:42:14Z",
+        false
+      ],
+      [
+        "v1.8.3",
+        "2025-10-30T09:08:18Z",
+        false
+      ],
+      [
+        "v1.8.2",
+        "2025-09-09T14:45:29Z",
+        false
+      ],
+      [
+        "v1.8.1",
+        "2025-09-04T15:22:14Z",
+        false
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/huggingface/text-embeddings-inference/issues/1037",
+      "https://github.com/huggingface/text-embeddings-inference/issues/1034"
+    ],
+    "public_advisory_sample": [],
+    "survey_ref": "refs/tags/v1.10.1",
+    "survey_commit": "e5bae877d23aa17f2f5d44717efb0a7c72e7de44"
+  },
+  "vllm": {
+    "url": "https://github.com/vllm-project/vllm",
+    "errors": [],
+    "pushed_at": "2026-12-16T06:11:15Z",
+    "license_hint": "Apache-2.0",
+    "archived": false,
+    "releases": [
+      [
+        "v0.35.0",
+        "2026-12-08T11:07:57Z",
+        false
+      ],
+      [
+        "v0.34.0",
+        "2026-11-16T23:22:00Z",
+        false
+      ],
+      [
+        "v0.33.0rc3",
+        "2026-11-02T10:10:05Z",
+        false
+      ],
+      [
+        "v0.32.0",
+        "2026-10-18T06:50:48Z",
+        false
+      ],
+      [
+        "v0.31.0",
+        "2026-10-05T06:44:55Z",
+        false
+      ],
+      [
+        "v0.30.0",
+        "2026-09-22T05:20:54Z",
+        false
+      ],
+      [
+        "v0.29.0",
+        "2026-09-09T08:54:49Z",
+        false
+      ],
+      [
+        "v0.28.0",
+        "2026-08-26T09:46:30Z",
+        false
+      ],
+      [
+        "v0.27.1",
+        "2026-08-11T10:47:49Z",
+        false
+      ],
+      [
+        "v0.27.0",
+        "2026-08-10T21:18:11Z",
+        false
+      ]
+    ],
+    "issue_sample": [
+      "https://github.com/vllm-project/vllm/issues/74858",
+      "https://github.com/vllm-project/vllm/issues/74851"
+    ],
+    "public_advisory_sample": [
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-gv8j-phr2-6gr4",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-jpvv-4c84-3hx8",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-8gqf-xp94-xwp3",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-6gwm-4grm-wq99",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-v5c4-454r-m8p8",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-fvgp-xmvm-6fr7",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-724g-248r-xq53",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-f5pj-75hm-7f5c",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-44jf-4chf-6hmq",
+      "https://github.com/vllm-project/vllm/security/advisories/GHSA-53wj-8wr8-w2j2"
+    ],
+    "survey_ref": "refs/tags/v0.35.0",
+    "survey_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914"
+  }
+}
