@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "bootstrap",
+      "role": "master",
+      "depends_on": [],
+      "objective": "Verify environment, GitHub identity and target; create repo if authorized; record proof.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "research",
+      "role": "research",
+      "depends_on": [],
+      "objective": "Survey catalogs and define shared opportunity research methodology; individual qualification tasks record per-family G00 evidence.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "platform",
+      "role": "platform",
+      "depends_on": [],
+      "objective": "Implement catalog, locking, shared interfaces and build/reconcile CLI.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "security",
+      "role": "security",
+      "depends_on": [],
+      "objective": "Implement policy/scanner contracts, threat model and negative tests.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "builders",
+      "role": "packaging",
+      "depends_on": [
+        "platform"
+      ],
+      "objective": "Implement reusable secure builders and package verification.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "coder",
+      "role": "image-worker",
+      "depends_on": [
+        "builders",
+        "security",
+        "qualify-coder"
+      ],
+      "objective": "Implement qualified Coder workspace with real agent tests.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qa-coder",
+      "role": "qa",
+      "depends_on": [
+        "coder"
+      ],
+      "objective": "Independently verify actual Coder digest and functional/security gates.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "ci",
+      "role": "release",
+      "depends_on": [
+        "platform",
+        "security"
+      ],
+      "objective": "Implement safe CI, evidence, signing and promotion logic.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "release-coder",
+      "role": "release",
+      "depends_on": [
+        "qa-coder",
+        "ci",
+        "bootstrap"
+      ],
+      "objective": "Run remote workflow and verify first qualified CPU release.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "llama-cpp",
+      "role": "image-worker",
+      "depends_on": [
+        "builders",
+        "security",
+        "qualify-llama-cpp"
+      ],
+      "objective": "Implement qualified llama-cpp CPU variant or evidence-backed replacement.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qa-llama-cpp",
+      "role": "qa",
+      "depends_on": [
+        "llama-cpp"
+      ],
+      "objective": "Independently verify exact llama-cpp candidate and gates.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "release-llama-cpp",
+      "role": "release",
+      "depends_on": [
+        "qa-llama-cpp",
+        "ci",
+        "bootstrap"
+      ],
+      "objective": "Run remote CI and verify llama-cpp release if all gates pass.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "infinity",
+      "role": "image-worker",
+      "depends_on": [
+        "builders",
+        "security",
+        "qualify-infinity"
+      ],
+      "objective": "Implement qualified infinity CPU variant or evidence-backed replacement.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qa-infinity",
+      "role": "qa",
+      "depends_on": [
+        "infinity"
+      ],
+      "objective": "Independently verify exact infinity candidate and gates.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "release-infinity",
+      "role": "release",
+      "depends_on": [
+        "qa-infinity",
+        "ci",
+        "bootstrap"
+      ],
+      "objective": "Run remote CI and verify infinity release if all gates pass.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "docling-serve",
+      "role": "image-worker",
+      "depends_on": [
+        "builders",
+        "security",
+        "qualify-docling-serve"
+      ],
+      "objective": "Implement qualified docling-serve CPU variant or evidence-backed replacement.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qa-docling-serve",
+      "role": "qa",
+      "depends_on": [
+        "docling-serve"
+      ],
+      "objective": "Independently verify exact docling-serve candidate and gates.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "release-docling-serve",
+      "role": "release",
+      "depends_on": [
+        "qa-docling-serve",
+        "ci",
+        "bootstrap"
+      ],
+      "objective": "Run remote CI and verify docling-serve release if all gates pass.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "speaches",
+      "role": "image-worker",
+      "depends_on": [
+        "builders",
+        "security",
+        "qualify-speaches"
+      ],
+      "objective": "Implement qualified speaches CPU variant or evidence-backed replacement.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qa-speaches",
+      "role": "qa",
+      "depends_on": [
+        "speaches"
+      ],
+      "objective": "Independently verify exact speaches candidate and gates.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "release-speaches",
+      "role": "release",
+      "depends_on": [
+        "qa-speaches",
+        "ci",
+        "bootstrap"
+      ],
+      "objective": "Run remote CI and verify speaches release if all gates pass.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "xinference",
+      "role": "image-worker",
+      "depends_on": [
+        "builders",
+        "security",
+        "qualify-xinference"
+      ],
+      "objective": "Implement qualified xinference CPU variant or evidence-backed replacement.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qa-xinference",
+      "role": "qa",
+      "depends_on": [
+        "xinference"
+      ],
+      "objective": "Independently verify exact xinference candidate and gates.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "release-xinference",
+      "role": "release",
+      "depends_on": [
+        "qa-xinference",
+        "ci",
+        "bootstrap"
+      ],
+      "objective": "Run remote CI and verify xinference release if all gates pass.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "gpu-crypto",
+      "role": "gpu-crypto",
+      "depends_on": [
+        "builders",
+        "security"
+      ],
+      "objective": "Investigate and implement authorized supported GPU/FIPS variants; record precise blockers.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "catalog",
+      "role": "docs",
+      "depends_on": [
+        "ci"
+      ],
+      "objective": "Implement catalog renderer, contribution docs and evidence update mechanism locally; publish actual catalog when release data exists.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "final-review",
+      "role": "reviewer",
+      "depends_on": [
+        "catalog",
+        "release-coder",
+        "release-llama-cpp",
+        "release-infinity",
+        "release-docling-serve",
+        "release-speaches",
+        "release-xinference"
+      ],
+      "objective": "Review full delivered system, CI, evidence, acceptance matrix and remaining blockers. Interim reviews must occur even with blocked release tasks; final completion requires all applicable gates.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qualify-coder",
+      "role": "research",
+      "depends_on": [
+        "research"
+      ],
+      "objective": "Qualify coder with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qualify-llama-cpp",
+      "role": "research",
+      "depends_on": [
+        "research"
+      ],
+      "objective": "Qualify llama-cpp with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qualify-infinity",
+      "role": "research",
+      "depends_on": [
+        "research"
+      ],
+      "objective": "Qualify infinity with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qualify-docling-serve",
+      "role": "research",
+      "depends_on": [
+        "research"
+      ],
+      "objective": "Qualify docling-serve with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qualify-speaches",
+      "role": "research",
+      "depends_on": [
+        "research"
+      ],
+      "objective": "Qualify speaches with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "id": "qualify-xinference",
+      "role": "research",
+      "depends_on": [
+        "research"
+      ],
+      "objective": "Qualify xinference with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null
+    }
+  ]
+}

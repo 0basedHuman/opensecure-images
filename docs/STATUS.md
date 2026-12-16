@@ -1,0 +1,3 @@
+# Execution status
+
+Bootstrap only. No image builds, scans, live agents, GitHub commits, CI runs, signatures or releases have been verified. The connected GitHub account was verified as `0basedHuman`; the proposed repository was not accessible (404), and repository creation was unavailable in the chat connector. Codex must verify the repository, create it through authorized tooling if absent, and begin execution. See `swarm-tasks.json` for initial tasks. The task graph is a starting point; root must revise dependencies after qualification, split work where appropriate, record evidence and avoid blocking independent tasks on unrelated external dependencies. No timeline or fabricated progress.
