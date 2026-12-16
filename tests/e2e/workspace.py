@@ -2,24 +2,90 @@
 
 import argparse
 import json
+import os
 import re
 import subprocess
+import time
 import uuid
 from xml.etree import ElementTree as ET
 
 REPO = "ghcr.io/0basedhuman/opensecure-images/coder-workspace"
 
 
-def run(*args):
+def run(*args, timeout=180):
     return subprocess.run(
         args,
         check=True,
-        timeout=180,
+        timeout=timeout,
         text=True,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
     ).stdout.strip()
+
+
+def ready(execute, workspace, previous):
+    # A successful restart command may precede the new agent connection.
+    for attempt in range(12):
+        if attempt:
+            time.sleep(2)
+        rows = json.loads(execute("coder", "list", "--output", "json", timeout=5))
+        matches = [row for row in rows if row["name"] == workspace]
+        if len(matches) != 1:
+            raise ValueError("unknown or ambiguous workspace")
+        row = matches[0]
+        wid = str(uuid.UUID(row["id"]))
+        build = row["latest_build"]
+        bid = str(uuid.UUID(build["id"]))
+        if previous and wid != previous[0]:
+            raise ValueError("workspace replaced")
+        if build["status"] in {"failed", "canceled", "deleted"}:
+            raise ValueError("failed build")
+        if build["status"] != "running" or (previous and bid == previous[1]):
+            continue
+        agents = [
+            a for r in (build["resources"] or []) for a in (r.get("agents") or [])
+        ]
+        if len(agents) == 1 and agents[0]["status"] == "connected":
+            return wid, bid
+    raise ValueError("agent readiness deadline")
+
+
+def security(execute, cid, wid):
+    fields = [
+        "HostConfig.Privileged",
+        "HostConfig.CapDrop",
+        "HostConfig.CapAdd",
+        "HostConfig.SecurityOpt",
+        "Mounts",
+    ]
+    template = "[" + ",".join("{{json ." + key + "}}" for key in fields) + "]"
+    privileged, dropped, added, options, mounts = json.loads(
+        execute("docker", "container", "inspect", "--format", template, cid)
+    )
+    if (
+        privileged is not False
+        or dropped != ["ALL"]
+        or added not in (None, [])
+        or options
+        not in (
+            ["no-new-privileges:true"],
+            ["no-new-privileges"],
+            ["no-new-privileges=true"],
+        )
+    ):
+        raise ValueError("unsafe container options")
+    if not isinstance(mounts, list) or len(mounts) != 1:
+        raise ValueError("unexpected mounts")
+    home = mounts[0]
+    if (
+        home["Type"] != "volume"
+        or home["Name"] != "qa-home-" + wid
+        or home["Destination"] != "/home/coder"
+        or home["RW"] is not True
+        or home["Driver"] != "local"
+    ):
+        raise ValueError("wrong home volume")
 
 
 def probe(image, workspace, execute=run):
@@ -43,10 +109,12 @@ def probe(image, workspace, execute=run):
     if not re.fullmatch(r"sha256:[a-f0-9]{64} linux/amd64 1000:1000", config):
         raise ValueError("image metadata")
     previous = None
+    identity = None
     marker = ".osi-" + uuid.uuid4().hex
     for phase in ("initial", "restart"):
         if phase == "restart":
             execute("coder", "restart", "--yes", workspace)
+        identity = ready(execute, workspace, identity)
         info = execute(
             "docker",
             "container",
@@ -64,6 +132,7 @@ def probe(image, workspace, execute=run):
             or running != "true"
         ):
             raise ValueError("container identity")
+        security(execute, cid, identity[0])
         previous = cid
         nonce = uuid.uuid4().hex
         execute("docker", "exec", cid, "touch", "/tmp/" + nonce)
@@ -74,6 +143,9 @@ def probe(image, workspace, execute=run):
         )
         script = f"""set -eu
 test -t 1
+grep -Eq '^NoNewPrivs:[[:space:]]+1$' /proc/self/status
+grep -Eq '^CapEff:[[:space:]]+0+$' /proc/self/status
+grep -Eq '^CapBnd:[[:space:]]+0+$' /proc/self/status
 test "$(id -u):$(id -g)" = 1000:1000
 test "$HOME" = /home/coder
 test -f /tmp/{nonce}
@@ -97,10 +169,22 @@ def main():
     parser.add_argument("workspace")
     args = parser.parse_args()
     suite = ET.Element("testsuite", name="coder", tests="1")
+    suite.set("arch", "amd64")
+    if re.fullmatch(re.escape(REPO) + r"@sha256:[a-f0-9]{64}", args.image):
+        suite.set("digest", args.image.split("@")[1])
+    if os.environ.get("GITHUB_RUN_ID", "").isdigit():
+        suite.set("run_id", os.environ["GITHUB_RUN_ID"])
     case = ET.SubElement(suite, "testcase", name="agent-restart")
     try:
         probe(args.image, args.workspace)
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        subprocess.SubprocessError,
+    ) as exc:
         suite.set("failures", "1")
         ET.SubElement(case, "failure", message=type(exc).__name__)
         print(json.dumps({"workspace_probe": "failed", "error": type(exc).__name__}))
