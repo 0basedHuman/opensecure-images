@@ -1,0 +1,118 @@
+"""Probe an already provisioned disposable workspace. Restarts it exactly once."""
+
+import argparse
+import json
+import re
+import subprocess
+import uuid
+from xml.etree import ElementTree as ET
+
+REPO = "ghcr.io/0basedhuman/opensecure-images/coder-workspace"
+
+
+def run(*args):
+    return subprocess.run(
+        args,
+        check=True,
+        timeout=180,
+        text=True,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    ).stdout.strip()
+
+
+def probe(image, workspace, execute=run):
+    if not re.fullmatch(re.escape(REPO) + r"@sha256:[a-f0-9]{64}", image):
+        raise ValueError("invalid reference")
+    if not re.fullmatch(r"osi-qa-[a-z0-9]{8}", workspace):
+        raise ValueError("invalid workspace name")
+    if (
+        execute("docker", "version", "--format", "{{.Server.Os}}/{{.Server.Arch}}")
+        != "linux/amd64"
+    ):
+        raise ValueError("native amd64 required")
+    config = execute(
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{.Id}} {{.Os}}/{{.Architecture}} {{.Config.User}}",
+        image,
+    )
+    if not re.fullmatch(r"sha256:[a-f0-9]{64} linux/amd64 1000:1000", config):
+        raise ValueError("image metadata")
+    previous = None
+    marker = ".osi-" + uuid.uuid4().hex
+    for phase in ("initial", "restart"):
+        if phase == "restart":
+            execute("coder", "restart", "--yes", workspace)
+        info = execute(
+            "docker",
+            "container",
+            "inspect",
+            "--format",
+            "{{.Id}} {{.Config.Image}} {{.Image}} {{.State.Running}}",
+            "qa-" + workspace,
+        )
+        cid, ref, actual, running = info.split()
+        if (
+            not re.fullmatch("[0-9a-f]{64}", cid)
+            or cid == previous
+            or ref != image
+            or actual != config.split()[0]
+            or running != "true"
+        ):
+            raise ValueError("container identity")
+        previous = cid
+        nonce = uuid.uuid4().hex
+        execute("docker", "exec", cid, "touch", "/tmp/" + nonce)
+        persistence = (
+            f'mkdir "$HOME/{marker}" && git init -q "$HOME/{marker}"'
+            if phase == "initial"
+            else f'test -d "$HOME/{marker}/.git"'
+        )
+        script = f"""set -eu
+test -t 1
+test "$(id -u):$(id -g)" = 1000:1000
+test "$HOME" = /home/coder
+test -f /tmp/{nonce}
+rm /tmp/{nonce}
+test ! -w /etc
+test ! -e /var/run/docker.sock
+if command -v sudo >/dev/null; then exit 1; fi
+bash -c 'test -n "$BASH_VERSION"'
+curl --version >/dev/null
+test -s /etc/ssl/certs/ca-certificates.crt
+{persistence} || exit 1
+git -C "$HOME/{marker}" status --porcelain >/dev/null
+echo {nonce}"""
+        if execute("coder", "ssh", "--tty", workspace, "--", script) != nonce:
+            raise ValueError("unconfirmed SSH probe")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("image")
+    parser.add_argument("workspace")
+    args = parser.parse_args()
+    suite = ET.Element("testsuite", name="coder", tests="1")
+    case = ET.SubElement(suite, "testcase", name="agent-restart")
+    try:
+        probe(args.image, args.workspace)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        suite.set("failures", "1")
+        ET.SubElement(case, "failure", message=type(exc).__name__)
+        print(json.dumps({"workspace_probe": "failed", "error": type(exc).__name__}))
+        return 1
+    else:
+        suite.set("failures", "0")
+        ET.SubElement(case, "system-out").text = args.image
+        print(json.dumps({"workspace_probe": "passed", "image": args.image}))
+        return 0
+    finally:
+        ET.ElementTree(suite).write("workspace.junit.xml", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
