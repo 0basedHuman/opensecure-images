@@ -219,12 +219,19 @@
       "expected_output": "Implement reusable secure builders and package verification.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:21:58.952472+00:00",
-      "heartbeat_at": "2026-12-16T06:21:58.952472+00:00",
+      "heartbeat_at": "2026-12-16T06:25:44.747854+00:00",
       "finished_at": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-16T06:21:58.952472+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-16T06:25:44.747854+00:00",
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
@@ -984,7 +991,7 @@
       "expected_output": "Capture upstream inventory and scan evidence",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646870+00:00",
-      "heartbeat_at": "2026-12-16T06:21:58.952128+00:00",
+      "heartbeat_at": "2026-12-16T06:25:44.748217+00:00",
       "finished_at": null,
       "history": [
         {
@@ -997,6 +1004,13 @@
         {
           "action": "heartbeat",
           "at": "2026-12-16T06:21:58.952128+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-16T06:25:44.748217+00:00",
           "owner": "/root",
           "reason": null,
           "evidence": []
@@ -1024,7 +1038,7 @@
       "expected_output": "Validate OCI copy and rollback offline",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646987+00:00",
-      "heartbeat_at": "2026-12-16T06:21:58.952058+00:00",
+      "heartbeat_at": "2026-12-16T06:25:44.748345+00:00",
       "finished_at": null,
       "history": [
         {
@@ -1040,31 +1054,60 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-16T06:25:44.748345+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
         }
       ]
     },
     {
       "id": "interim",
       "role": "reviewer",
-      "objective": "Review local code and evidence independently",
+      "objective": "Review platform, security, workflows, transport, baseline evidence",
       "depends_on": [],
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
+      "state": "completed",
+      "attempt": 1,
+      "owner": "/root/research",
+      "evidence": [
+        "a69946a",
+        "docs/review.md"
+      ],
       "reason": null,
       "allowed_paths": [
         "read-only"
       ],
-      "commands": "git diff; uv run pytest",
-      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "commands": "git show; git diff",
+      "base_commit": "a69946a2fc52f6931f5509bc67a6ceeadd81724a",
       "branch": "main",
       "worktree": ".",
       "expected_output": "Review local code and evidence independently",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "started_at": "2026-12-16T06:25:44.747426+00:00",
+      "heartbeat_at": "2026-12-16T06:25:44.747426+00:00",
+      "finished_at": "2026-12-16T06:26:32.638614+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:25:44.747426+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:26:32.638614+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": [
+            "a69946a",
+            "docs/review.md"
+          ]
+        }
+      ]
     },
     {
       "id": "qa-harness",
@@ -1082,12 +1125,19 @@
       "finished_at": null,
       "owner": "/root/research",
       "started_at": "2026-12-16T06:21:58.952201+00:00",
-      "heartbeat_at": "2026-12-16T06:21:58.952201+00:00",
+      "heartbeat_at": "2026-12-16T06:25:44.747988+00:00",
       "reason": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-16T06:21:58.952201+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-16T06:25:44.747988+00:00",
           "owner": "/root/research",
           "reason": null,
           "evidence": []
@@ -1119,12 +1169,19 @@
       "finished_at": null,
       "owner": "/root/security",
       "started_at": "2026-12-16T06:21:58.952343+00:00",
-      "heartbeat_at": "2026-12-16T06:21:58.952343+00:00",
+      "heartbeat_at": "2026-12-16T06:25:44.748107+00:00",
       "reason": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-16T06:21:58.952343+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-16T06:25:44.748107+00:00",
           "owner": "/root/security",
           "reason": null,
           "evidence": []
@@ -1140,6 +1197,163 @@
       "base_commit": "6646b3e3f695899b80feff9de9d801cab7a06fc9",
       "branch": "work/validation",
       "worktree": ".worktrees/validation"
+    },
+    {
+      "id": "qa-review",
+      "role": "reviewer",
+      "objective": "Review workspace harness, template and policy binding",
+      "depends_on": [],
+      "state": "completed",
+      "attempt": 1,
+      "evidence": [
+        "a69946a",
+        "docs/review.md"
+      ],
+      "expected_output": "independent findings",
+      "gates": "V4 15-16",
+      "finished_at": "2026-12-16T06:26:32.638844+00:00",
+      "owner": "/root/platform",
+      "started_at": "2026-12-16T06:25:44.747681+00:00",
+      "heartbeat_at": "2026-12-16T06:25:44.747681+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:25:44.747681+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:26:32.638844+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": [
+            "a69946a",
+            "docs/review.md"
+          ]
+        }
+      ],
+      "base_commit": "a69946a2fc52f6931f5509bc67a6ceeadd81724a",
+      "branch": "main",
+      "worktree": ".",
+      "allowed_paths": [
+        "read-only"
+      ],
+      "commands": "git show; git diff"
+    },
+    {
+      "id": "fix-policy",
+      "role": "security",
+      "objective": "Bind embedded Grype validity and authenticated runtime proof to preflight",
+      "depends_on": [
+        "interim",
+        "qa-review"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Bind embedded Grype validity and authenticated runtime proof to preflight",
+      "gates": "review regression tests",
+      "finished_at": null,
+      "owner": "/root/security",
+      "started_at": "2026-12-16T06:26:32.638927+00:00",
+      "heartbeat_at": "2026-12-16T06:26:32.638927+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:26:32.638927+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "policies/release.py",
+        "tests/test_security.py",
+        "docs/security/policy.md"
+      ],
+      "commands": "pytest; ruff check",
+      "base_commit": "a69946a2fc52f6931f5509bc67a6ceeadd81724a",
+      "branch": "work/fix-policy",
+      "worktree": ".worktrees/fix-policy"
+    },
+    {
+      "id": "fix-qa",
+      "role": "qa",
+      "objective": "Verify Docker settings and restart readiness with negative tests",
+      "depends_on": [
+        "interim",
+        "qa-review"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Verify Docker settings and restart readiness with negative tests",
+      "gates": "review regression tests",
+      "finished_at": null,
+      "owner": "/root/research",
+      "started_at": "2026-12-16T06:26:32.639074+00:00",
+      "heartbeat_at": "2026-12-16T06:26:32.639074+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:26:32.639074+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "tests/e2e/workspace.py",
+        "tests/test_workspace.py",
+        "examples/coder"
+      ],
+      "commands": "pytest; ruff check",
+      "base_commit": "a69946a2fc52f6931f5509bc67a6ceeadd81724a",
+      "branch": "work/fix-qa",
+      "worktree": ".worktrees/fix-qa"
+    },
+    {
+      "id": "fix-platform",
+      "role": "platform",
+      "objective": "Reject prereleases and align canonical lock identity",
+      "depends_on": [
+        "interim",
+        "qa-review"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Reject prereleases and align canonical lock identity",
+      "gates": "review regression tests",
+      "finished_at": null,
+      "owner": "/root/platform",
+      "started_at": "2026-12-16T06:26:32.639217+00:00",
+      "heartbeat_at": "2026-12-16T06:26:32.639217+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:26:32.639217+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "src/images/__main__.py",
+        "src/images/discovery.py",
+        "tests/test_platform.py",
+        "docs/adr/001-platform.md"
+      ],
+      "commands": "pytest; ruff check",
+      "base_commit": "a69946a2fc52f6931f5509bc67a6ceeadd81724a",
+      "branch": "work/fix-platform",
+      "worktree": ".worktrees/fix-platform"
     }
   ]
 }
