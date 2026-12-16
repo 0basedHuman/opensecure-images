@@ -19,6 +19,14 @@ The fixture generator in `tests/test_security.py` illustrates the contract. Only
 * Normalization groups package URLs (excluding the optional Debian upstream qualifier while preserving the original URLs), name, version and one unambiguous CVE. Without a package URL keep scanner observations separate. Review unresolved aliases, backports, static binaries, vendored libraries and wheel contents manually. Never sum independent scanner totals. A fix requires vendor evidence, installed package or patch proof, regression evidence where safe and a matched rescan.
 * Known exploited vulnerabilities, High, Critical, unknown severity and unmapped advisories block. Any detected secret or ignored Grype match blocks. No exceptions or VEX suppression are enabled. A future exception requires separate policy review, exact family, variant, digest, package, version, CVE, scope, justification, advisory, issue, evidence, controls, owner, independent approver, creation, expiry and recheck condition. Preserve digest-bound VEX rationale separately for affected, fixed, not affected and under investigation.
 
+## Runtime and scanner evidence
+
+A08.json must include the positive decimal string `run_id` of the trusted runtime job's GitHub Actions run and `runtime_sha256` of the exact bytes of runtime-report.json. That report must repeat the run ID and the authenticated digest, arch, lock_sha256, family and variant. Record a fresh ISO 8601 `completed` timestamp, boolean `passed` and `cleanup` after verified teardown and `junit_sha256` of junit.xml. A failed teardown blocks the candidate.
+
+Use one UTF-8 testsuite up to 1 MiB with no declarations or DTD. Suite attributes include run_id, digest, arch, tests and failures. The test count must equal the positive number of distinct named testcase children. Require zero failures, errors, disabled or skipped tests. Include `agent-restart` for Coder or `real-model` for inference. Only optional system-out children are accepted. Keep raw logs private. The standalone probe output alone is insufficient. An isolated verifier must confirm the authenticated run, identity, measured results and cleanup before issuing A08.
+
+Grype must report boolean true in descriptor.db.status.valid. Copy descriptor.db.status.built verbatim into the manifest database field. Missing, mismatched, future or stale timestamps block preflight, even if the last download was recent.
+
 ## Threat model
 
 Required operating controls below remain unverified until exercised and reviewed.
