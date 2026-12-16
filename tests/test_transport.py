@@ -48,6 +48,15 @@ class Copy(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(src, digest, "amd64")
 
+    def test_descriptor_disagrees(self):
+        src, digest = self.image("d")
+        path = src / "index.json"
+        index = json.loads(path.read_text())
+        index["manifests"][0]["platform"] = {"architecture": "arm64", "os": "linux"}
+        path.write_text(json.dumps(index))
+        with self.assertRaises(ValueError):
+            verify(src, digest, "amd64")
+
     def test_recovery(self):
         first, second = self.image("a"), self.image("b")
 

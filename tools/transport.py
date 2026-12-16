@@ -36,6 +36,9 @@ def verify(root, digest, arch):
     index = json.loads((root / "index.json").read_bytes())
     (descriptor,) = index["manifests"]
     check(descriptor["digest"] == digest and index["schemaVersion"] == 2)
+    if "platform" in descriptor:
+        platform = descriptor["platform"]
+        check(platform["os"] == "linux" and platform["architecture"] == arch)
     manifest = json.loads(blob(root, descriptor).read_bytes())
     config = json.loads(blob(root, manifest["config"]).read_bytes())
     check(config["os"] == "linux" and config["architecture"] == arch)

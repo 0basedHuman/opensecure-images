@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from policies.normalize import normalize, parse, require
+from tools.baseline import OUTPUTS
 from tools.transport import verify
 
 
@@ -41,6 +42,8 @@ def summarize(name):
         "sbom.cdx.json",
         "sbom.spdx.json",
     ]
+    for tool, expected in OUTPUTS.items():
+        require(status[tool]["outputs"] == {f: sha(p / f) for f in expected})
     syft, trivy, grype = (parse((p / f).read_bytes()) for f in files[:3])
     require(trivy["Metadata"]["ImageID"] == "sha256:" + blobs[1].name)
     for subject in (syft["source"]["metadata"], grype["source"]["target"]):
@@ -75,7 +78,7 @@ def summarize(name):
             grype["descriptor"]["version"],
         ],
         "feeds": {
-            "trivy": parse(Path(".private/trivy/db/metadata.json").read_bytes()),
+            "trivy": status["trivy"]["inputs"]["metadata"],
             "grype": {k: db[k] for k in ("built", "schemaVersion", "from")},
             "kev": kev["catalogVersion"],
             "kev_sha256": sha(Path(".private/kev.json")),
