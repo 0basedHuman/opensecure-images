@@ -44,3 +44,26 @@ Validate OCI content hashes, scanner versions, feed hashes and dates, package co
 ## Design references
 
 [Hummingbird](https://hummingbird-project.io/docs/background/containers/image-pipeline/) connects dependency updates, generated image definitions, integration testing and advisories. Keep the input graph and evidence per platform. [Wolfi's public tree](https://github.com/wolfi-dev/os/blob/main/CONTRIBUTING.md) is a read-only sync. Changes require internal handling by Chainguard engineers on a best-effort basis. Prefer actionable reproductions or contributions to [apko](https://github.com/chainguard-dev/apko) and [Melange](https://github.com/chainguard-dev/melange) under their individual rules. [Iron Bank](https://docs-ironbank.dso.mil/hardening/manifest/) illustrates input tracking, with [justifications](https://docs-ironbank.dso.mil/hardening/justifications/) separate from runtime testing. No certification or vendor approval is implied.
+
+## Replay of a recorded platform
+
+Use a fresh checkout for each replay and enough temporary disk for scanner databases and expanded layers. The December observation used Crane 0.22.1, Syft 1.57.2, Trivy 0.77.0 and Grype 0.122.1 on macOS arm64. Verify the tools independently. The following fetches the recorded Linux amd64 platform without starting its entrypoint. Keep private outputs out of Git.
+
+```sh
+set -eu
+umask 077
+mkdir -p .private/anonymous
+export DOCKER_CONFIG="$PWD/.private/anonymous"
+export GRYPE_DB_CACHE_DIR="$PWD/.private/grype"
+export TRIVY_CACHE_DIR="$PWD/.private/trivy"
+grype db update
+grype db status
+trivy image --download-db-only
+trivy image --download-java-db-only
+curl -fsS --max-time 60 https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json -o .private/kev.json
+python3 -m tools.fetch coder
+python3 -m tools.baseline coder
+python3 -m tools.summarize coder
+```
+
+Use the same family argument for all three commands. Process families serially to avoid cache contention. Refreshing summaries changes the working copy. Keep older evidence intact and review all generated fields before committing. The initial six measurements predate scanner binary and feed hashing in the collector. They contain report hashes and observed feed metadata. The native SBOM supplied Grype, while Trivy scanned the layout. Counts are observations, including unfixed and unknown findings. Differences in package URLs, Go version prefixes, advisory aliases, package backports and ecosystem coverage require manual resolution. Never infer vulnerability applicability from these counts. Review embedded and static dependencies independently. The [CISA KEV feed](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) snapshot provides prioritization only.

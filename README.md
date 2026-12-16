@@ -1,7 +1,23 @@
-# OpenSecure Images — bootstrap kit
+# OpenSecure Images
 
-This is the initial agent execution kit, not a working secure-image distribution. It contains the complete V4 implementation specification, root and worker contracts, an initial dependency graph, and a coordinator-only task ledger helper. No images or GitHub workflows are claimed operational.
+Research and verification tooling for developer workspaces and CPU inference containers. **No images are released.** The [inventory](docs/inventory.html) covers six upstream Linux amd64 images. Its digests identify the inputs to an investigation. None are project builds or recommendations.
 
-Start a Codex session in this directory (or copy these files into the verified project checkout) and give it the instruction in `START-CODEX.md`. The user authorized creation of the new public repository `0basedHuman/opensecure-images` and ordinary in-scope implementation/CI/release actions. Authenticate through your normal approved mechanism; never put tokens in this repository. The coding environment must actually support GitHub writes and agent execution. If a required capability is absent, continue independent work and record the blocker.
+Start with the [execution record](docs/STATUS.md), [opportunity matrix](docs/research/opportunity-matrix.md) and [review](docs/review.md). Open the inventory locally or inspect the [JSON measurements](docs/baseline). There are no supported tags, signing identities or compatibility claims yet.
 
-Run `python -m unittest discover -s tests -v` to test the bootstrap ledger. `python tools/swarm_ledger.py ready` displays dispatchable tasks. The master agent, not workers, owns state writes. The helper is not an LLM runtime or a release policy engine. Completion evidence is checked for presence only; the master and independent QA must verify its truth and all release gates.
+## Check the project locally
+
+Use Python 3.10 or later, uv, actionlint and zizmor. With a reviewed checkout run
+
+```sh
+make bootstrap
+make lint test validate
+make discover plan report
+```
+
+The catalog stays empty until an upstream comparison, licensing review and opportunity decision support selection. Empty results do not exercise any image operation. Read the [platform contract](docs/adr/001-platform.md) and [builder contract](docs/adr/002-build.md) before changing it. The [workspace example](examples/coder/README.md) requires a disposable external test environment.
+
+## How evidence is handled
+
+The [scan procedure](docs/research.md) resolves the platform manifest before inspection. Scan records include hashes of private reports, inventories, feed dates and failed attempts. They expire for release decisions. Separate [preflight checks](docs/security/policy.md) require digest-bound evidence. Critical, High, unknown severity and known exploited matches block without an override path. [Maintenance](docs/runbooks/maintenance.md) and validation have read-only workflows. Signing and publishing are disabled.
+
+See [security reporting](SECURITY.md) and [contribution guidance](CONTRIBUTING.md). This working name implies no vendor endorsement. Project licensing is pending a maintainer decision. Upstream software and models retain their own terms.
