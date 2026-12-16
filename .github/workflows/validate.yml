@@ -1,0 +1,31 @@
+name: Validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: '0.11.8'
+          enable-cache: false
+      - run: uv sync --locked --no-python-downloads
+      - run: .venv/bin/ruff check --isolated --target-version py310 --select E4,E7,E9,F .
+      - run: .venv/bin/pytest -q
+      - run: .venv/bin/python -m images validate
+      - run: .venv/bin/python tools/swarm_ledger.py status > /dev/null
+      - run: .venv/bin/python -m tools.maintenance validate
