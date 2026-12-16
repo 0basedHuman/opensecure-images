@@ -33,6 +33,19 @@ def string(value):
     return value
 
 
+def package_key(purl, tool):
+    # Trivy omits Syft's optional Debian source package qualifier.
+    if not purl:
+        return tool
+    base, _, query = string(purl).partition("?")
+    fields = sorted(
+        item
+        for item in query.split("&")
+        if item and not (base.startswith("pkg:deb/") and item.startswith("upstream="))
+    )
+    return base + ("?" + "&".join(fields) if fields else "")
+
+
 def normalize(syft, trivy, grype):
     packages = []
     groups = {}
@@ -58,7 +71,7 @@ def normalize(syft, trivy, grype):
         cves = [x for x in ids if re.fullmatch(r"CVE-\d{4}-\d{4,}", x)]
         canonical = cves[0] if len(cves) == 1 else advisory.upper()
         # Avoid merging identically named packages across ecosystems.
-        key = (canonical, string(name), string(version), string(purl) if purl else tool)
+        key = (canonical, string(name), string(version), package_key(purl, tool))
         group = groups.setdefault(
             key,
             {
@@ -70,7 +83,13 @@ def normalize(syft, trivy, grype):
             },
         )
         group["observations"].append(
-            dict(tool=tool, aliases=ids, severity=string(severity).upper(), **metadata)
+            dict(
+                tool=tool,
+                original_purl=purl,
+                aliases=ids,
+                severity=string(severity).upper(),
+                **metadata,
+            )
         )
 
     for target in trivy["Results"]:

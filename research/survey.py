@@ -49,7 +49,7 @@ def inspect(repo):
         except (subprocess.SubprocessError, ValueError, KeyError, TypeError):
             item["errors"].append(base + endpoint)
     tag = next((r[0] for r in item.get("releases", []) if not r[2] and
-                not re.search(r"rc|alpha|beta|dev", r[0], re.I)), None)
+                not re.search(r"rc|alpha|beta|dev", r[0], re.IGNORECASE)), None)
     ref = "refs/tags/" + tag if tag and re.fullmatch("[a-zA-Z0-9._+-]+", tag) else "HEAD"
     item["survey_ref"] = ref
     try:

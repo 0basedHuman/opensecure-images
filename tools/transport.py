@@ -1,4 +1,5 @@
 """Local OCI rehearsal only. No registry, signing authority or release credentials."""
+
 import fcntl
 import hashlib
 import json
@@ -33,7 +34,7 @@ def verify(root, digest, arch):
     for filename in ("index.json", "oci-layout"):
         check((root / filename).is_file() and not (root / filename).is_symlink())
     index = json.loads((root / "index.json").read_bytes())
-    descriptor, = index["manifests"]
+    (descriptor,) = index["manifests"]
     check(descriptor["digest"] == digest and index["schemaVersion"] == 2)
     manifest = json.loads(blob(root, descriptor).read_bytes())
     config = json.loads(blob(root, manifest["config"]).read_bytes())
@@ -52,7 +53,7 @@ def rehearse(source, store, version, digest, arch, previous, sequence, readback)
         journal = store / "journal.json"
         history = json.loads(journal.read_bytes()) if journal.exists() else []
         current = history[-1] if history else None
-        event = dict(version=version, digest=digest, sequence=sequence)
+        event = {"version": version, "digest": digest, "sequence": sequence}
         dest = store / ("version-" + version)
         if event == current:
             verify(dest, digest, arch)

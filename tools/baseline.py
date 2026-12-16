@@ -1,4 +1,5 @@
 """Scan an anonymous, digest-pinned upstream OCI layout. Never run image code."""
+
 import json
 import os
 import subprocess
@@ -7,17 +8,29 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(".private").resolve()
-os.environ.update(DOCKER_CONFIG=str(ROOT / "anonymous"), GRYPE_DB_AUTO_UPDATE="false",
-                  GRYPE_DB_CACHE_DIR=str(ROOT / "grype"), TRIVY_CACHE_DIR=str(ROOT / "trivy"),
-                  SYFT_CHECK_FOR_APP_UPDATE="false", GRYPE_CHECK_FOR_APP_UPDATE="false")
+os.environ.update(
+    DOCKER_CONFIG=str(ROOT / "anonymous"),
+    GRYPE_DB_AUTO_UPDATE="false",
+    GRYPE_DB_CACHE_DIR=str(ROOT / "grype"),
+    TRIVY_CACHE_DIR=str(ROOT / "trivy"),
+    SYFT_CHECK_FOR_APP_UPDATE="false",
+    GRYPE_CHECK_FOR_APP_UPDATE="false",
+)
 
 
 def scan(name):
     directory = ROOT / "raw" / name
-    if name not in {"coder", "llama-cpp", "infinity", "docling-serve", "speaches", "xinference"}:
+    if name not in {
+        "coder",
+        "llama-cpp",
+        "infinity",
+        "docling-serve",
+        "speaches",
+        "xinference",
+    }:
         raise ValueError("unknown family")
     digest = (directory / "digest").read_text().strip()
-    manifest, = json.loads((directory / "oci/index.json").read_text())["manifests"]
+    (manifest,) = json.loads((directory / "oci/index.json").read_text())["manifests"]
     if manifest["digest"] != digest:
         raise ValueError("digest substitution")
     steps = {
@@ -31,15 +44,33 @@ def scan(name):
             continue
         with (directory / (step + ".log")).open("w") as log:
             try:
-                code = subprocess.run(command.split(), cwd=directory, timeout=600,
-                                      stdout=log, stderr=subprocess.STDOUT).returncode
+                code = subprocess.run(
+                    command.split(),
+                    check=False,
+                    cwd=directory,
+                    timeout=600,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                ).returncode
             except subprocess.TimeoutExpired:
                 code = 124
-        result.write_text(json.dumps(dict(exit=code, command=command, digest=digest,
-                                          at=datetime.now(timezone.utc).isoformat())))
+        result.write_text(
+            json.dumps(
+                {
+                    "exit": code,
+                    "command": command,
+                    "digest": digest,
+                    "at": datetime.now(timezone.utc).isoformat(),
+                }
+            )
+        )
         print(name, step, code, flush=True)
-    return all(json.loads((directory / (s + ".status")).read_text())["exit"] == 0 for s in steps)
+    return all(
+        json.loads((directory / (s + ".status")).read_text())["exit"] == 0
+        for s in steps
+    )
 
 
 if __name__ == "__main__":
-    sys.exit(int(not all([scan(n) for n in sys.argv[1:]])))
+    results = [scan(n) for n in sys.argv[1:]]
+    sys.exit(int(not results or not all(results)))
