@@ -86,7 +86,8 @@ def scans(root, manifest, now):
         require(
             metadata["architecture"] == manifest["arch"] and metadata["os"] == "linux"
         )
-    require(grype["source"]["target"]["imageID"] == image["imageID"])
+    for key in ("imageID", "manifestDigest", "architecture", "os"):
+        require(grype["source"]["target"][key] == image[key])
     for name, version in zip(
         SCANS[:3],
         (

@@ -91,6 +91,11 @@ class Preflight(unittest.TestCase):
         self.target["Packages"] = [self.package]
         self.files["grype.json"]["source"]["target"]["imageID"] = "sha256:" + "c" * 64
         self.assertFalse(self.decision()["eligible"])
+        self.files["grype.json"]["source"]["target"]["imageID"] = "sha256:" + "b" * 64
+        self.files["grype.json"]["source"]["target"]["manifestDigest"] = (
+            "sha256:" + "b" * 64
+        )
+        self.assertFalse(self.decision()["eligible"])
         self.files["grype.json"] = {"matches": []}
         self.assertFalse(self.decision()["eligible"])
 
