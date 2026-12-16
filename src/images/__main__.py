@@ -1,5 +1,4 @@
 import argparse
-import hashlib
 import json
 import subprocess
 import sys
@@ -9,8 +8,8 @@ from pathlib import Path
 from jsonschema import ValidationError
 
 from .adapters import dispatch
-from .catalog import DIGEST, Schema, load, read
-from .discovery import context_hash, reconcile, resolve
+from .catalog import DIGEST, Schema, digest, load, read
+from .discovery import context_hash, reconcile, require_stable, resolve
 
 ALL = ("validate", "discover", "report", "plan")
 SINGLE = ("resolve", "build", "test", "scan", "rescan", "compare", "verify", "promote")
@@ -75,7 +74,8 @@ def bind(v, directory):
         raise ValueError("ineligible")
     if (
         any(manifest[k] != v.intent[k] for k in ("family", "variant"))
-        or manifest["lock_sha256"] != hashlib.sha256(lock.read_bytes()).hexdigest()
+        or digest(read(lock)) != digest(v.lock)
+        or manifest["lock_sha256"] != digest(v.lock).removeprefix("sha256:")
     ):
         raise ValueError("wrong evidence context")
 
@@ -98,6 +98,8 @@ def execute(args, v):
         }
     context = context_hash(data["id"])
     lock = v.checked(context)
+    if data["selection"] == "stable-release":
+        require_stable(lock["version"])
     if cmd == "validate":
         return "locked"
     if cmd == "plan":

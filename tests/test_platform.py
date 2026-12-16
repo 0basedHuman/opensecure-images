@@ -226,8 +226,6 @@ def test_bad_arch_lock(setup):
 
 
 def test_binding(setup):
-    import hashlib
-
     from images.__main__ import bind
 
     file = Path("preflight.json")
@@ -236,12 +234,14 @@ def test_binding(setup):
             {
                 "family": "fixture",
                 "variant": "cpu",
-                "lock_sha256": hashlib.sha256(LOCK.read_bytes()).hexdigest(),
+                "lock_sha256": d.digest(setup.lock).removeprefix("sha256:"),
             }
         )
     )
     bind(setup, Path("."))
-    LOCK.write_bytes(LOCK.read_bytes() + b" ")
+    LOCK.write_text(json.dumps(setup.lock, indent=2, sort_keys=True))
+    bind(setup, Path("."))
+    LOCK.write_text(json.dumps(setup.lock | {"source": "b" * 40}))
     with pytest.raises(ValueError):
         bind(setup, Path("."))
 
@@ -253,3 +253,30 @@ def test_delta():
     a = {"packages": [row], "findings": []}
     b = {"packages": [], "findings": []}
     assert delta(a, b)["packages"] == {"only_baseline": [row], "only_candidate": []}
+
+
+@pytest.mark.parametrize(
+    "tag", ["v0.9.0-rc.3", "0.9.0a1", "v01.2.3", "v3.0.0-beta", "nightly"]
+)
+def test_conflicting_stable_label(setup, monkeypatch, tag):
+    release = Mock(return_value={"draft": False, "prerelease": False, "tag_name": tag})
+    monkeypatch.setattr(d, "github", release)
+    with pytest.raises(ValueError, match="unsupported stable"):
+        d.resolve(setup)
+    release.assert_called_once()
+
+
+def test_prerelease_lock(setup, monkeypatch):
+    LOCK.write_text(json.dumps(setup.lock | {"version": "v0.9.0-rc.3"}))
+    monkeypatch.setattr(sys, "argv", ["images", "validate"])
+    assert main() == 1
+
+
+def test_wrong_manifest_lock(setup):
+    from images.__main__ import bind
+
+    Path("preflight.json").write_text(
+        json.dumps({"family": "fixture", "variant": "cpu", "lock_sha256": "c" * 64})
+    )
+    with pytest.raises(ValueError):
+        bind(setup, Path("."))
