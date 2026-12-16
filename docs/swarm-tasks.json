@@ -202,10 +202,15 @@
         "platform"
       ],
       "objective": "Implement reusable secure builders and package verification.",
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
       "owner": "/root/platform",
-      "evidence": [],
+      "evidence": [
+        "9a9a5e0",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "reason": null,
       "allowed_paths": [
         "src/images/buildkit.py",
@@ -220,7 +225,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:21:58.952472+00:00",
       "heartbeat_at": "2026-12-16T06:25:44.747854+00:00",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.099672+00:00",
       "history": [
         {
           "action": "claim",
@@ -235,6 +240,18 @@
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.099672+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": [
+            "9a9a5e0",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -298,23 +315,45 @@
         "security"
       ],
       "objective": "Implement safe CI, evidence, signing and promotion logic.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/review.md",
+        "docs/STATUS.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "Read-only validation only. No verified destination, protected signing identity or eligible candidate for end-to-end CI.",
+      "allowed_paths": [
+        "docs/review.md"
+      ],
+      "commands": "Review delivery dependencies and native host capabilities",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Implement safe CI, evidence, signing and promotion logic.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "started_at": "2026-12-16T06:32:31.101326+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.101326+00:00",
+      "finished_at": "2026-12-16T06:32:31.101486+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.101326+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.101486+00:00",
+          "owner": "/root",
+          "reason": "Read-only validation only. No verified destination, protected signing identity or eligible candidate for end-to-end CI.",
+          "evidence": [
+            "docs/review.md",
+            "docs/STATUS.md"
+          ]
+        }
+      ]
     },
     {
       "id": "release-coder",
@@ -746,23 +785,45 @@
         "security"
       ],
       "objective": "Investigate and implement authorized supported GPU/FIPS variants; record precise blockers.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/review.md",
+        "docs/STATUS.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "No approved accelerator, module rights, validated operating environment or independent review.",
+      "allowed_paths": [
+        "docs/review.md"
+      ],
+      "commands": "Review delivery dependencies and native host capabilities",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Investigate and implement authorized supported GPU/FIPS variants; record precise blockers.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "started_at": "2026-12-16T06:32:31.101581+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.101581+00:00",
+      "finished_at": "2026-12-16T06:32:31.101864+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.101581+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.101864+00:00",
+          "owner": "/root",
+          "reason": "No approved accelerator, module rights, validated operating environment or independent review.",
+          "evidence": [
+            "docs/review.md",
+            "docs/STATUS.md"
+          ]
+        }
+      ]
     },
     {
       "id": "catalog",
@@ -827,23 +888,46 @@
         "research"
       ],
       "objective": "Qualify coder with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/baseline/coder.json",
+        "docs/review.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "allowed_paths": [
+        "docs/review.md",
+        "research/opportunities.json"
+      ],
+      "commands": "Review baseline digest and scanner reports against G00",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Qualify coder with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "gates": "G00",
+      "started_at": "2026-12-16T06:32:31.099777+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.099777+00:00",
+      "finished_at": "2026-12-16T06:32:31.099950+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.099777+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.099950+00:00",
+          "owner": "/root",
+          "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+          "evidence": [
+            "docs/baseline/coder.json",
+            "docs/review.md"
+          ]
+        }
+      ]
     },
     {
       "id": "qualify-llama-cpp",
@@ -852,23 +936,46 @@
         "research"
       ],
       "objective": "Qualify llama-cpp with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/baseline/llama-cpp.json",
+        "docs/review.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "allowed_paths": [
+        "docs/review.md",
+        "research/opportunities.json"
+      ],
+      "commands": "Review baseline digest and scanner reports against G00",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Qualify llama-cpp with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "gates": "G00",
+      "started_at": "2026-12-16T06:32:31.100050+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.100050+00:00",
+      "finished_at": "2026-12-16T06:32:31.100216+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.100050+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.100216+00:00",
+          "owner": "/root",
+          "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+          "evidence": [
+            "docs/baseline/llama-cpp.json",
+            "docs/review.md"
+          ]
+        }
+      ]
     },
     {
       "id": "qualify-infinity",
@@ -877,23 +984,46 @@
         "research"
       ],
       "objective": "Qualify infinity with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/baseline/infinity.json",
+        "docs/review.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "allowed_paths": [
+        "docs/review.md",
+        "research/opportunities.json"
+      ],
+      "commands": "Review baseline digest and scanner reports against G00",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Qualify infinity with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "gates": "G00",
+      "started_at": "2026-12-16T06:32:31.100310+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.100310+00:00",
+      "finished_at": "2026-12-16T06:32:31.100470+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.100310+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.100470+00:00",
+          "owner": "/root",
+          "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+          "evidence": [
+            "docs/baseline/infinity.json",
+            "docs/review.md"
+          ]
+        }
+      ]
     },
     {
       "id": "qualify-docling-serve",
@@ -902,23 +1032,46 @@
         "research"
       ],
       "objective": "Qualify docling-serve with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/baseline/docling-serve.json",
+        "docs/review.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "allowed_paths": [
+        "docs/review.md",
+        "research/opportunities.json"
+      ],
+      "commands": "Review baseline digest and scanner reports against G00",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Qualify docling-serve with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "gates": "G00",
+      "started_at": "2026-12-16T06:32:31.100567+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.100567+00:00",
+      "finished_at": "2026-12-16T06:32:31.100724+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.100567+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.100724+00:00",
+          "owner": "/root",
+          "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+          "evidence": [
+            "docs/baseline/docling-serve.json",
+            "docs/review.md"
+          ]
+        }
+      ]
     },
     {
       "id": "qualify-speaches",
@@ -927,23 +1080,46 @@
         "research"
       ],
       "objective": "Qualify speaches with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/baseline/speaches.json",
+        "docs/review.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "allowed_paths": [
+        "docs/review.md",
+        "research/opportunities.json"
+      ],
+      "commands": "Review baseline digest and scanner reports against G00",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Qualify speaches with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "gates": "G00",
+      "started_at": "2026-12-16T06:32:31.100821+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.100821+00:00",
+      "finished_at": "2026-12-16T06:32:31.100978+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.100821+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.100978+00:00",
+          "owner": "/root",
+          "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+          "evidence": [
+            "docs/baseline/speaches.json",
+            "docs/review.md"
+          ]
+        }
+      ]
     },
     {
       "id": "qualify-xinference",
@@ -952,33 +1128,61 @@
         "research"
       ],
       "objective": "Qualify xinference with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
-      "evidence": [],
-      "reason": null,
-      "allowed_paths": [
-        "unassigned"
+      "state": "blocked",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [
+        "docs/baseline/xinference.json",
+        "docs/review.md"
       ],
-      "commands": "pending dispatch",
-      "base_commit": null,
-      "branch": null,
-      "worktree": null,
+      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "allowed_paths": [
+        "docs/review.md",
+        "research/opportunities.json"
+      ],
+      "commands": "Review baseline digest and scanner reports against G00",
+      "base_commit": "ce13dc0930a219b4bea6a72c26e41b02743ef439",
+      "branch": "main",
+      "worktree": ".",
       "expected_output": "Qualify xinference with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
-      "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": null,
-      "heartbeat_at": null,
-      "finished_at": null
+      "gates": "G00",
+      "started_at": "2026-12-16T06:32:31.101072+00:00",
+      "heartbeat_at": "2026-12-16T06:32:31.101072+00:00",
+      "finished_at": "2026-12-16T06:32:31.101229+00:00",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:32:31.101072+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-16T06:32:31.101229+00:00",
+          "owner": "/root",
+          "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+          "evidence": [
+            "docs/baseline/xinference.json",
+            "docs/review.md"
+          ]
+        }
+      ]
     },
     {
       "id": "baseline",
       "role": "master",
       "objective": "Capture upstream inventory and scan evidence",
       "depends_on": [],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
       "owner": "/root",
-      "evidence": [],
+      "evidence": [
+        "docs/baseline",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "reason": null,
       "allowed_paths": [
         "tools/baseline.py",
@@ -992,7 +1196,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646870+00:00",
       "heartbeat_at": "2026-12-16T06:25:44.748217+00:00",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.098222+00:00",
       "history": [
         {
           "action": "claim",
@@ -1014,6 +1218,18 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.098222+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": [
+            "docs/baseline",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -1022,10 +1238,15 @@
       "role": "master",
       "objective": "Validate OCI copy and rollback offline",
       "depends_on": [],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
       "owner": "/root",
-      "evidence": [],
+      "evidence": [
+        "tests/test_transport.py",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "reason": null,
       "allowed_paths": [
         "tools/transport.py",
@@ -1039,7 +1260,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-16T06:17:13.646987+00:00",
       "heartbeat_at": "2026-12-16T06:25:44.748345+00:00",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.098469+00:00",
       "history": [
         {
           "action": "claim",
@@ -1061,6 +1282,18 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.098469+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": [
+            "tests/test_transport.py",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -1117,12 +1350,17 @@
         "platform",
         "security"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "d60391f",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "expected_output": "Digest-pinned workspace validation harness and negative cases",
       "gates": "V4 sections 6,8,9,12 as applicable",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.098601+00:00",
       "owner": "/root/research",
       "started_at": "2026-12-16T06:21:58.952201+00:00",
       "heartbeat_at": "2026-12-16T06:25:44.747988+00:00",
@@ -1141,6 +1379,18 @@
           "owner": "/root/research",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.098601+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": [
+            "d60391f",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1161,12 +1411,17 @@
         "platform",
         "security"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "f7e572c",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "expected_output": "Read-only CI, scheduled discovery and safe empty-catalog handling",
       "gates": "V4 sections 6,8,9,12 as applicable",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.098737+00:00",
       "owner": "/root/security",
       "started_at": "2026-12-16T06:21:58.952343+00:00",
       "heartbeat_at": "2026-12-16T06:25:44.748107+00:00",
@@ -1185,6 +1440,18 @@
           "owner": "/root/security",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.098737+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": [
+            "f7e572c",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1251,12 +1518,17 @@
         "interim",
         "qa-review"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "192b6ed",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "expected_output": "Bind embedded Grype validity and authenticated runtime proof to preflight",
       "gates": "review regression tests",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.098872+00:00",
       "owner": "/root/security",
       "started_at": "2026-12-16T06:26:32.638927+00:00",
       "heartbeat_at": "2026-12-16T06:26:32.638927+00:00",
@@ -1268,6 +1540,18 @@
           "owner": "/root/security",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.098872+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": [
+            "192b6ed",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1288,12 +1572,17 @@
         "interim",
         "qa-review"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "0f1074e",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "expected_output": "Verify Docker settings and restart readiness with negative tests",
       "gates": "review regression tests",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.099009+00:00",
       "owner": "/root/research",
       "started_at": "2026-12-16T06:26:32.639074+00:00",
       "heartbeat_at": "2026-12-16T06:26:32.639074+00:00",
@@ -1305,6 +1594,18 @@
           "owner": "/root/research",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.099009+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": [
+            "0f1074e",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1325,12 +1626,17 @@
         "interim",
         "qa-review"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "8518576",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
       "expected_output": "Reject prereleases and align canonical lock identity",
       "gates": "review regression tests",
-      "finished_at": null,
+      "finished_at": "2026-12-16T06:32:31.099146+00:00",
       "owner": "/root/platform",
       "started_at": "2026-12-16T06:26:32.639217+00:00",
       "heartbeat_at": "2026-12-16T06:26:32.639217+00:00",
@@ -1342,6 +1648,18 @@
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.099146+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": [
+            "8518576",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1354,6 +1672,108 @@
       "base_commit": "a69946a2fc52f6931f5509bc67a6ceeadd81724a",
       "branch": "work/fix-platform",
       "worktree": ".worktrees/fix-platform"
+    },
+    {
+      "id": "retest",
+      "role": "reviewer",
+      "objective": "Recheck platform, workspace, security-independent build and transport changes",
+      "depends_on": [
+        "interim"
+      ],
+      "state": "completed",
+      "attempt": 1,
+      "evidence": [
+        "docs/review.md",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
+      "expected_output": "Recheck platform, workspace, security-independent build and transport changes",
+      "gates": "V4 15,16",
+      "finished_at": "2026-12-16T06:32:31.099318+00:00",
+      "owner": "/root/security",
+      "started_at": "2026-12-16T06:30:11.659063+00:00",
+      "heartbeat_at": "2026-12-16T06:30:11.659063+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:30:11.659063+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.099318+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": [
+            "docs/review.md",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
+        }
+      ],
+      "allowed_paths": [
+        "read-only"
+      ],
+      "commands": "git diff",
+      "base_commit": "2859128c6a51467e53222ec34bdab0ae3d07afa8",
+      "branch": "main",
+      "worktree": "."
+    },
+    {
+      "id": "policy-review",
+      "role": "reviewer",
+      "objective": "Recheck preflight, workflow and readback changes",
+      "depends_on": [
+        "interim"
+      ],
+      "state": "completed",
+      "attempt": 1,
+      "evidence": [
+        "docs/review.md",
+        "ce13dc0",
+        "docs/STATUS.md",
+        "docs/review.md"
+      ],
+      "expected_output": "Recheck preflight, workflow and readback changes",
+      "gates": "V4 15,16",
+      "finished_at": "2026-12-16T06:32:31.099487+00:00",
+      "owner": "/root/platform",
+      "started_at": "2026-12-16T06:30:11.659335+00:00",
+      "heartbeat_at": "2026-12-16T06:30:11.659335+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:30:11.659335+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-16T06:32:31.099487+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": [
+            "docs/review.md",
+            "ce13dc0",
+            "docs/STATUS.md",
+            "docs/review.md"
+          ]
+        }
+      ],
+      "allowed_paths": [
+        "read-only"
+      ],
+      "commands": "git diff",
+      "base_commit": "2859128c6a51467e53222ec34bdab0ae3d07afa8",
+      "branch": "main",
+      "worktree": "."
     }
   ]
 }
