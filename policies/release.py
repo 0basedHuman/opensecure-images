@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -37,6 +38,7 @@ FAMILIES = {
 }
 SCANS = ("sbom.syft.json", "trivy.json", "grype.json", "kev.json")
 INVALID = (
+    ET.ParseError,
     KeyError,
     TypeError,
     ValueError,
@@ -60,6 +62,57 @@ def read(root, name, checksum):
     return parse(raw)
 
 
+def runtime(root, evidence, manifest, now):
+    report = read(root, "runtime-report.json", evidence["runtime_sha256"])
+    require(re.fullmatch(r"[1-9][0-9]{0,19}", evidence["run_id"]))
+    require(report["run_id"] == evidence["run_id"])
+    for key in ("digest", "arch", "lock_sha256", "family", "variant"):
+        require(report[key] == manifest[key])
+    require(fresh(report["completed"], now))
+    require(report["cleanup"] is True and report["passed"] is True)
+    path = root / "junit.xml"
+    require(path.is_file() and not path.is_symlink())
+    with path.open("rb") as f:
+        raw = f.read(1048577)
+    require(
+        len(raw) <= 1048576
+        and hashlib.sha256(raw).hexdigest() == report["junit_sha256"]
+    )
+    # Accept only the small, UTF-8, declaration-free suite emitted by the harness.
+    require(b"<!" not in raw and b"<?" not in raw and b"\0" not in raw)
+    suite = ET.fromstring(raw.decode("utf-8"))
+    require(
+        set(suite.attrib)
+        <= {
+            "run_id",
+            "digest",
+            "arch",
+            "name",
+            "time",
+            "tests",
+            "failures",
+            "errors",
+            "skipped",
+            "disabled",
+        }
+    )
+    require(suite.tag == "testsuite" and len(suite) > 0)
+    for key in ("run_id", "digest", "arch"):
+        require(suite.get(key) == report[key])
+    require(suite.get("tests") == str(len(suite)) and suite.get("failures") == "0")
+    require(all(suite.get(k, "0") == "0" for k in ("skipped", "errors", "disabled")))
+    expected = (
+        "agent-restart" if manifest["family"] == "coder-workspace" else "real-model"
+    )
+    names = set()
+    for case in suite:
+        require(case.tag == "testcase" and case.get("status", "passed") == "passed")
+        require(set(case.attrib) <= {"name", "status", "time", "classname"})
+        require(all(child.tag == "system-out" and len(child) == 0 for child in case))
+        names.add(string(case.get("name")))
+    require(len(names) == len(suite) and expected in names)
+
+
 def scans(root, manifest, now):
     reports = []
     require(set(manifest["scans"]) == set(SCANS))
@@ -76,6 +129,9 @@ def scans(root, manifest, now):
     require(
         grype["descriptor"]["name"] == "grype" and syft["descriptor"]["name"] == "syft"
     )
+    status = grype["descriptor"]["db"]["status"]
+    require(status["valid"] is True and fresh(status["built"], now))
+    require(status["built"] == manifest["scans"]["grype.json"]["database"])
     # A scanner's empty matches array is meaningful only with a bound subject.
     image = syft["source"]["metadata"]
     require(image["manifestDigest"] == manifest["digest"])
@@ -172,6 +228,8 @@ def evaluate(root, digest, arch, manifest_sha256, post_copy=False, now=None):
                 )
             required = set(names.split())
             evidence = read(root, gate + ".json", manifest["checks"][gate])
+            if gate == "A08":
+                runtime(root, evidence, manifest, now)
             if (
                 evidence["digest"] == digest
                 and evidence["arch"] == arch

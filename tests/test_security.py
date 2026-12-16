@@ -35,6 +35,13 @@ class Preflight(unittest.TestCase):
             scans={},
             exceptions=[],
         )
+        self.runtime = dict(
+            subject, run_id="123", completed=STAMP, passed=True, cleanup=True
+        )
+        self.junit = (
+            f'<testsuite run_id="123" digest="{DIGEST}" arch="amd64" tests="1" failures="0">'
+            '<testcase name="agent-restart"/></testsuite>'
+        )
         self.files = {}
         for gate, names in CHECKS.items():
             if gate == "A08":
@@ -66,6 +73,9 @@ class Preflight(unittest.TestCase):
             "Results": [self.target],
         }
         self.files["grype.json"] = {"descriptor": {"name": "grype"}, "matches": []}
+        self.files["grype.json"]["descriptor"]["db"] = {
+            "status": {"built": STAMP, "valid": True}
+        }
         self.files["kev.json"] = {"count": 1, "vulnerabilities": [{"cveID": CVE}]}
 
         image = {
@@ -84,6 +94,56 @@ class Preflight(unittest.TestCase):
         self.files["trivy.json"]["Trivy"] = {"Version": "fixture"}
         for name in ("sbom.syft.json", "grype.json"):
             self.files[name]["descriptor"]["version"] = "fixture"
+
+    def test_grype_embedded_status(self):
+        db = self.files["grype.json"]["descriptor"]["db"]
+        for status in (
+            {},
+            {"valid": 1, "built": STAMP},
+            {"valid": False, "built": STAMP},
+            {"valid": True, "built": "2025-12-31T23:59:00Z"},
+            {"valid": True, "built": "2025-01-01T00:00:00Z"},
+        ):
+            db["status"] = status
+            self.assertFalse(self.decision()["eligible"])
+
+    def test_runtime_subject(self):
+        for key, value in (
+            ("run_id", "999"),
+            ("cleanup", False),
+            ("passed", 1),
+            ("digest", "wrong"),
+            ("arch", "arm64"),
+            ("completed", "2025-01-01T00:00:00Z"),
+        ):
+            before = self.runtime[key]
+            self.runtime[key] = value
+            self.assertFalse(self.decision()["eligible"])
+            self.runtime[key] = before
+
+    def test_junit(self):
+        good = self.junit
+        for bad in (
+            "",
+            "<",
+            "<!DOCTYPE foo>" + good,
+            good.replace("123", "124"),
+            good.replace("agent-restart", "demo"),
+            good.replace("amd64", "arm64"),
+            good.replace(DIGEST, "wrong"),
+            good.replace('failures="0"', 'failures="1"'),
+            good.replace("/>", "><skipped/></testcase>"),
+            good.replace("/>", "><failure/></testcase>"),
+        ):
+            self.junit = bad
+            self.assertFalse(self.decision()["eligible"])
+        self.junit = good
+        sha = self.seal()
+        (self.root / "junit.xml").write_text(good + " ")
+        self.assertFalse(self.decision(sha=sha)["eligible"])
+        sha = self.seal()
+        (self.root / "runtime-report.json").unlink()
+        self.assertFalse(self.decision(sha=sha)["eligible"])
 
     def test_empty_and_wrong_image(self):
         self.target["Packages"] = []
@@ -105,6 +165,12 @@ class Preflight(unittest.TestCase):
         return hashlib.sha256(raw).hexdigest()
 
     def seal(self):
+        raw = self.junit.encode()
+        (self.root / "junit.xml").write_bytes(raw)
+        self.runtime["junit_sha256"] = hashlib.sha256(raw).hexdigest()
+        self.files["A08.json"].update(
+            run_id="123", runtime_sha256=self.write("runtime-report.json", self.runtime)
+        )
         for name, data in self.files.items():
             sha = self.write(name, data)
             if name in SCANS:
