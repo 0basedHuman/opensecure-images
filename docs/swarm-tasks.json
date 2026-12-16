@@ -6,44 +6,138 @@
       "role": "master",
       "depends_on": [],
       "objective": "Verify environment, GitHub identity and target; create repo if authorized; record proof.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
+      "state": "running",
+      "attempt": 1,
+      "owner": "/root",
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "docs/STATUS.md"
+      ],
+      "commands": "gh api user; gh repo view 0basedHuman/opensecure-images",
+      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "branch": "main",
+      "worktree": ".",
+      "expected_output": "Verify environment, GitHub identity and target; create repo if authorized; record proof.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": "2026-12-16T06:17:13.646133+00:00",
+      "heartbeat_at": "2026-12-16T06:17:13.646133+00:00",
+      "finished_at": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:17:13.646133+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        }
+      ]
     },
     {
       "id": "research",
       "role": "research",
       "depends_on": [],
       "objective": "Survey catalogs and define shared opportunity research methodology; individual qualification tasks record per-family G00 evidence.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
+      "state": "running",
+      "attempt": 1,
+      "owner": "/root/research",
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "research",
+        "docs/research",
+        "docs/research.md"
+      ],
+      "commands": "python3 -m json.tool research/opportunities.json",
+      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "branch": "work/research",
+      "worktree": ".worktrees/research",
+      "expected_output": "Survey catalogs and define shared opportunity research methodology; individual qualification tasks record per-family G00 evidence.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": "2026-12-16T06:17:13.646379+00:00",
+      "heartbeat_at": "2026-12-16T06:17:13.646379+00:00",
+      "finished_at": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:17:13.646379+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        }
+      ]
     },
     {
       "id": "platform",
       "role": "platform",
       "depends_on": [],
       "objective": "Implement catalog, locking, shared interfaces and build/reconcile CLI.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
+      "state": "running",
+      "attempt": 1,
+      "owner": "/root/platform",
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "src/images",
+        "catalog",
+        "pyproject.toml",
+        "uv.lock",
+        "tests/test_platform.py",
+        "docs/adr"
+      ],
+      "commands": "uv run pytest tests/test_platform.py",
+      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "branch": "work/platform",
+      "worktree": ".worktrees/platform",
+      "expected_output": "Implement catalog, locking, shared interfaces and build/reconcile CLI.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": "2026-12-16T06:17:13.646583+00:00",
+      "heartbeat_at": "2026-12-16T06:17:13.646583+00:00",
+      "finished_at": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:17:13.646583+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        }
+      ]
     },
     {
       "id": "security",
       "role": "security",
       "depends_on": [],
       "objective": "Implement policy/scanner contracts, threat model and negative tests.",
-      "state": "pending",
-      "attempt": 0,
-      "owner": null,
+      "state": "running",
+      "attempt": 1,
+      "owner": "/root/security",
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "policies",
+        "tests/test_security.py",
+        "docs/security",
+        "SECURITY.md"
+      ],
+      "commands": "python3 -m unittest discover -s tests -p test_security.py",
+      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "branch": "work/security",
+      "worktree": ".worktrees/security",
+      "expected_output": "Implement policy/scanner contracts, threat model and negative tests.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": "2026-12-16T06:17:13.646716+00:00",
+      "heartbeat_at": "2026-12-16T06:17:13.646716+00:00",
+      "finished_at": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:17:13.646716+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        }
+      ]
     },
     {
       "id": "builders",
@@ -56,7 +150,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement reusable secure builders and package verification.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "coder",
@@ -71,7 +177,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement qualified Coder workspace with real agent tests.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qa-coder",
@@ -84,7 +202,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Independently verify actual Coder digest and functional/security gates.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "ci",
@@ -98,7 +228,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement safe CI, evidence, signing and promotion logic.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "release-coder",
@@ -113,7 +255,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Run remote workflow and verify first qualified CPU release.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "llama-cpp",
@@ -128,7 +282,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement qualified llama-cpp CPU variant or evidence-backed replacement.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qa-llama-cpp",
@@ -141,7 +307,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Independently verify exact llama-cpp candidate and gates.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "release-llama-cpp",
@@ -156,7 +334,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Run remote CI and verify llama-cpp release if all gates pass.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "infinity",
@@ -171,7 +361,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement qualified infinity CPU variant or evidence-backed replacement.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qa-infinity",
@@ -184,7 +386,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Independently verify exact infinity candidate and gates.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "release-infinity",
@@ -199,7 +413,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Run remote CI and verify infinity release if all gates pass.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "docling-serve",
@@ -214,7 +440,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement qualified docling-serve CPU variant or evidence-backed replacement.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qa-docling-serve",
@@ -227,7 +465,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Independently verify exact docling-serve candidate and gates.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "release-docling-serve",
@@ -242,7 +492,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Run remote CI and verify docling-serve release if all gates pass.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "speaches",
@@ -257,7 +519,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement qualified speaches CPU variant or evidence-backed replacement.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qa-speaches",
@@ -270,7 +544,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Independently verify exact speaches candidate and gates.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "release-speaches",
@@ -285,7 +571,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Run remote CI and verify speaches release if all gates pass.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "xinference",
@@ -300,7 +598,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement qualified xinference CPU variant or evidence-backed replacement.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qa-xinference",
@@ -313,7 +623,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Independently verify exact xinference candidate and gates.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "release-xinference",
@@ -328,7 +650,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Run remote CI and verify xinference release if all gates pass.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "gpu-crypto",
@@ -342,7 +676,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Investigate and implement authorized supported GPU/FIPS variants; record precise blockers.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "catalog",
@@ -355,7 +701,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Implement catalog renderer, contribution docs and evidence update mechanism locally; publish actual catalog when release data exists.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "final-review",
@@ -374,7 +732,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Review full delivered system, CI, evidence, acceptance matrix and remaining blockers. Interim reviews must occur even with blocked release tasks; final completion requires all applicable gates.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qualify-coder",
@@ -387,7 +757,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Qualify coder with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qualify-llama-cpp",
@@ -400,7 +782,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Qualify llama-cpp with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qualify-infinity",
@@ -413,7 +807,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Qualify infinity with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qualify-docling-serve",
@@ -426,7 +832,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Qualify docling-serve with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qualify-speaches",
@@ -439,7 +857,19 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Qualify speaches with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     },
     {
       "id": "qualify-xinference",
@@ -452,7 +882,108 @@
       "attempt": 0,
       "owner": null,
       "evidence": [],
-      "reason": null
+      "reason": null,
+      "allowed_paths": [
+        "unassigned"
+      ],
+      "commands": "pending dispatch",
+      "base_commit": null,
+      "branch": null,
+      "worktree": null,
+      "expected_output": "Qualify xinference with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
+    },
+    {
+      "id": "baseline",
+      "role": "master",
+      "objective": "Capture upstream inventory and scan evidence",
+      "depends_on": [],
+      "state": "running",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [],
+      "reason": null,
+      "allowed_paths": [
+        "tools/baseline.py",
+        "docs/baseline"
+      ],
+      "commands": "crane digest; syft; grype; trivy",
+      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "branch": "main",
+      "worktree": ".",
+      "expected_output": "Capture upstream inventory and scan evidence",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": "2026-12-16T06:17:13.646870+00:00",
+      "heartbeat_at": "2026-12-16T06:17:13.646870+00:00",
+      "finished_at": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:17:13.646870+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "role": "master",
+      "objective": "Validate OCI copy and rollback offline",
+      "depends_on": [],
+      "state": "running",
+      "attempt": 1,
+      "owner": "/root",
+      "evidence": [],
+      "reason": null,
+      "allowed_paths": [
+        "tools/transport.py",
+        "tests/test_transport.py"
+      ],
+      "commands": "python3 -m unittest discover -s tests",
+      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "branch": "main",
+      "worktree": ".",
+      "expected_output": "Validate OCI copy and rollback offline",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": "2026-12-16T06:17:13.646987+00:00",
+      "heartbeat_at": "2026-12-16T06:17:13.646987+00:00",
+      "finished_at": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-16T06:17:13.646987+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "interim",
+      "role": "reviewer",
+      "objective": "Review local code and evidence independently",
+      "depends_on": [],
+      "state": "pending",
+      "attempt": 0,
+      "owner": null,
+      "evidence": [],
+      "reason": null,
+      "allowed_paths": [
+        "read-only"
+      ],
+      "commands": "git diff; uv run pytest",
+      "base_commit": "00e3ca4843e188df01a19e9612a24263af8dcd76",
+      "branch": "main",
+      "worktree": ".",
+      "expected_output": "Review local code and evidence independently",
+      "gates": "V4 sections 12 and 16 as applicable, independent review",
+      "started_at": null,
+      "heartbeat_at": null,
+      "finished_at": null
     }
   ]
 }
