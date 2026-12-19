@@ -1,14 +1,8 @@
 # Recovery and restart
 
-## Authorized repository bootstrap
+## Verify the existing destination
 
-The connector returned 404 while authenticated as 0basedHuman. A 404 can also mean insufficient access. The connector has no repository creation action. The local GitHub CLI needs interactive authentication by the account owner. Use the normal browser flow without sharing a token.
-
-```sh
-gh auth login --web --hostname github.com
-```
-
-The coordinator resumes with the following checks.
+The public repository was created on December 19, 2026. Use the existing origin. If a future lookup returns 404, verify identity and repository access before taking any action. Do not recreate the repository or change visibility. Confirm current targets with the checks below.
 
 ```sh
 git status --short --branch
@@ -19,7 +13,7 @@ gh api user --jq .login
 gh repo view 0basedHuman/opensecure-images --json nameWithOwner,visibility,defaultBranchRef,viewerPermission
 ```
 
-Require the designated owner. If absence is confirmed with the owner's access, create exactly once using `gh repo create 0basedHuman/opensecure-images --public`. Re-read repository metadata. Inspect existing branches, content and rules, Actions permissions, billing restrictions and GHCR visibility. If ownership or permissions remain ambiguous, keep delivery blocked. Never change existing visibility or protections. For a verified new, empty destination with direct pushes allowed, set origin to https://github.com/0basedHuman/opensecure-images.git and use `git push -u origin main`. For an existing protected destination, reconcile history and use a branch and required PR checks. Do not bypass review. Record remote HEAD, workflow checks and runs in STATUS. See [maintenance](maintenance.md) for manual exercise of scheduled paths.
+Confirm the authenticated account, origin, default branch, branch rules and protected environments. Reconcile remote changes before pushing. Use a PR if required. Inspect run conclusions, required jobs and failed logs. Never bypass review. See [maintenance](maintenance.md) for scheduled and manual paths.
 
 ## Failed delivery
 

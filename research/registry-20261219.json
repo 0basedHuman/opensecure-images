@@ -1,0 +1,44 @@
+{
+  "upstream_only": {
+    "coder": {
+      "changes": [],
+      "digest": "sha256:0ee3bc530e6f4c083a1749b513293be6bf7fb12af51a1470bf1e23d933d9a9b8",
+      "index": "sha256:3aefa2d5994ab0a0b29cd373ccc173a99d94840880af2e6170dc1c10d17b6fc0",
+      "status": "unchanged"
+    },
+    "docling-serve": {
+      "changes": [],
+      "digest": "sha256:ae7f6a2846b5206652ec18c3a922865c7225a3b2ba50c9940870f9e9ae27abfc",
+      "index": "sha256:1e16b2a58b0c54aece1b2fbed1f6fa6c9934d6b35222fd4678dd4f92aaecb731",
+      "status": "unchanged"
+    },
+    "infinity": {
+      "changes": [],
+      "digest": "sha256:2f005cea86434512ed631fba50eb0460ea05566aa0f9c7a5bbc717d2152c30df",
+      "index": "sha256:2f005cea86434512ed631fba50eb0460ea05566aa0f9c7a5bbc717d2152c30df",
+      "status": "unchanged"
+    },
+    "llama-cpp": {
+      "changes": [
+        "index",
+        "digest"
+      ],
+      "digest": "sha256:cfef440273086f0ee90eb12760ec5759036e43e8e34288ad7479e94f13127ca6",
+      "index": "sha256:b5197d09c3a2c93bd2b8348b4e9c1080975213ed101f3af1b96276f27ab9a30b",
+      "status": "review"
+    },
+    "speaches": {
+      "changes": [],
+      "digest": "sha256:1d4f852ff5b148d675bcd751f414835c0bcef2541c1df8ffdeb43714968aafe6",
+      "index": "sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8",
+      "status": "unchanged"
+    },
+    "xinference": {
+      "changes": [],
+      "digest": "sha256:5e2fff5765388bff73f0c3a41c14bd99bd92bf77d1c6f3693273873f19025234",
+      "index": "sha256:5e2fff5765388bff73f0c3a41c14bd99bd92bf77d1c6f3693273873f19025234",
+      "status": "unchanged"
+    }
+  },
+  "observed_at": "2026-12-19T09:36:52Z"
+}

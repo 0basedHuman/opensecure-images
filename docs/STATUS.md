@@ -1,12 +1,19 @@
 # PARTIAL / BLOCKED
 
-Checkpoint 2026-12-16 UTC (December 15 Pacific). Local main implementation commit `ce13dc0930a219b4bea6a72c26e41b02743ef439`. Use `git rev-parse HEAD` for the subsequent ledger checkpoint. The initially unversioned bootstrap is preserved at 00e3ca4. Commits use a local automation identity. No remote is configured.
+## Public repository, 2026-12-19 UTC
 
-## Delivery
+The owner authenticated as 0basedHuman. The coordinator created [0basedHuman/opensecure-images](https://github.com/0basedHuman/opensecure-images) as a public empty repository and pushed [364c9c4](https://github.com/0basedHuman/opensecure-images/commit/364c9c44aeca28404d47fcd4fa4632c231cba5ab) to main. The bootstrap used a direct push without a PR. The branch API reported main unprotected, no repository rulesets were listed, the Actions default token was read-only and no protected environment was observed. No protections or billing settings were changed. Treat the missing release controls as blocking.
 
-The GitHub connector confirmed 0basedHuman, but 0basedHuman/opensecure-images returned 404 on two checks. The connector lacks repository creation. Newly installed gh reported no authenticated host, including on the last check. Anonymous Crane tag listing for ghcr.io/0basedhuman/opensecure-images/coder-workspace returned DENIED. None of these establish that the name is available or a package exists.
+| Actual initial run | Verified job result |
+|---|---|
+| [Validate](https://github.com/0basedHuman/opensecure-images/actions/runs/50471428781) | Success, 114 tests and 75 subtests passed on Linux |
+| [Discovery](https://github.com/0basedHuman/opensecure-images/actions/runs/50471441853) | Success, no catalog targets |
+| [Rescan](https://github.com/0basedHuman/opensecure-images/actions/runs/50471444548) | Success, no supported digests |
+| [Rebuild](https://github.com/0basedHuman/opensecure-images/actions/runs/50471447776) | Success, no catalog targets |
 
-No verified GitHub repository, default branch, visibility, billing, protection, PR, push, workflow run, package, signature, provenance, public evidence or anonymous consumer pull. No release or maintained digest. No verified latency, adoption, build reliability or external contributions. No GPU or FIPS variants. **Owner action** is to authenticate locally as 0basedHuman with `gh auth login --web --hostname github.com`. Do not send credentials in chat. The coordinator can then resume [bootstrap and remote checks](runbooks/recovery.md).
+The three maintenance executions were manual dispatches. No scheduled execution has been observed. [Anonymous registry discovery](../research/registry-20261219.json) found the llama.cpp server tag had moved since December 16. Preserve the earlier platform digest for matched rescans. The five other monitored tags were unchanged during that observation.
+
+No eligible project builds, released digests, trusted signatures, public attestations, GPU or FIPS variants. There is no verified adoption, latency or reliability estimate.
 
 ## Completed local work
 
@@ -29,7 +36,7 @@ Local Docker reports Linux arm64, version 20.10.11. Scans used Linux amd64 OCI b
 
 ## Resume by evidence
 
-1. Inspect `git status -sb`, `git worktree list`, `python3 tools/swarm_ledger.py status` and the confirmed remote before dispatch. Existing integrated worker branches are retained. No workers or background automation are running.
-2. Requeue blocked tasks through the tracker only after recording a changed condition. Authenticate and verify destination before bootstrap. Check actual permissions and CI. Do not represent an empty catalog as build coverage.
+1. Inspect `git status -sb`, `git worktree list`, `python3 tools/swarm_ledger.py status` and the confirmed remote before dispatch. Existing integrated worker branches are retained. GitHub Actions owns the configured schedules.
+2. Requeue blocked tasks through the tracker only after recording a changed condition. Recheck origin, current branch policy and remote run conclusions before delivery. Do not represent an empty catalog as build coverage.
 3. Resolve package and fixture rights, verified competitor gap and isolated runtime eligibility per [family findings](review.md). Repeat [scan collection](research.md) in a fresh directory with fresh feeds. Use signed or reviewed immutable source mapping. Coder remains first. No reviewed opportunity digest exists. Do not add a buildable catalog entry before qualification.
 4. Finish isolated candidate transport, native application tests and production scanner adapters, CI tooling, trusted evidence, signing, publication and withdrawal. Register only reviewed adapters. Execute remote checks and verify public evidence before any stable alias. The [security policy](security/policy.md) and V4 acceptance criteria remain mandatory.
