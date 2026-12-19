@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "scope": "upstream only, no applicability or release decision",
+  "reference": "ghcr.io/speaches-ai/speaches:0.8.3-cpu",
+  "index": "sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8",
+  "digest": "sha256:1d4f852ff5b148d675bcd751f414835c0bcef2541c1df8ffdeb43714968aafe6",
+  "platform": "linux/amd64",
+  "config": "sha256:086d02cfff107c823635765b7cdd49293ca412a905a99fcadd51fb29356719a2",
+  "created": "2025-09-19T03:50:55.101723154Z",
+  "user": "ubuntu",
+  "entrypoint": null,
+  "os": {
+    "Family": "ubuntu",
+    "Name": "24.04"
+  },
+  "compressed_layer_bytes": 852434223,
+  "versions": [
+    "1.57.2",
+    "0.77.0",
+    "0.122.1"
+  ],
+  "feeds": {
+    "trivy": {
+      "db": {
+        "Version": 2,
+        "NextUpdate": "2026-12-20T07:05:14.796754501Z",
+        "UpdatedAt": "2026-12-19T07:05:14.796755081Z",
+        "DownloadedAt": "2026-12-19T09:37:57.568628Z"
+      },
+      "java-db": {
+        "Version": 1,
+        "NextUpdate": "2026-12-22T00:58:52.340917554Z",
+        "UpdatedAt": "2026-12-19T00:58:52.340917825Z",
+        "DownloadedAt": "2026-12-19T09:38:55.759843Z"
+      }
+    },
+    "grype": {
+      "built": "2026-12-19T06:18:18Z",
+      "schemaVersion": "v6.1.11",
+      "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-19T00:16:55Z_1797661098.tar.zst?checksum=sha256%3Ab2273e712e655cf2df05338916610b14046281d97cbacafb5dad77f26f8c7c29"
+    },
+    "kev": "2026.12.18",
+    "kev_sha256": "995789d1d2691cf7b98643f2a1bf927ad3aeb4bc507d8ffbdd6b7907c1268bd1"
+  },
+  "steps": {
+    "syft": {
+      "exit": 0,
+      "inputs": {
+        "binary": "34d09b99e4eab2ad7d178d164f8511f1426101ee0ca31b6bbd7dce9a80506e73",
+        "feeds": {}
+      },
+      "outputs": {
+        "sbom.syft.json": "bed7246eaa54f2b16df8836ba8fcc75b79fd2ec53c96ddd6333265ad80dbc247",
+        "sbom.spdx.json": "1c7b60fbe4c92186155ca523e1bd90fd38b848fda2bf8a7e481870cf333e04b9",
+        "sbom.cdx.json": "939aae738f2cd89fefaddba0d33aeef6fd49e7cf54c7f7abdc53c3c61cdd9c1d"
+      },
+      "command": "syft scan oci-dir:oci -q -o syft-json=sbom.syft.json -o spdx-json=sbom.spdx.json -o cyclonedx-json=sbom.cdx.json",
+      "digest": "sha256:1d4f852ff5b148d675bcd751f414835c0bcef2541c1df8ffdeb43714968aafe6",
+      "at": "2026-12-19T09:41:23.131602+00:00"
+    },
+    "trivy": {
+      "exit": 0,
+      "inputs": {
+        "binary": "00e94299fb72482b4df3d2fdc863e16e3931d987ceb0f18b91a1dd0a29c56eb9",
+        "feeds": {
+          "trivy/db/trivy.db": "10e033ea7354f241f1270df41317a9835e5d1e4ad312e068b6682e2bcd042b91",
+          "trivy/java-db/trivy-java.db": "bd99683af49440cf34880b4d01952ccebf88a5013c3e83bd156eda5c0a7e7252"
+        },
+        "metadata": {
+          "db": {
+            "Version": 2,
+            "NextUpdate": "2026-12-20T07:05:14.796754501Z",
+            "UpdatedAt": "2026-12-19T07:05:14.796755081Z",
+            "DownloadedAt": "2026-12-19T09:37:57.568628Z"
+          },
+          "java-db": {
+            "Version": 1,
+            "NextUpdate": "2026-12-22T00:58:52.340917554Z",
+            "UpdatedAt": "2026-12-19T00:58:52.340917825Z",
+            "DownloadedAt": "2026-12-19T09:38:55.759843Z"
+          }
+        }
+      },
+      "outputs": {
+        "trivy.json": "f9f13b3054b5b82ec1d889371c101986b1911e5206c97718e30edd84c90348e3"
+      },
+      "command": "trivy image --input oci --offline-scan --skip-db-update --skip-java-db-update --skip-check-update --scanners vuln --quiet --format json --output trivy.json",
+      "digest": "sha256:1d4f852ff5b148d675bcd751f414835c0bcef2541c1df8ffdeb43714968aafe6",
+      "at": "2026-12-19T09:41:47.654307+00:00"
+    },
+    "grype": {
+      "exit": 0,
+      "inputs": {
+        "binary": "c2c0a65ab8156cf2a0f6cb79094eaaaf919b5c53085bf51097d0adcc57709881",
+        "feeds": {
+          "grype/6/vulnerability.db": "0293de721098f750cb223349caa4027fbcac386efef88b6402cc7d00f8ea4f1c"
+        }
+      },
+      "outputs": {
+        "grype.json": "1a1f34526f729e96e5cec5a149ea56cf2f660d3f522c02b5aada704107eb2109"
+      },
+      "command": "grype sbom:sbom.syft.json -q -o json --file grype.json",
+      "digest": "sha256:1d4f852ff5b148d675bcd751f414835c0bcef2541c1df8ffdeb43714968aafe6",
+      "at": "2026-12-19T09:42:04.874661+00:00"
+    }
+  },
+  "earlier_failures": [],
+  "sha256": {
+    "sbom.syft.json": "bed7246eaa54f2b16df8836ba8fcc75b79fd2ec53c96ddd6333265ad80dbc247",
+    "trivy.json": "f9f13b3054b5b82ec1d889371c101986b1911e5206c97718e30edd84c90348e3",
+    "grype.json": "1a1f34526f729e96e5cec5a149ea56cf2f660d3f522c02b5aada704107eb2109",
+    "sbom.cdx.json": "939aae738f2cd89fefaddba0d33aeef6fd49e7cf54c7f7abdc53c3c61cdd9c1d",
+    "sbom.spdx.json": "1c7b60fbe4c92186155ca523e1bd90fd38b848fda2bf8a7e481870cf333e04b9",
+    "normalized.json": "53df8ab268a6a20c77216d7776c2f46d2d24149acb167da24478d5ce24a04b32"
+  },
+  "inventory_by_type": {
+    "npm": 140,
+    "binary": 32,
+    "python": 304,
+    "deb": 302
+  },
+  "package_records": 778,
+  "scanner_records": {
+    "grype": {
+      "HIGH": 311,
+      "LOW": 249,
+      "MEDIUM": 4063,
+      "NEGLIGIBLE": 16,
+      "CRITICAL": 35
+    },
+    "trivy": {
+      "HIGH": 82,
+      "MEDIUM": 1408,
+      "LOW": 207,
+      "CRITICAL": 8
+    }
+  },
+  "advisory_package_groups": 5159,
+  "single_scanner_groups": 4193,
+  "kev_alias_matches": 4,
+  "coverage_review": "pending",
+  "qualification": "blocked"
+}

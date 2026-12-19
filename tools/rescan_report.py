@@ -10,6 +10,8 @@ from tools.fetch import REPOS
 
 
 def timestamp(value):
+    # Python 3.10 only accepts millisecond or microsecond fractions.
+    value = re.sub(r"([.][0-9]{6})[0-9]{1,3}(?=Z$|[+-][0-9]{2}:[0-9]{2}$)", r"", value)
     result = datetime.fromisoformat(value.replace("Z", "+00:00"))
     require(result.tzinfo is not None)
     return result.astimezone(timezone.utc)

@@ -355,7 +355,7 @@
       "expected_output": "Implement safe CI, evidence, signing and promotion logic.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-19T09:35:32.831746+00:00",
-      "heartbeat_at": "2026-12-19T09:39:24.928952+00:00",
+      "heartbeat_at": "2026-12-19T18:38:42.905381+00:00",
       "finished_at": "2026-12-16T06:32:31.101486+00:00",
       "history": [
         {
@@ -392,6 +392,13 @@
         {
           "action": "heartbeat",
           "at": "2026-12-19T09:39:24.928952+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-19T18:38:42.905381+00:00",
           "owner": "/root",
           "reason": null,
           "evidence": []
@@ -1826,12 +1833,15 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "913aa18",
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50471656524"
+      ],
       "expected_output": "Run upstream-only Coder smoke workflow on disposable hosted amd64 without credentials",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
+      "finished_at": "2026-12-19T18:38:42.904868+00:00",
       "owner": "/root/research",
       "started_at": "2026-12-19T09:35:32.831991+00:00",
       "heartbeat_at": "2026-12-19T09:39:24.929284+00:00",
@@ -1850,6 +1860,16 @@
           "owner": "/root/research",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-19T18:38:42.904868+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": [
+            "913aa18",
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50471656524"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1869,12 +1889,15 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "b7f5458",
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50471800685"
+      ],
       "expected_output": "Add pinned, read-only CI collection of baseline SBOM and scan summary for one family",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
+      "finished_at": "2026-12-19T18:38:42.905040+00:00",
       "owner": "/root/security",
       "started_at": "2026-12-19T09:35:32.832238+00:00",
       "heartbeat_at": "2026-12-19T09:39:24.929583+00:00",
@@ -1893,6 +1916,16 @@
           "owner": "/root/security",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-19T18:38:42.905040+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": [
+            "b7f5458",
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50471800685"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1914,12 +1947,15 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "0b71811",
+        "docs/research/coder-rights.md"
+      ],
       "expected_output": "Assess Coder exact inputs, distribution and license evidence and identify next clearance step",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
+      "finished_at": "2026-12-19T18:38:42.905210+00:00",
       "owner": "/root/platform",
       "started_at": "2026-12-19T09:35:32.832489+00:00",
       "heartbeat_at": "2026-12-19T09:39:24.929882+00:00",
@@ -1938,6 +1974,16 @@
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-19T18:38:42.905210+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": [
+            "0b71811",
+            "docs/research/coder-rights.md"
+          ]
         }
       ],
       "allowed_paths": [
@@ -1957,20 +2003,43 @@
         "research"
       ],
       "state": "running",
-      "attempt": 1,
+      "attempt": 2,
       "evidence": [],
       "expected_output": "Verify upstream llama.cpp real offline CPU completion using a tiny pinned licensed GGUF fixture",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
-      "owner": "/root/research",
-      "started_at": "2026-12-19T09:39:24.922037+00:00",
-      "heartbeat_at": "2026-12-19T09:39:24.922037+00:00",
+      "finished_at": "2026-12-19T18:38:42.904169+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-19T18:38:42.904632+00:00",
+      "heartbeat_at": "2026-12-19T18:38:42.904632+00:00",
       "reason": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-19T09:39:24.922037+00:00",
           "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "fail",
+          "at": "2026-12-19T18:38:42.904169+00:00",
+          "owner": "/root/research",
+          "reason": "Worker unavailable. Inspected worktree and branch, no changes.",
+          "evidence": [
+            "clean work/llama-smoke dcb2e10"
+          ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-19T18:38:42.904523+00:00",
+          "owner": null,
+          "reason": "Coordinator assumes clean scoped worktree, verified Qwen metadata",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-19T18:38:42.904632+00:00",
+          "owner": "/root",
           "reason": null,
           "evidence": []
         }
@@ -2001,12 +2070,19 @@
       "finished_at": null,
       "owner": "/root/platform",
       "started_at": "2026-12-19T09:39:24.925710+00:00",
-      "heartbeat_at": "2026-12-19T09:39:24.925710+00:00",
+      "heartbeat_at": "2026-12-19T18:38:42.905549+00:00",
       "reason": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-19T09:39:24.925710+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-19T18:38:42.905549+00:00",
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
