@@ -14,7 +14,7 @@ make lint test validate
 make discover plan report
 ```
 
-The catalog stays empty until an upstream comparison, licensing review and opportunity decision support selection. Empty results do not exercise any image operation. Read the [platform contract](docs/adr/001-platform.md) and [builder contract](docs/adr/002-build.md) before changing it. The [workspace example](examples/coder/README.md) requires a disposable external test environment.
+The catalog stays empty until an upstream comparison, licensing review and opportunity decision support selection. Empty catalog results do not exercise any project image operation. The [upstream Coder smoke run](https://github.com/0basedHuman/opensecure-images/actions/runs/50471656524) exercised the original workspace under restricted Docker settings. It did not test the Coder agent or a downstream build. Read the [platform contract](docs/adr/001-platform.md) and [builder contract](docs/adr/002-build.md) before changing it. The [workspace example](examples/coder/README.md) requires a disposable external test environment.
 
 ## How evidence is handled
 
