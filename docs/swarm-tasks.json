@@ -6,13 +6,14 @@
       "role": "master",
       "depends_on": [],
       "objective": "Verify environment, GitHub identity and target; create repo if authorized; record proof.",
-      "state": "blocked",
-      "attempt": 1,
+      "state": "completed",
+      "attempt": 2,
       "owner": "/root",
       "evidence": [
-        "docs/STATUS.md"
+        "https://github.com/0basedHuman/opensecure-images/commit/364c9c44aeca28404d47fcd4fa4632c231cba5ab",
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50471428781"
       ],
-      "reason": "Connector identity 0basedHuman returned 404, no create action. gh auth login required.",
+      "reason": null,
       "allowed_paths": [
         "docs/STATUS.md"
       ],
@@ -22,9 +23,9 @@
       "worktree": ".",
       "expected_output": "Verify environment, GitHub identity and target; create repo if authorized; record proof.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": "2026-12-16T06:17:13.646133+00:00",
-      "heartbeat_at": "2026-12-16T06:17:13.646133+00:00",
-      "finished_at": "2026-12-16T06:21:58.951981+00:00",
+      "started_at": "2026-12-19T09:35:32.831190+00:00",
+      "heartbeat_at": "2026-12-19T09:35:32.831190+00:00",
+      "finished_at": "2026-12-19T09:35:32.831435+00:00",
       "history": [
         {
           "action": "claim",
@@ -40,6 +41,30 @@
           "reason": "Connector identity 0basedHuman returned 404, no create action. gh auth login required.",
           "evidence": [
             "docs/STATUS.md"
+          ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-19T09:35:32.830862+00:00",
+          "owner": null,
+          "reason": "Authenticated CLI confirmed 0basedHuman",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-19T09:35:32.831190+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-19T09:35:32.831435+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": [
+            "https://github.com/0basedHuman/opensecure-images/commit/364c9c44aeca28404d47fcd4fa4632c231cba5ab",
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50471428781"
           ]
         }
       ]
@@ -315,14 +340,11 @@
         "security"
       ],
       "objective": "Implement safe CI, evidence, signing and promotion logic.",
-      "state": "blocked",
-      "attempt": 1,
+      "state": "running",
+      "attempt": 2,
       "owner": "/root",
-      "evidence": [
-        "docs/review.md",
-        "docs/STATUS.md"
-      ],
-      "reason": "Read-only validation only. No verified destination, protected signing identity or eligible candidate for end-to-end CI.",
+      "evidence": [],
+      "reason": null,
       "allowed_paths": [
         "docs/review.md"
       ],
@@ -332,8 +354,8 @@
       "worktree": ".",
       "expected_output": "Implement safe CI, evidence, signing and promotion logic.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
-      "started_at": "2026-12-16T06:32:31.101326+00:00",
-      "heartbeat_at": "2026-12-16T06:32:31.101326+00:00",
+      "started_at": "2026-12-19T09:35:32.831746+00:00",
+      "heartbeat_at": "2026-12-19T09:35:32.831746+00:00",
       "finished_at": "2026-12-16T06:32:31.101486+00:00",
       "history": [
         {
@@ -352,6 +374,20 @@
             "docs/review.md",
             "docs/STATUS.md"
           ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-19T09:35:32.831582+00:00",
+          "owner": null,
+          "reason": "Public main created, Actions enabled",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-19T09:35:32.831746+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
         }
       ]
     },
@@ -1774,6 +1810,115 @@
       "base_commit": "2859128c6a51467e53222ec34bdab0ae3d07afa8",
       "branch": "main",
       "worktree": "."
+    },
+    {
+      "id": "workspace-baseline",
+      "role": "qa",
+      "objective": "Run upstream-only Coder smoke workflow on disposable hosted amd64 without credentials",
+      "depends_on": [
+        "bootstrap",
+        "research"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Run upstream-only Coder smoke workflow on disposable hosted amd64 without credentials",
+      "gates": "V4 3,7,8,9,10 independent review",
+      "finished_at": null,
+      "owner": "/root/research",
+      "started_at": "2026-12-19T09:35:32.831991+00:00",
+      "heartbeat_at": "2026-12-19T09:35:32.831991+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-19T09:35:32.831991+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        ".github/workflows/workspace-baseline.yml",
+        "tests/e2e/upstream.sh"
+      ],
+      "commands": "pytest; actionlint; zizmor; git diff --check",
+      "base_commit": "364c9c44aeca28404d47fcd4fa4632c231cba5ab",
+      "branch": "work/workspace-baseline",
+      "worktree": ".worktrees/workspace-baseline"
+    },
+    {
+      "id": "scanner-ci",
+      "role": "security",
+      "objective": "Add pinned, read-only CI collection of baseline SBOM and scan summary for one family",
+      "depends_on": [
+        "bootstrap",
+        "research"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Add pinned, read-only CI collection of baseline SBOM and scan summary for one family",
+      "gates": "V4 3,7,8,9,10 independent review",
+      "finished_at": null,
+      "owner": "/root/security",
+      "started_at": "2026-12-19T09:35:32.832238+00:00",
+      "heartbeat_at": "2026-12-19T09:35:32.832238+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-19T09:35:32.832238+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        ".github/workflows/baseline.yml",
+        "tools/ci_scanners.py",
+        "tests/test_ci_scanners.py",
+        "docs/runbooks/ci-scanners.md"
+      ],
+      "commands": "pytest; actionlint; zizmor; git diff --check",
+      "base_commit": "364c9c44aeca28404d47fcd4fa4632c231cba5ab",
+      "branch": "work/scanner-ci",
+      "worktree": ".worktrees/scanner-ci"
+    },
+    {
+      "id": "rights",
+      "role": "research",
+      "objective": "Assess Coder exact inputs, distribution and license evidence and identify next clearance step",
+      "depends_on": [
+        "bootstrap",
+        "research"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Assess Coder exact inputs, distribution and license evidence and identify next clearance step",
+      "gates": "V4 3,7,8,9,10 independent review",
+      "finished_at": null,
+      "owner": "/root/platform",
+      "started_at": "2026-12-19T09:35:32.832489+00:00",
+      "heartbeat_at": "2026-12-19T09:35:32.832489+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-19T09:35:32.832489+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "docs/research/coder-rights.md"
+      ],
+      "commands": "pytest; actionlint; zizmor; git diff --check",
+      "base_commit": "364c9c44aeca28404d47fcd4fa4632c231cba5ab",
+      "branch": "work/rights",
+      "worktree": ".worktrees/rights"
     }
   ]
 }
