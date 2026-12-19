@@ -1,0 +1,28 @@
+name: Upstream baseline
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        required: true
+        type: choice
+        description: Replay one recorded linux/amd64 digest
+        options: [coder, llama-cpp, infinity, docling-serve, speaches, xinference]
+permissions:
+  contents: read
+concurrency:
+  group: upstream-baseline
+  cancel-in-progress: false
+jobs:
+  measure:
+    name: Measure upstream only
+    if: github.repository == '0basedHuman/opensecure-images' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify tools and measure the pinned platform
+        env:
+          FAMILY: ${{ inputs.family }}
+        run: python3 -m tools.ci_scanners --family "$FAMILY"
