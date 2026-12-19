@@ -355,7 +355,7 @@
       "expected_output": "Implement safe CI, evidence, signing and promotion logic.",
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-19T09:35:32.831746+00:00",
-      "heartbeat_at": "2026-12-19T09:35:32.831746+00:00",
+      "heartbeat_at": "2026-12-19T09:39:24.928952+00:00",
       "finished_at": "2026-12-16T06:32:31.101486+00:00",
       "history": [
         {
@@ -385,6 +385,13 @@
         {
           "action": "claim",
           "at": "2026-12-19T09:35:32.831746+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-19T09:39:24.928952+00:00",
           "owner": "/root",
           "reason": null,
           "evidence": []
@@ -1827,12 +1834,19 @@
       "finished_at": null,
       "owner": "/root/research",
       "started_at": "2026-12-19T09:35:32.831991+00:00",
-      "heartbeat_at": "2026-12-19T09:35:32.831991+00:00",
+      "heartbeat_at": "2026-12-19T09:39:24.929284+00:00",
       "reason": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-19T09:35:32.831991+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-19T09:39:24.929284+00:00",
           "owner": "/root/research",
           "reason": null,
           "evidence": []
@@ -1863,12 +1877,19 @@
       "finished_at": null,
       "owner": "/root/security",
       "started_at": "2026-12-19T09:35:32.832238+00:00",
-      "heartbeat_at": "2026-12-19T09:35:32.832238+00:00",
+      "heartbeat_at": "2026-12-19T09:39:24.929583+00:00",
       "reason": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-19T09:35:32.832238+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-19T09:39:24.929583+00:00",
           "owner": "/root/security",
           "reason": null,
           "evidence": []
@@ -1901,12 +1922,19 @@
       "finished_at": null,
       "owner": "/root/platform",
       "started_at": "2026-12-19T09:35:32.832489+00:00",
-      "heartbeat_at": "2026-12-19T09:35:32.832489+00:00",
+      "heartbeat_at": "2026-12-19T09:39:24.929882+00:00",
       "reason": null,
       "history": [
         {
           "action": "claim",
           "at": "2026-12-19T09:35:32.832489+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-19T09:39:24.929882+00:00",
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
@@ -1919,6 +1947,80 @@
       "base_commit": "364c9c44aeca28404d47fcd4fa4632c231cba5ab",
       "branch": "work/rights",
       "worktree": ".worktrees/rights"
+    },
+    {
+      "id": "llama-smoke",
+      "role": "qa",
+      "objective": "Verify upstream llama.cpp real offline CPU completion using a tiny pinned licensed GGUF fixture",
+      "depends_on": [
+        "bootstrap",
+        "research"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Verify upstream llama.cpp real offline CPU completion using a tiny pinned licensed GGUF fixture",
+      "gates": "V4 3,7,8,9,10 independent review",
+      "finished_at": null,
+      "owner": "/root/research",
+      "started_at": "2026-12-19T09:39:24.922037+00:00",
+      "heartbeat_at": "2026-12-19T09:39:24.922037+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-19T09:39:24.922037+00:00",
+          "owner": "/root/research",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        ".github/workflows/llama-smoke.yml",
+        "tests/e2e/llama_smoke.py",
+        "docs/research/llama-fixture.md"
+      ],
+      "commands": "ruff check; actionlint; zizmor; git diff --check",
+      "base_commit": "dcb2e10630ce5b35d65f420fa39337e61d5c8f77",
+      "branch": "work/llama-smoke",
+      "worktree": ".worktrees/llama-smoke"
+    },
+    {
+      "id": "docling-smoke",
+      "role": "qa",
+      "objective": "Exercise upstream Docling Serve offline synthetic document conversion with bounded probes",
+      "depends_on": [
+        "bootstrap",
+        "research"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Exercise upstream Docling Serve offline synthetic document conversion with bounded probes",
+      "gates": "V4 3,7,8,9,10 independent review",
+      "finished_at": null,
+      "owner": "/root/platform",
+      "started_at": "2026-12-19T09:39:24.925710+00:00",
+      "heartbeat_at": "2026-12-19T09:39:24.925710+00:00",
+      "reason": null,
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-19T09:39:24.925710+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        ".github/workflows/docling-smoke.yml",
+        "tests/e2e/docling_smoke.py",
+        "docs/research/docling-fixture.md"
+      ],
+      "commands": "ruff check; actionlint; zizmor; git diff --check",
+      "base_commit": "dcb2e10630ce5b35d65f420fa39337e61d5c8f77",
+      "branch": "work/docling-smoke",
+      "worktree": ".worktrees/docling-smoke"
     }
   ]
 }
