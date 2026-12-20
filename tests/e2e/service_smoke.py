@@ -96,7 +96,8 @@ def fixtures(root, family):
                 "--retry",
                 "2",
                 "--max-filesize",
-                str(size),
+                # A redirect body can be larger than a small config file.
+                str(max(size, 65536)),
                 "-o",
                 str(dest),
                 f"https://huggingface.co/{repo}/resolve/{ref}/{file}",
@@ -243,7 +244,9 @@ def probe(family, root):
             "--memory-swap=5g",
             "--cpus=2",
             "--pids-limit=384",
-            "--log-driver=none",
+            "--log-driver=json-file",
+            "--log-opt=max-size=1m",
+            "--log-opt=max-file=1",
             "--no-healthcheck",
             "--mount",
             f"type=bind,src={root},dst=/fixture,readonly",
@@ -356,7 +359,47 @@ def probe(family, root):
             in (b"false 0", b"false 143")
         )
     finally:
-        run("docker", "rm", "-fv", cid)
+        try:
+            if sys.exc_info()[0] is not None:
+                # Only constant labels can reach the CI log.
+                out = subprocess.run(
+                    ["docker", "logs", "--tail", "100", cid],
+                    check=False,
+                    timeout=15,
+                    env={
+                        "PATH": os.environ["PATH"],
+                        "HOME": "/nonexistent",
+                        "DOCKER_CONFIG": "/nonexistent",
+                    },
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                ).stdout.lower()
+                for label in (
+                    "read-only file system",
+                    "permission denied",
+                    "not found",
+                    "no such file",
+                    "invalid value",
+                    "unexpected argument",
+                    "localentrynotfound",
+                    "validation error",
+                    "connection refused",
+                    "traceback",
+                    "unable to",
+                    "moduleNotFoundError",
+                    "panic",
+                    "not supported",
+                    "failed to load",
+                    "invalid model",
+                    "offline mode",
+                    "unrecognized arguments",
+                    "not installed",
+                    "no such option",
+                ):
+                    if label.lower().encode() in out:
+                        print("diagnostic", label)
+        finally:
+            run("docker", "rm", "-fv", cid)
     print("Upstream-only behavioral checks and cleanup passed", family, digest)
 
 
@@ -383,7 +426,8 @@ if __name__ == "__main__":
         subprocess.SubprocessError,
     ) as exc:
         trace = exc.__traceback__
-        while trace.tb_next:
+        while trace.tb_next and trace.tb_next.tb_frame.f_code.co_filename == __file__:
+            print("diagnostic line", trace.tb_lineno)
             trace = trace.tb_next
         print(
             "Blocked",
