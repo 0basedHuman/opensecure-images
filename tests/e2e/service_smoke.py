@@ -179,6 +179,7 @@ def probe(family, root):
             "ENABLE_UI=false",
             "WHISPER__INFERENCE_DEVICE=cpu",
             "WHISPER__COMPUTE_TYPE=int8",
+            "WHISPER__TTL=0",
             "UVICORN_HOST=127.0.0.1",
         ]
     else:
@@ -347,6 +348,7 @@ def probe(family, root):
             check_vectors(ok("/v1/embeddings", {"model": model, "input": inputs}))
             ok("/v1/models/" + model, extra=["-X", "DELETE"])
             require(not listed())
+        print("Checking bounded shutdown", flush=True)
         run("docker", "stop", "--time", "20", cid)
         require(
             run(

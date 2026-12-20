@@ -17,3 +17,5 @@ espeak-ng -v en-us -s 135 -w tests/fixtures/speech.wav 'The quick brown fox jump
 ```
 
 No broad claims about arbitrary checkpoints, authentication, GPU, TTS or dynamic environments follow from the tests. See [execution status](../STATUS.md) for actual outcomes.
+
+The [initial ASR run](https://github.com/0basedHuman/opensecure-images/actions/runs/50560804698) transcribed successfully and rejected invalid input with 415, then failed the shutdown check at the 20-second limit. The [upstream model manager](https://github.com/speaches-ai/speaches/blob/c78b77d5ce56f8c1042f6bc11209697cca2b2445/src/speaches/model_manager.py) starts an idle timer for a positive TTL. The single-request profile sets WHISPER__TTL=0 for immediate model unload while preserving the shutdown deadline. This does not test persistent model reuse.
