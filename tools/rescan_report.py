@@ -27,6 +27,10 @@ def compare(original, current, day):
         current["feeds"]["trivy"]["db"]
         == current["steps"]["trivy"]["inputs"]["metadata"]["db"]
     )
+    reports = {"normalized.json"}.union(*OUTPUTS.values())
+    require(set(current["sha256"]) == reports)
+    require(re.fullmatch("[a-f0-9]{64}", current["sha256"]["normalized.json"]))
+    require(re.fullmatch("[a-f0-9]{64}", current["feeds"]["kev_sha256"]))
     for tool, step in current["steps"].items():
         require(
             step["digest"] == original["digest"]

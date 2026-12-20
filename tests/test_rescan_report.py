@@ -14,7 +14,7 @@ def test_report():
 
 
 @pytest.mark.parametrize(
-    "fault", ["stale", "different", "missing", "failed", "coverage", "partial"]
+    "fault", ["stale", "different", "missing", "failed", "coverage", "partial", "normalized", "kev"]
 )
 def test_invalid_rescan(fault):
     old = json.loads(Path("docs/baseline/coder.json").read_text())
@@ -25,6 +25,10 @@ def test_invalid_rescan(fault):
         new["config"] = "sha256:" + "0" * 64
     if fault == "missing":
         del new["steps"]["syft"]
+    if fault == "normalized":
+        del new["sha256"]["normalized.json"]
+    if fault == "kev":
+        new["feeds"]["kev_sha256"] = ""
     if fault == "partial":
         new["steps"]["syft"]["outputs"].popitem()
     if fault == "failed":
