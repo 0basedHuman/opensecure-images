@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .normalize import normalize, parse, require, rows, string
+from .timestamps import timestamp
 
 CHECKS = {
     "G00": "current_survey demand gap measured_improvement rights affordable contribution",
@@ -49,8 +50,8 @@ INVALID = (
 )
 
 
-def fresh(timestamp, now):
-    when = datetime.fromisoformat(string(timestamp).replace("Z", "+00:00"))
+def fresh(value, now):
+    when = timestamp(string(value))
     return timedelta() <= now - when <= timedelta(hours=24)
 
 

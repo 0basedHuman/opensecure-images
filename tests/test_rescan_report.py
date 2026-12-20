@@ -31,3 +31,16 @@ def test_invalid_rescan(fault):
         new["inventory_by_type"]["deb"] -= 1
     with pytest.raises(ValueError):
         compare(old, new, DAY)
+
+
+def test_feed_precision():
+    from policies.release import fresh
+    from policies.timestamps import timestamp
+
+    now = timestamp("2026-12-20T06:00:00Z")
+    assert fresh("2026-12-19T07:05:14.796755081Z", now)
+    assert not fresh("2026-12-19T05:59:59.999999999Z", now)
+    assert not fresh("2026-12-20T06:00:01.1Z", now)
+    for invalid in ["2026-12-19", "2026-12-19T07:05:14", "2026-12-19T07:05:14+03:99"]:
+        with pytest.raises(ValueError):
+            timestamp(invalid)

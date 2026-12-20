@@ -2,19 +2,13 @@
 
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 from pathlib import Path
 
 from policies.normalize import parse, require
+from policies.timestamps import timestamp
+from tools.baseline import OUTPUTS
 from tools.fetch import REPOS
-
-
-def timestamp(value):
-    # Python 3.10 only accepts millisecond or microsecond fractions.
-    value = re.sub(r"([.][0-9]{6})[0-9]{1,3}(?=Z$|[+-][0-9]{2}:[0-9]{2}$)", r"", value)
-    result = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    require(result.tzinfo is not None)
-    return result.astimezone(timezone.utc)
 
 
 def compare(original, current, day):
@@ -44,7 +38,7 @@ def compare(original, current, day):
         require(observed > timestamp(original["steps"][tool]["at"]))
         require(re.fullmatch("[a-f0-9]{64}", step["inputs"]["binary"]))
         require(
-            step["outputs"]
+            set(step["outputs"]) == set(OUTPUTS[tool])
             and all(
                 current["sha256"][key] == value and re.fullmatch("[a-f0-9]{64}", value)
                 for key, value in step["outputs"].items()
