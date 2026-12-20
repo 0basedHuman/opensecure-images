@@ -111,6 +111,22 @@ def fixtures(root, family):
         p.chmod(0o755 if p.is_dir() else 0o444)
 
 
+def model_api_ready(request, family):
+    code, _ = request("/v1/models", timeout=2)
+    if code in (401, 403):
+        if family == "xinference":
+            status, data = request("/v1/admin/setup/status", timeout=2)
+            if (
+                status == 200
+                and isinstance(data, dict)
+                and data.get("needs_setup") is True
+                and data.get("initialized") is False
+            ):
+                print("Blocked by required first-run account setup", flush=True)
+        raise PermissionError("model endpoint requires authorization")
+    return code == 200
+
+
 def check_vectors(response):
     rows = response["data"]
     require(len(rows) == 2)
@@ -262,8 +278,7 @@ def probe(family, root):
             ):
                 raise ValueError("stopped")
             try:
-                code, _ = request("/v1/models", timeout=2)
-                if code == 200:
+                if model_api_ready(request, family):
                     break
             except subprocess.CalledProcessError:
                 pass
