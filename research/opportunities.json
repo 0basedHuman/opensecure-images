@@ -10,7 +10,7 @@
       "scores": {
         "need": 2,
         "gap": null,
-        "improvement": null,
+        "improvement": 4,
         "rights": null,
         "cost": null,
         "contribution": null
@@ -18,7 +18,9 @@
       "recipe": "https://github.com/coder/images/blob/c7cd0c472cdb9cee13d1c812f0e0ca2bd0015fbe/images/minimal/ubuntu.Dockerfile",
       "survey": "research/upstream.json#coder-workspace",
       "reference": "codercom/example-minimal:ubuntu-resolute-20261214",
-      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+      "reason": "No independently verified offering gap, package redistribution decision or downstream parity evidence",
+      "rescan": "docs/rescans/2026-12-19/coder.json",
+      "measurement": "docs/research/opportunity-matrix.md#runtime-observations"
     },
     {
       "family": "llama-cpp",
@@ -27,7 +29,7 @@
       "scores": {
         "need": null,
         "gap": null,
-        "improvement": null,
+        "improvement": 4,
         "rights": null,
         "cost": null,
         "contribution": null
@@ -35,7 +37,9 @@
       "recipe": "https://github.com/ggml-org/llama.cpp/blob/3f4c934b9534bc311f8cc3ed8259e6c58455ac91/.devops/cpu.Dockerfile",
       "survey": "research/upstream.json#llama-cpp",
       "reference": "ghcr.io/ggml-org/llama.cpp:server",
-      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+      "reason": "No independently verified offering gap, package redistribution decision or downstream parity evidence",
+      "rescan": "docs/rescans/2026-12-19/llama-cpp.json",
+      "measurement": "docs/research/opportunity-matrix.md#runtime-observations"
     },
     {
       "family": "infinity",
@@ -44,7 +48,7 @@
       "scores": {
         "need": null,
         "gap": null,
-        "improvement": null,
+        "improvement": 4,
         "rights": null,
         "cost": null,
         "contribution": null
@@ -52,7 +56,9 @@
       "recipe": "https://github.com/michaelfeil/infinity/blob/d9073968443369d57cdb378db2e0ff957c5ec027/libs/infinity-v3/Dockerfile",
       "survey": "research/upstream.json#infinity",
       "reference": "ghcr.io/michaelfeil/infinity_v3:cpu-3.0.1",
-      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+      "reason": "No independently verified offering gap, package redistribution decision or downstream parity evidence",
+      "rescan": "docs/rescans/2026-12-19/infinity.json",
+      "measurement": "docs/research/opportunity-matrix.md#runtime-observations"
     },
     {
       "family": "docling-serve",
@@ -69,7 +75,8 @@
       "recipe": "https://github.com/docling-project/docling-serve/blob/3f20a08e030e5ba8884988fcb5e0f6ff29f80818/Containerfile",
       "survey": "research/upstream.json#docling-serve",
       "reference": "quay.io/docling-project/docling-serve-cpu:v1.43.0",
-      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+      "reason": "No independently verified offering gap, package redistribution decision or downstream parity evidence",
+      "rescan": "docs/rescans/2026-12-19/docling-serve.json"
     },
     {
       "family": "speaches",
@@ -86,7 +93,8 @@
       "recipe": "https://github.com/speaches-ai/speaches/blob/c78b77d5ce56f8c1042f6bc11209697cca2b2445/Dockerfile",
       "survey": "research/upstream.json#speaches",
       "reference": "ghcr.io/speaches-ai/speaches:0.8.3-cpu",
-      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+      "reason": "No independently verified offering gap, package redistribution decision or downstream parity evidence",
+      "rescan": "docs/rescans/2026-12-19/speaches.json"
     },
     {
       "family": "xinference",
@@ -103,7 +111,8 @@
       "recipe": "https://github.com/xorbitsai/inference/blob/a48bd176469e9fa945629309a1a813064a21ebb3/xinference/deploy/docker/Dockerfile.cpu",
       "survey": "research/upstream.json#xinference",
       "reference": "xprobe/xinference:v5.0.0-cpu",
-      "reason": "No reviewed matched runtime, scanner coverage or redistribution decision"
+      "reason": "No independently verified offering gap, package redistribution decision or downstream parity evidence",
+      "rescan": "docs/rescans/2026-12-19/xinference.json"
     },
     {
       "family": "ollama",

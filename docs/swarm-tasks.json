@@ -340,11 +340,15 @@
         "security"
       ],
       "objective": "Implement safe CI, evidence, signing and promotion logic.",
-      "state": "running",
+      "state": "blocked",
       "attempt": 2,
       "owner": "/root",
-      "evidence": [],
-      "reason": null,
+      "evidence": [
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50561321656",
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50541145906",
+        "docs/review.md"
+      ],
+      "reason": "Read-only validation and discovery live. No qualified build inputs, protected ref, signer environment or independent release approval. Resume trusted candidate and publication work after review.",
       "allowed_paths": [
         "docs/review.md"
       ],
@@ -356,7 +360,7 @@
       "gates": "V4 sections 12 and 16 as applicable, independent review",
       "started_at": "2026-12-19T09:35:32.831746+00:00",
       "heartbeat_at": "2026-12-19T18:38:42.905381+00:00",
-      "finished_at": "2026-12-16T06:32:31.101486+00:00",
+      "finished_at": "2026-12-20T00:49:04.995094+00:00",
       "history": [
         {
           "action": "claim",
@@ -402,6 +406,17 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:49:04.995094+00:00",
+          "owner": "/root",
+          "reason": "Read-only validation and discovery live. No qualified build inputs, protected ref, signer environment or independent release approval. Resume trusted candidate and publication work after review.",
+          "evidence": [
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50561321656",
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50541145906",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -939,13 +954,15 @@
       ],
       "objective": "Qualify coder with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "state": "blocked",
-      "attempt": 1,
+      "attempt": 2,
       "owner": "/root",
       "evidence": [
-        "docs/baseline/coder.json",
+        "docs/rescans/2026-12-19/coder.json",
+        "docs/STATUS.md",
+        "docs/research/opportunity-matrix.md",
         "docs/review.md"
       ],
-      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Confirm package notices and matching source delivery, and test real agent SSH and persistence.",
       "allowed_paths": [
         "docs/review.md",
         "research/opportunities.json"
@@ -956,9 +973,9 @@
       "worktree": ".",
       "expected_output": "Qualify coder with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "gates": "G00",
-      "started_at": "2026-12-16T06:32:31.099777+00:00",
-      "heartbeat_at": "2026-12-16T06:32:31.099777+00:00",
-      "finished_at": "2026-12-16T06:32:31.099950+00:00",
+      "started_at": "2026-12-20T00:49:04.992632+00:00",
+      "heartbeat_at": "2026-12-20T00:49:04.992632+00:00",
+      "finished_at": "2026-12-20T00:49:04.992837+00:00",
       "history": [
         {
           "action": "claim",
@@ -976,6 +993,32 @@
             "docs/baseline/coder.json",
             "docs/review.md"
           ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:49:04.992511+00:00",
+          "owner": "/root",
+          "reason": "Matched December 19 rescans and hosted upstream runtime observations available.",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:49:04.992632+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:49:04.992837+00:00",
+          "owner": "/root",
+          "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Confirm package notices and matching source delivery, and test real agent SSH and persistence.",
+          "evidence": [
+            "docs/rescans/2026-12-19/coder.json",
+            "docs/STATUS.md",
+            "docs/research/opportunity-matrix.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -987,13 +1030,15 @@
       ],
       "objective": "Qualify llama-cpp with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "state": "blocked",
-      "attempt": 1,
+      "attempt": 2,
       "owner": "/root",
       "evidence": [
-        "docs/baseline/llama-cpp.json",
+        "docs/rescans/2026-12-19/llama-cpp.json",
+        "docs/STATUS.md",
+        "docs/research/opportunity-matrix.md",
         "docs/review.md"
       ],
-      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Resolve moving server tag against supported revision, review GGUF terms and compare AWS variants.",
       "allowed_paths": [
         "docs/review.md",
         "research/opportunities.json"
@@ -1004,9 +1049,9 @@
       "worktree": ".",
       "expected_output": "Qualify llama-cpp with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "gates": "G00",
-      "started_at": "2026-12-16T06:32:31.100050+00:00",
-      "heartbeat_at": "2026-12-16T06:32:31.100050+00:00",
-      "finished_at": "2026-12-16T06:32:31.100216+00:00",
+      "started_at": "2026-12-20T00:49:04.993075+00:00",
+      "heartbeat_at": "2026-12-20T00:49:04.993075+00:00",
+      "finished_at": "2026-12-20T00:49:04.993263+00:00",
       "history": [
         {
           "action": "claim",
@@ -1024,6 +1069,32 @@
             "docs/baseline/llama-cpp.json",
             "docs/review.md"
           ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:49:04.992957+00:00",
+          "owner": "/root",
+          "reason": "Matched December 19 rescans and hosted upstream runtime observations available.",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:49:04.993075+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:49:04.993263+00:00",
+          "owner": "/root",
+          "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Resolve moving server tag against supported revision, review GGUF terms and compare AWS variants.",
+          "evidence": [
+            "docs/rescans/2026-12-19/llama-cpp.json",
+            "docs/STATUS.md",
+            "docs/research/opportunity-matrix.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -1035,13 +1106,15 @@
       ],
       "objective": "Qualify infinity with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "state": "blocked",
-      "attempt": 1,
+      "attempt": 2,
       "owner": "/root",
       "evidence": [
-        "docs/baseline/infinity.json",
+        "docs/rescans/2026-12-19/infinity.json",
+        "docs/STATUS.md",
+        "docs/research/opportunity-matrix.md",
         "docs/review.md"
       ],
-      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Confirm exact CPU release source correspondence and fixture terms.",
       "allowed_paths": [
         "docs/review.md",
         "research/opportunities.json"
@@ -1052,9 +1125,9 @@
       "worktree": ".",
       "expected_output": "Qualify infinity with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "gates": "G00",
-      "started_at": "2026-12-16T06:32:31.100310+00:00",
-      "heartbeat_at": "2026-12-16T06:32:31.100310+00:00",
-      "finished_at": "2026-12-16T06:32:31.100470+00:00",
+      "started_at": "2026-12-20T00:49:04.993500+00:00",
+      "heartbeat_at": "2026-12-20T00:49:04.993500+00:00",
+      "finished_at": "2026-12-20T00:49:04.993687+00:00",
       "history": [
         {
           "action": "claim",
@@ -1072,6 +1145,32 @@
             "docs/baseline/infinity.json",
             "docs/review.md"
           ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:49:04.993382+00:00",
+          "owner": "/root",
+          "reason": "Matched December 19 rescans and hosted upstream runtime observations available.",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:49:04.993500+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:49:04.993687+00:00",
+          "owner": "/root",
+          "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Confirm exact CPU release source correspondence and fixture terms.",
+          "evidence": [
+            "docs/rescans/2026-12-19/infinity.json",
+            "docs/STATUS.md",
+            "docs/research/opportunity-matrix.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -1083,13 +1182,15 @@
       ],
       "objective": "Qualify docling-serve with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "state": "blocked",
-      "attempt": 1,
+      "attempt": 2,
       "owner": "/root",
       "evidence": [
-        "docs/baseline/docling-serve.json",
+        "docs/rescans/2026-12-19/docling-serve.json",
+        "docs/STATUS.md",
+        "docs/research/opportunity-matrix.md",
         "docs/review.md"
       ],
-      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Reconcile JVM, RPM and Python scanner coverage and assess conversion parity.",
       "allowed_paths": [
         "docs/review.md",
         "research/opportunities.json"
@@ -1100,9 +1201,9 @@
       "worktree": ".",
       "expected_output": "Qualify docling-serve with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "gates": "G00",
-      "started_at": "2026-12-16T06:32:31.100567+00:00",
-      "heartbeat_at": "2026-12-16T06:32:31.100567+00:00",
-      "finished_at": "2026-12-16T06:32:31.100724+00:00",
+      "started_at": "2026-12-20T00:49:04.993920+00:00",
+      "heartbeat_at": "2026-12-20T00:49:04.993920+00:00",
+      "finished_at": "2026-12-20T00:49:04.994109+00:00",
       "history": [
         {
           "action": "claim",
@@ -1120,6 +1221,32 @@
             "docs/baseline/docling-serve.json",
             "docs/review.md"
           ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:49:04.993805+00:00",
+          "owner": "/root",
+          "reason": "Matched December 19 rescans and hosted upstream runtime observations available.",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:49:04.993920+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:49:04.994109+00:00",
+          "owner": "/root",
+          "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Reconcile JVM, RPM and Python scanner coverage and assess conversion parity.",
+          "evidence": [
+            "docs/rescans/2026-12-19/docling-serve.json",
+            "docs/STATUS.md",
+            "docs/research/opportunity-matrix.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -1131,13 +1258,15 @@
       ],
       "objective": "Qualify speaches with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "state": "blocked",
-      "attempt": 1,
+      "attempt": 2,
       "owner": "/root",
       "evidence": [
-        "docs/baseline/speaches.json",
+        "docs/rescans/2026-12-19/speaches.json",
+        "docs/STATUS.md",
+        "docs/research/opportunity-matrix.md",
         "docs/review.md"
       ],
-      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Verify support for 0.8.3, review fixture terms and address KEV matches.",
       "allowed_paths": [
         "docs/review.md",
         "research/opportunities.json"
@@ -1148,9 +1277,9 @@
       "worktree": ".",
       "expected_output": "Qualify speaches with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "gates": "G00",
-      "started_at": "2026-12-16T06:32:31.100821+00:00",
-      "heartbeat_at": "2026-12-16T06:32:31.100821+00:00",
-      "finished_at": "2026-12-16T06:32:31.100978+00:00",
+      "started_at": "2026-12-20T00:49:04.994349+00:00",
+      "heartbeat_at": "2026-12-20T00:49:04.994349+00:00",
+      "finished_at": "2026-12-20T00:49:04.994546+00:00",
       "history": [
         {
           "action": "claim",
@@ -1168,6 +1297,32 @@
             "docs/baseline/speaches.json",
             "docs/review.md"
           ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:49:04.994230+00:00",
+          "owner": "/root",
+          "reason": "Matched December 19 rescans and hosted upstream runtime observations available.",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:49:04.994349+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:49:04.994546+00:00",
+          "owner": "/root",
+          "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Verify support for 0.8.3, review fixture terms and address KEV matches.",
+          "evidence": [
+            "docs/rescans/2026-12-19/speaches.json",
+            "docs/STATUS.md",
+            "docs/research/opportunity-matrix.md",
+            "docs/review.md"
+          ]
         }
       ]
     },
@@ -1179,13 +1334,15 @@
       ],
       "objective": "Qualify xinference with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "state": "blocked",
-      "attempt": 1,
+      "attempt": 2,
       "owner": "/root",
       "evidence": [
-        "docs/baseline/xinference.json",
+        "docs/rescans/2026-12-19/xinference.json",
+        "docs/STATUS.md",
+        "docs/research/opportunity-matrix.md",
         "docs/review.md"
       ],
-      "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
+      "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Resolve development version mismatch, required identity setup and KEV matches.",
       "allowed_paths": [
         "docs/review.md",
         "research/opportunities.json"
@@ -1196,9 +1353,9 @@
       "worktree": ".",
       "expected_output": "Qualify xinference with current competitor survey, actual baseline digest/scan, license and measured opportunity; record G00 outcome and replace only if justified.",
       "gates": "G00",
-      "started_at": "2026-12-16T06:32:31.101072+00:00",
-      "heartbeat_at": "2026-12-16T06:32:31.101072+00:00",
-      "finished_at": "2026-12-16T06:32:31.101229+00:00",
+      "started_at": "2026-12-20T00:49:04.994787+00:00",
+      "heartbeat_at": "2026-12-20T00:49:04.994787+00:00",
+      "finished_at": "2026-12-20T00:49:04.994977+00:00",
       "history": [
         {
           "action": "claim",
@@ -1214,6 +1371,32 @@
           "reason": "G00 pending matched runtime, gap, rights and fresh feeds. See family row in docs/review.md.",
           "evidence": [
             "docs/baseline/xinference.json",
+            "docs/review.md"
+          ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:49:04.994670+00:00",
+          "owner": "/root",
+          "reason": "Matched December 19 rescans and hosted upstream runtime observations available.",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:49:04.994787+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:49:04.994977+00:00",
+          "owner": "/root",
+          "reason": "G00 needs a verified gap, reviewed redistribution rights and maintenance cost. Resolve development version mismatch, required identity setup and KEV matches.",
+          "evidence": [
+            "docs/rescans/2026-12-19/xinference.json",
+            "docs/STATUS.md",
+            "docs/research/opportunity-matrix.md",
             "docs/review.md"
           ]
         }
@@ -2132,12 +2315,16 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 2,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50560970448",
+        "docs/research/service-fixtures.md",
+        "tests/e2e/service_smoke.py"
+      ],
       "expected_output": "Exercise offline ASR with synthetic speech and pinned licensed local model",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": "2026-12-20T00:41:30.214343+00:00",
+      "finished_at": "2026-12-20T00:49:04.992383+00:00",
       "owner": "/root",
       "started_at": "2026-12-20T00:41:30.214684+00:00",
       "heartbeat_at": "2026-12-20T00:41:30.214684+00:00",
@@ -2172,6 +2359,17 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-20T00:49:04.992383+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": [
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50560970448",
+            "docs/research/service-fixtures.md",
+            "tests/e2e/service_smoke.py"
+          ]
         }
       ],
       "allowed_paths": [
@@ -2194,12 +2392,16 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 2,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50560885770",
+        "docs/research/service-fixtures.md",
+        "tests/e2e/service_smoke.py"
+      ],
       "expected_output": "Exercise supported native v3 CPU embeddings and reranking offline with pinned model assets",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": "2026-12-20T00:41:30.214980+00:00",
+      "finished_at": "2026-12-20T00:49:04.992143+00:00",
       "owner": "/root",
       "started_at": "2026-12-20T00:41:30.215208+00:00",
       "heartbeat_at": "2026-12-20T00:41:30.215208+00:00",
@@ -2234,6 +2436,17 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-20T00:49:04.992143+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": [
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50560885770",
+            "docs/research/service-fixtures.md",
+            "tests/e2e/service_smoke.py"
+          ]
         }
       ],
       "allowed_paths": [
@@ -2256,16 +2469,20 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "blocked",
       "attempt": 2,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50561321430",
+        "docs/research/service-fixtures.md",
+        "tests/e2e/service_smoke.py"
+      ],
       "expected_output": "Exercise immutable offline CPU model lifecycle with preinstalled engine and pinned fixture",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": "2026-12-20T00:41:30.215448+00:00",
+      "finished_at": "2026-12-20T00:50:30.676112+00:00",
       "owner": "/root",
       "started_at": "2026-12-20T00:41:30.215674+00:00",
-      "heartbeat_at": "2026-12-20T00:41:30.215674+00:00",
-      "reason": null,
+      "heartbeat_at": "2026-12-20T00:49:04.995211+00:00",
+      "reason": "HTTP 401 and setup status confirmed an uninitialized instance. Require reviewed disposable account provisioning and authenticated client before model lifecycle testing. No credentials created.",
       "history": [
         {
           "action": "claim",
@@ -2296,6 +2513,24 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-20T00:49:04.995211+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-20T00:50:30.676112+00:00",
+          "owner": "/root",
+          "reason": "HTTP 401 and setup status confirmed an uninitialized instance. Require reviewed disposable account provisioning and authenticated client before model lifecycle testing. No credentials created.",
+          "evidence": [
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50561321430",
+            "docs/research/service-fixtures.md",
+            "tests/e2e/service_smoke.py"
+          ]
         }
       ],
       "allowed_paths": [

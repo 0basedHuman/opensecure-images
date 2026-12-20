@@ -30,3 +30,15 @@ Searches covered project names and service roles across [Chainguard](https://ima
 ## Scoring and refresh
 
 For each dimension use null for unknown, 0 for proven disqualification, 1 for an indirect signal, 2 for documented relevance, 3 for direct primary evidence, 4 for reproduced evidence and 5 for independent confirmation. Record sources with each assessment. A score cannot substitute for the six mandatory determinations. Keep reserves deferred until a specific version, access or functionality gap is demonstrated. Refresh on release, upstream change or stale survey before selection. See the [baseline runbook](../research.md) for collection. No package counts, mitigation claims, endorsements or legal conclusions follow from this matrix.
+
+## Runtime observations
+
+December 19–20, 2026 UTC. The [hosted results](../STATUS.md) concern the original upstream manifests only. The improvement score of 4 records a reproduced opportunity, without claiming a downstream fix. No score overrides a blocking requirement.
+
+* Coder's upstream layer contains passwordless sudo configuration. The restricted workspace test still passed basic Git and shell tasks with privileges dropped. Verify the complete agent lifecycle and package rights before selecting a replacement.
+* The llama.cpp and Infinity image configs specify no user. Their actual CPU operations passed under explicit non-root IDs with capabilities dropped. This supports investigating non-root defaults. An orchestrator can already apply these settings, so demand for separate distribution remains unproven.
+* Docling converted the synthetic fixtures offline with a restricted filesystem. Preserve this behavior. A distinct improvement requires additional evidence.
+* Speaches returned a valid transcription but initially failed bounded shutdown. Compare configured and default idle behavior. A configuration or upstream change may be sufficient.
+* Verify the Xinference binary identity before assuming the release tag identifies a stable package. The observed Python package metadata includes a development suffix. Prioritize a reproducible fixed engine.
+
+[The original six manifests were rescanned together](../rescans/2026-12-19/README.md). A change in advisory counts is not a security improvement. The Coder package review is [recorded separately](coder-rights.md). No alternative received a positive qualification decision.

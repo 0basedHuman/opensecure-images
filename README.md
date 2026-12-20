@@ -2,7 +2,7 @@
 
 Research and verification tooling for developer workspaces and CPU inference containers. **No images are released.** The [inventory](docs/inventory.html) covers six upstream Linux amd64 images. Its digests identify the inputs to an investigation. None are project builds or recommendations.
 
-Start with the [execution record](docs/STATUS.md), [opportunity matrix](docs/research/opportunity-matrix.md) and [review](docs/review.md). Open the inventory locally or inspect the [JSON measurements](docs/baseline). There are no supported tags, signing identities or compatibility claims yet.
+See the [December 19 rescan comparison](docs/rescans/2026-12-19/README.md) and [hosted upstream test results](docs/STATUS.md). The [opportunity matrix](docs/research/opportunity-matrix.md) and [review](docs/review.md) explain release blockers. Open the inventory locally or inspect the [JSON measurements](docs/baseline). There are no supported tags, signing identities or compatibility claims yet.
 
 ## Check the project locally
 

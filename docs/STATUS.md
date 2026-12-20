@@ -11,28 +11,56 @@ The owner authenticated as 0basedHuman. The coordinator created [0basedHuman/ope
 | [Rescan](https://github.com/0basedHuman/opensecure-images/actions/runs/50471444548) | Success, no supported digests |
 | [Rebuild](https://github.com/0basedHuman/opensecure-images/actions/runs/50471447776) | Success, no catalog targets |
 
-The three maintenance executions were manual dispatches. No scheduled execution has been observed. [Anonymous registry discovery](../research/registry-20261219.json) found the llama.cpp server tag had moved since December 16. Preserve the earlier platform digest for matched rescans. The five other monitored tags were unchanged during that observation.
+The three maintenance executions were manual dispatches. [Full discovery](https://github.com/0basedHuman/opensecure-images/actions/runs/50471798598) and [scheduled discovery](https://github.com/0basedHuman/opensecure-images/actions/runs/50515178521) subsequently succeeded with the new six-reference observer. [A second scheduled run](https://github.com/0basedHuman/opensecure-images/actions/runs/50541145906) also completed discovery with no eligible targets. No scheduled release scan or rebuild has been verified. [Anonymous registry discovery](../research/registry-20261219.json) found the llama.cpp server tag had moved since December 16. Preserve the earlier platform digest for matched rescans. The five other monitored tags were unchanged during that observation.
 
 No eligible project builds, released digests, trusted signatures, public attestations, GPU or FIPS variants. There is no verified adoption, latency or reliability estimate.
 
-## Completed local work
+## Upstream checks, December 19–20 UTC
 
-Three native workers used nine isolated writer branches over three waves. The coordinator reviewed and merged each branch. Agent paths and transition history are in [the tracker](swarm-tasks.json). Two cross-reviews at a69946a and two at 2859128 informed fixes. See [review and full G00 plus A01–A14 table](review.md).
+[Matched rescans](rescans/2026-12-19/README.md) covered all six original upstream digests with common database and binary hashes. A separate [Linux Coder scan](https://github.com/0basedHuman/opensecure-images/actions/runs/50471800685) ran all three scanners, generated three SBOM formats and measured the same 150 inventory records, 239 advisory-package groups and zero KEV matches as the December 19 local replay. Raw reports remain private. Review scanner differences before inferring applicability.
+
+| Hosted Linux amd64 test | Scope |
+|---|---|
+| [Coder](https://github.com/0basedHuman/opensecure-images/actions/runs/50471656524) | Passed default user, privilege limits, shell, locale, CA bundle, curl, local Git commit and cleanup. No agent or persistent home. [Package obligations](research/coder-rights.md) are open. |
+| [llama.cpp](https://github.com/0basedHuman/opensecure-images/actions/runs/50524872232) | Offline Qwen CPU completion returned 12 tokens. Malformed JSON returned 400. Shutdown passed. |
+| [Docling Serve](https://github.com/0basedHuman/opensecure-images/actions/runs/50524900418) | Readiness, synthetic Markdown and PDF conversion, malformed document rejection and cleanup passed. No OCR or tables. |
+| [Infinity](https://github.com/0basedHuman/opensecure-images/actions/runs/50560885770) | Two distinct finite 384-dimensional embeddings, reranking, invalid request rejection and shutdown passed. |
+| [Speaches](https://github.com/0basedHuman/opensecure-images/actions/runs/50560970448) | Synthetic speech transcription, malformed audio rejection and bounded shutdown passed with immediate unload. |
+| [Xinference](https://github.com/0basedHuman/opensecure-images/actions/runs/50561321430) | Blocked. Model list returned 401. Setup status returned 200 and confirmed an uninitialized service. No model launched. Authentication remains enabled. |
+
+The first [Infinity](https://github.com/0basedHuman/opensecure-images/actions/runs/50560802521) and [Xinference](https://github.com/0basedHuman/opensecure-images/actions/runs/50560807312) downloads hit the redirect response size limit. Commit f61728b allowed bounded redirects while retaining exact final size and digest checks. See [service fixtures and shutdown retry](research/service-fixtures.md) and [KEV triage](research/kev-triage.md).
+
+These runs establish upstream behavior only. G00 and every release gate remain blocked for project variants.
+
+## Latest verification
+
+[40e23c7](https://github.com/0basedHuman/opensecure-images/actions/runs/50561221872) passed 132 tests and 75 subtests after enforcing complete scanner outputs and supporting nanosecond timestamps. [57a6407](https://github.com/0basedHuman/opensecure-images/actions/runs/50561321656) passed 135 tests and 75 subtests, including negative tests for partial scanner output and denied API access. [8bb56b3](https://github.com/0basedHuman/opensecure-images/actions/runs/50561461796) passed 137 tests and 75 subtests after adding normalized report and KEV hash requirements. All 36 private report hashes and the CISA snapshot matched the six public December 19 summaries on local recheck. The validation workflow checks code and metadata independently of the manual service runs. No worker independently reviewed these recent coordinator changes.
+
+## Foundation
+
+Three native workers used isolated Git worktrees. The coordinator reviewed and merged submitted work. Worker usage limits interrupted later tasks. The coordinator inspected their clean branches and resumed implementation directly. Agent paths and transition history are in [the tracker](swarm-tasks.json). Two cross-reviews at a69946a and two at 2859128 informed fixes. See [review and full G00 plus A01–A14 table](review.md).
 
 | Scope | Commits or evidence | Result |
 |---|---|---|
 | Research | 7385c89, [opportunities](../research/opportunities.json) | Six primary and four reserve investigations. No G00 pass. |
 | Platform and packaging | a4a20f4, 9a9a5e0, 8518576, 2859128 | Strict catalog, lock reconciliation, reviewed opportunity and offline BuildKit adapter. Fixture tests only. |
-| Security and QA | 0757ced, d60391f, 192b6ed, 0f1074e, ce13dc0 | Offline preflight, negative cases, Terraform workspace example and SSH probe. No live application runs. |
+| Security and QA | 0757ced, d60391f, 192b6ed, 0f1074e, ce13dc0 | Offline preflight, negative cases, Terraform workspace example and SSH probe. The Coder agent probe uses fixtures in the test suite. |
 | Upstream collection | a69946a, [measurements](baseline), [inventory](inventory.html) | Six anonymous platform pulls, Syft native, CycloneDX and SPDX, Grype and Trivy. All 36 report hashes checked locally. Only historical evidence. |
-| Workflows | f7e572c, a69946a, [schedule](runbooks/maintenance.md) | Validate and Maintenance linted locally. No scheduled run observed. Trusted candidate, signing, promotion and evidence publication workflows remain unimplemented. |
+| Workflows | f7e572c, a69946a, [schedule](runbooks/maintenance.md) | Validate and Maintenance are active on main. Trusted candidate, signing, promotion and evidence publication workflows remain unimplemented. |
 | Transport | 8bfb848, 7482bd7, 2859128 | Local copy of upstream Coder bytes and fixture rejection, interruption, retry and rollback. Readback client tested with mocks only. |
 
 ## Verification at ce13dc0
 
 In a clean Git archive, `uv sync --locked --offline --no-python-downloads` and `make lint test validate discover plan report` exited 0. Pytest reported **114 passed, 75 subtests passed**. Ruff, actionlint and offline zizmor auditor reported no findings. Gitleaks found no leaks in the initial history scan. All four local maintenance paths reported `no-targets`. Preflight using the historical baseline directory and a missing authenticated decision exited 1 with every gate blocked. No application smoke or E2E test is counted in these totals.
 
-Local Docker reports Linux arm64, version 20.10.11. Scans used Linux amd64 OCI blobs without executing upstream code. The proposed Coder test requires native amd64, an isolated disposable control plane and verified candidate transport. No buildctl, Coder CLI or kind was detected. The local ignored .private directory holds about 14 GiB including OCI layouts, scanner databases, private reports and verification scratch data. The six original sets are under .private/raw/FAMILY. Preserve them privately. The final collector replay is in .private/finalcheck. No raw report belongs in public Git.
+Local Docker reports Linux arm64, version 20.10.11. Scans used Linux amd64 OCI blobs without executing upstream code. The proposed Coder test requires native amd64, an isolated disposable control plane and verified candidate transport. No buildctl, Coder CLI or kind was detected. The local ignored .private directory holds about 28 GiB including OCI layouts, scanner databases, private reports and verification scratch data. The six original sets are under .private/raw/FAMILY. Preserve them privately. The additional December 19 measurements are in .private/dec19. No raw report belongs in public Git.
+
+## External decisions and recovery
+
+* The maintainer and an independent licensing reviewer need to select the project license and review the exact inputs, notices and source delivery in [the Coder assessment](research/coder-rights.md). Apache-2.0 remains a proposal. Supply evidence of an unmet workspace need or a significant improvement over accessible equivalents. Reassess each family independently.
+* A repository administrator needs to provision protected review of main, require Verify code and catalog, designate an independent reviewer and review the protected release environment and signer identity. The coordinator did not change these settings. The release workflow and adapters still need implementation and negative tests before publication.
+* For Xinference, authorize an isolated disposable account lifecycle and review credential handling before implementing the authenticated test. Never use GitHub or release credentials. After review, run `gh workflow run service-smoke.yml --ref main -f family=xinference` and verify launch, list, embeddings, unload and cleanup.
+* GPU and validated crypto tracks stay disabled pending the resources, rights and review listed in [the acceptance table](review.md).
 
 ## Resume by evidence
 
