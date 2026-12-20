@@ -2002,12 +2002,15 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 2,
-      "evidence": [],
+      "evidence": [
+        "fa3d4c3",
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50524872232"
+      ],
       "expected_output": "Verify upstream llama.cpp real offline CPU completion using a tiny pinned licensed GGUF fixture",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": "2026-12-19T18:38:42.904169+00:00",
+      "finished_at": "2026-12-20T00:41:30.215917+00:00",
       "owner": "/root",
       "started_at": "2026-12-19T18:38:42.904632+00:00",
       "heartbeat_at": "2026-12-19T18:38:42.904632+00:00",
@@ -2042,6 +2045,16 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-20T00:41:30.215917+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": [
+            "fa3d4c3",
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50524872232"
+          ]
         }
       ],
       "allowed_paths": [
@@ -2062,12 +2075,15 @@
         "bootstrap",
         "research"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "384769c",
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50524900418"
+      ],
       "expected_output": "Exercise upstream Docling Serve offline synthetic document conversion with bounded probes",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
+      "finished_at": "2026-12-20T00:41:30.216090+00:00",
       "owner": "/root/platform",
       "started_at": "2026-12-19T09:39:24.925710+00:00",
       "heartbeat_at": "2026-12-19T18:38:42.905549+00:00",
@@ -2086,6 +2102,16 @@
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-20T00:41:30.216090+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": [
+            "384769c",
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50524900418"
+          ]
         }
       ],
       "allowed_paths": [
@@ -2107,14 +2133,14 @@
         "research"
       ],
       "state": "running",
-      "attempt": 1,
+      "attempt": 2,
       "evidence": [],
       "expected_output": "Exercise offline ASR with synthetic speech and pinned licensed local model",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
-      "owner": "/root/platform",
-      "started_at": "2026-12-19T18:40:10.436755+00:00",
-      "heartbeat_at": "2026-12-19T18:40:10.436755+00:00",
+      "finished_at": "2026-12-20T00:41:30.214343+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-20T00:41:30.214684+00:00",
+      "heartbeat_at": "2026-12-20T00:41:30.214684+00:00",
       "reason": null,
       "history": [
         {
@@ -2123,17 +2149,42 @@
           "owner": "/root/platform",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "fail",
+          "at": "2026-12-20T00:41:30.214343+00:00",
+          "owner": "/root/platform",
+          "reason": "Worker usage limit. No changes or commits.",
+          "evidence": [
+            "clean work/speaches-smoke be32e54"
+          ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:41:30.214570+00:00",
+          "owner": null,
+          "reason": "Coordinator takes over with shared CPU harness",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:41:30.214684+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
         }
       ],
       "allowed_paths": [
-        ".github/workflows/speaches-smoke.yml",
-        "tests/e2e/speaches_smoke.py",
-        "docs/research/speaches-fixture.md"
+        "tests/e2e/service_smoke.py",
+        "tests/fixtures",
+        ".github/workflows/service-smoke.yml",
+        "docs/research/service-fixtures.md",
+        "tests/test_service_smoke.py"
       ],
       "commands": "ruff check; actionlint; zizmor; git diff --check",
       "base_commit": "be32e54121674594752d306457b145b1b486af27",
-      "branch": "work/speaches-smoke",
-      "worktree": ".worktrees/speaches-smoke"
+      "branch": "main",
+      "worktree": "."
     },
     {
       "id": "infinity-smoke",
@@ -2144,14 +2195,14 @@
         "research"
       ],
       "state": "running",
-      "attempt": 1,
+      "attempt": 2,
       "evidence": [],
       "expected_output": "Exercise supported native v3 CPU embeddings and reranking offline with pinned model assets",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
-      "owner": "/root/security",
-      "started_at": "2026-12-19T18:40:10.437054+00:00",
-      "heartbeat_at": "2026-12-19T18:40:10.437054+00:00",
+      "finished_at": "2026-12-20T00:41:30.214980+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-20T00:41:30.215208+00:00",
+      "heartbeat_at": "2026-12-20T00:41:30.215208+00:00",
       "reason": null,
       "history": [
         {
@@ -2160,17 +2211,42 @@
           "owner": "/root/security",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "fail",
+          "at": "2026-12-20T00:41:30.214980+00:00",
+          "owner": "/root/security",
+          "reason": "Worker usage limit. No changes or commits.",
+          "evidence": [
+            "clean work/infinity-smoke be32e54"
+          ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:41:30.215093+00:00",
+          "owner": null,
+          "reason": "Coordinator takes over with shared CPU harness",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:41:30.215208+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
         }
       ],
       "allowed_paths": [
-        ".github/workflows/infinity-smoke.yml",
-        "tests/e2e/infinity_smoke.py",
-        "docs/research/infinity-fixture.md"
+        "tests/e2e/service_smoke.py",
+        "tests/fixtures",
+        ".github/workflows/service-smoke.yml",
+        "docs/research/service-fixtures.md",
+        "tests/test_service_smoke.py"
       ],
       "commands": "ruff check; actionlint; zizmor; git diff --check",
       "base_commit": "be32e54121674594752d306457b145b1b486af27",
-      "branch": "work/infinity-smoke",
-      "worktree": ".worktrees/infinity-smoke"
+      "branch": "main",
+      "worktree": "."
     },
     {
       "id": "xinference-smoke",
@@ -2181,14 +2257,14 @@
         "research"
       ],
       "state": "running",
-      "attempt": 1,
+      "attempt": 2,
       "evidence": [],
       "expected_output": "Exercise immutable offline CPU model lifecycle with preinstalled engine and pinned fixture",
       "gates": "V4 3,7,8,9,10 independent review",
-      "finished_at": null,
-      "owner": "/root/research",
-      "started_at": "2026-12-19T18:40:10.437242+00:00",
-      "heartbeat_at": "2026-12-19T18:40:10.437242+00:00",
+      "finished_at": "2026-12-20T00:41:30.215448+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-20T00:41:30.215674+00:00",
+      "heartbeat_at": "2026-12-20T00:41:30.215674+00:00",
       "reason": null,
       "history": [
         {
@@ -2197,17 +2273,42 @@
           "owner": "/root/research",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "fail",
+          "at": "2026-12-20T00:41:30.215448+00:00",
+          "owner": "/root/research",
+          "reason": "Worker usage limit. No changes or commits.",
+          "evidence": [
+            "clean work/xinference-smoke be32e54"
+          ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-20T00:41:30.215560+00:00",
+          "owner": null,
+          "reason": "Coordinator takes over with shared CPU harness",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:41:30.215674+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
         }
       ],
       "allowed_paths": [
-        ".github/workflows/xinference-smoke.yml",
-        "tests/e2e/xinference_smoke.py",
-        "docs/research/xinference-fixture.md"
+        "tests/e2e/service_smoke.py",
+        "tests/fixtures",
+        ".github/workflows/service-smoke.yml",
+        "docs/research/service-fixtures.md",
+        "tests/test_service_smoke.py"
       ],
       "commands": "ruff check; actionlint; zizmor; git diff --check",
       "base_commit": "be32e54121674594752d306457b145b1b486af27",
-      "branch": "work/xinference-smoke",
-      "worktree": ".worktrees/xinference-smoke"
+      "branch": "main",
+      "worktree": "."
     }
   ]
 }
