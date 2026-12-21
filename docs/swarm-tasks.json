@@ -2679,6 +2679,62 @@
       "started_at": "2026-12-20T00:54:54.951960+00:00",
       "heartbeat_at": "2026-12-21T04:04:12.977443+00:00",
       "reason": null
+    },
+    {
+      "id": "governance-audit",
+      "role": "security",
+      "objective": "Read-only live settings diagnostics with negative tests",
+      "depends_on": [
+        "release-decision"
+      ],
+      "state": "completed",
+      "attempt": 1,
+      "evidence": [
+        "tools/governance.py",
+        "tests/test_governance.py",
+        "docs/STATUS.md",
+        "make lint test validate passed with 153 tests and 75 subtests",
+        "5c05d40 live diagnostic exit 1, release blocked"
+      ],
+      "expected_output": "tools/governance.py and sanitized observed blockers",
+      "gates": "Advisory only, no release authorization",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-21T04:16:26.083545+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-21T04:17:16.901229+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": [
+            "tools/governance.py",
+            "tests/test_governance.py",
+            "docs/STATUS.md",
+            "make lint test validate passed with 153 tests and 75 subtests",
+            "5c05d40 live diagnostic exit 1, release blocked"
+          ]
+        }
+      ],
+      "allowed_paths": [
+        "tools/governance.py",
+        "tests/test_governance.py",
+        "docs/STATUS.md",
+        "docs/adr/003-release-governance.md"
+      ],
+      "commands": "make lint test validate and python3 -m tools.governance",
+      "base_commit": "5c05d4069dde3c7bccd314797c765f287b278f4f",
+      "branch": "main",
+      "worktree": ".",
+      "finished_at": "2026-12-21T04:17:16.901229+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-21T04:16:26.083545+00:00",
+      "heartbeat_at": "2026-12-21T04:16:26.083545+00:00",
+      "reason": null
     }
   ]
 }

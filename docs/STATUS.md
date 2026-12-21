@@ -59,6 +59,8 @@ Local Docker reports Linux arm64, version 20.10.11. Scans used Linux amd64 OCI b
 
 [Decision 003](adr/003-release-governance.md) selects Apache-2.0 for original code pending rights-holder approval and records the independent engineering challenge, repository settings and order of control activation. The security worker resumed after a quota interruption. All six families remain blocked. No human approval or license grant was issued.
 
+The [read-only diagnostic](adr/003-release-governance.md#read-only-diagnostic) ran against 5c05d40 at 04:16 UTC on December 21. It exited 1 as expected. The public destination, unchanged head and read-only token defaults were observed. Main protection, required branch controls, a second writer and a release environment were absent. The protected configuration is covered by fixtures only.
+
 ## External decisions and recovery
 
 * The maintainer and an independent licensing reviewer need to confirm the proposed project license and review the exact inputs, notices and source delivery in [the Coder assessment](research/coder-rights.md). Apache-2.0 remains a proposal. Supply evidence of an unmet workspace need or a significant improvement over accessible equivalents. Reassess each family independently.

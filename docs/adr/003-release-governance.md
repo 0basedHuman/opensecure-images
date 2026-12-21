@@ -24,3 +24,11 @@ Read-only API checks on 2026-12-21 UTC found public main at 433f554 unprotected,
 4. Keep untrusted builds separate from the release job. Bind the approved source, test results, SBOM, scanner evidence and provenance to the exact digest. Limit OIDC and package write access to the protected trusted job. Verify the signer and workflow identity, anonymous pull, attestations and evidence before moving any stable alias. Reject missing or changed controls. Exercise failed verification and rollback with a disposable target before publication.
 
 Recheck effective settings and approvals on every release attempt. Archive sanitized results alongside the decision. This record does not activate a signer or meet any of the [release gates](../review.md).
+
+## Read-only diagnostic
+
+Run `python3 -m tools.governance` from a reviewed checkout using an existing authenticated GitHub CLI session with permission to inspect the settings. Only GET requests go to the fixed repository on github.com. The output includes the observed commit and UTC time. It omits identities, API payloads and error bodies. Compare the commit against the intended revision.
+
+Exit 1 means a setting is missing, unverifiable or changed during inspection. Exit 0 means the inspected fields matched and manual review remains required. The tool always reports `release_authorized=false`. The diagnostic checks classic branch protection, the GitHub Actions app ID observed on Verify code and catalog, read-only token defaults and selected [environment](https://docs.github.com/en/rest/deployments/environments) and [branch policy](https://docs.github.com/en/rest/deployments/branch-policies) fields. Missing fields, including administrator bypass visibility, require investigation. Ruleset-only configurations require separate assessment. The collaborator and environment lists examine the first 100 entries, so larger repositories may require additional verification.
+
+Two accounts with push access cannot establish independence, ownership coverage or human approval. Confirm reviewer identities, effective permission boundaries, actual enforcement, final commit and all release evidence separately. Repeat the diagnostic after configuration changes. Do not add privileged credentials to validation jobs.
