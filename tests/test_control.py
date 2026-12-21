@@ -50,7 +50,7 @@ def test_control(monkeypatch, tmp_path, fault):
                 "--read-only",
                 "--cap-drop=ALL",
                 "--security-opt=no-new-privileges=true",
-                "--log-driver=none",
+                "--log-driver=json-file",
             } <= set(args)
             if control.CLIENT in args:
                 assert "--network=container:" + created[1] in args
@@ -77,7 +77,7 @@ def test_control(monkeypatch, tmp_path, fault):
             removed.append(args[-1])
             if fault == "cleanup" and len(removed) == 1:
                 raise subprocess.CalledProcessError(1, "docker")
-        return SimpleNamespace(stdout=result)
+        return SimpleNamespace(stdout=result,stderr=b"")
 
     monkeypatch.setattr(subprocess, "run", run)
     if fault == "none":

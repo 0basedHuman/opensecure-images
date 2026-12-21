@@ -27,7 +27,9 @@ FLAGS = [
     "--cap-drop=ALL",
     "--security-opt=no-new-privileges=true",
     "--no-healthcheck",
-    "--log-driver=none",
+    "--log-driver=json-file",
+    "--log-opt=max-size=1m",
+    "--log-opt=max-file=1",
     "--pids-limit=256",
     "--memory=1536m",
     "--memory-swap=1536m",
@@ -61,7 +63,7 @@ def require(ok):
 
 def probe(directory):
     def docker(*args, timeout=30):
-        return subprocess.run(
+        result = subprocess.run(
             ["docker", "--host", "unix:///var/run/docker.sock", *args],
             env={
                 "PATH": os.environ["PATH"],
@@ -72,7 +74,10 @@ def probe(directory):
             capture_output=True,
             check=True,
             timeout=timeout,
-        ).stdout.strip()
+        )
+        if args[0] == "logs":
+            return result.stdout + result.stderr
+        return result.stdout.strip()
 
     def state(name):
         return json.loads(docker("inspect", "--format", "{{json .State}}", name))
@@ -194,6 +199,49 @@ def probe(directory):
             docker("stop", "-t", "20", target)
             result = state(target)
             require(not result["OOMKilled"] and result["ExitCode"] in (0, 143))
+    except Exception:
+        for target in created:
+            try:
+                log = docker("logs", "--tail", "80", target).lower()
+            except subprocess.CalledProcessError as exc:
+                log = exc.stderr or b""
+            except (OSError, subprocess.TimeoutExpired):
+                continue
+            # Never emit raw output, user data, connection strings or credentials.
+            for message in (
+                "permission denied",
+                "read-only file system",
+                "no such file",
+                "unknown flag",
+                "unknown user",
+                "unknown command",
+                "invalid",
+                "failed to connect",
+                "migration",
+                "migrate",
+                "extension",
+                "superuser",
+                "authentication failed",
+                "connection refused",
+                "no pg_hba.conf",
+                "not permitted",
+                "config",
+                "postgres",
+                "cache",
+                "license",
+                "panic",
+                "terraform",
+                "must be",
+                "no such host",
+                "stun",
+                "unsupported",
+                "not found",
+                "provisioner",
+                "missing",
+            ):
+                if message.encode() in log:
+                    print("Diagnostic", target.rsplit("-", 1)[-1], message)
+        raise
     finally:
         failed = False
         for target in reversed(created):
