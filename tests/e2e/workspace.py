@@ -51,20 +51,37 @@ def ready(execute, workspace, previous):
     raise ValueError("agent readiness deadline")
 
 
-def security(execute, cid, wid):
+def bridge(execute, workspace):
+    name = "control-" + workspace
+    fields = "{{.Id}} {{.Driver}} {{.Scope}} {{.Internal}}"
+    settings = execute("docker", "network", "inspect", "--format", fields, name)
+    if not re.fullmatch(r"[a-f0-9]{64} bridge local true", settings):
+        raise ValueError("workspace bridge must be internal")
+    return name, settings.split()[0]
+
+
+def security(execute, cid, wid, network):
     fields = [
         "HostConfig.Privileged",
         "HostConfig.CapDrop",
         "HostConfig.CapAdd",
         "HostConfig.SecurityOpt",
         "Mounts",
+        "NetworkSettings.Networks",
+        "HostConfig.PortBindings",
+        "HostConfig.PublishAllPorts",
     ]
     template = "[" + ",".join("{{json ." + key + "}}" for key in fields) + "]"
-    privileged, dropped, added, options, mounts = json.loads(
+    privileged, dropped, added, options, mounts, networks, ports, publish = json.loads(
         execute("docker", "container", "inspect", "--format", template, cid)
     )
     if (
-        privileged is not False
+        not isinstance(networks, dict)
+        or set(networks) != {network[0]}
+        or networks[network[0]]["NetworkID"] != network[1]
+        or ports not in (None, {})
+        or publish is not False
+        or privileged is not False
         or dropped != ["ALL"]
         or added not in (None, [])
         or options
@@ -108,6 +125,7 @@ def probe(image, workspace, execute=run):
     )
     if not re.fullmatch(r"sha256:[a-f0-9]{64} linux/amd64 1000:1000", config):
         raise ValueError("image metadata")
+    network = bridge(execute, workspace)
     previous = None
     identity = None
     marker = ".osi-" + uuid.uuid4().hex
@@ -132,7 +150,9 @@ def probe(image, workspace, execute=run):
             or running != "true"
         ):
             raise ValueError("container identity")
-        security(execute, cid, identity[0])
+        if bridge(execute, workspace) != network:
+            raise ValueError("workspace bridge replaced")
+        security(execute, cid, identity[0], network)
         previous = cid
         nonce = uuid.uuid4().hex
         execute("docker", "exec", cid, "touch", "/tmp/" + nonce)

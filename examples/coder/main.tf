@@ -21,6 +21,10 @@ variable "image" {
 
 data "coder_workspace" "me" {}
 
+data "docker_network" "control" {
+  name = "control-${data.coder_workspace.me.name}"
+}
+
 resource "coder_agent" "main" {
   os   = "linux"
   arch = "amd64"
@@ -32,12 +36,24 @@ resource "docker_volume" "home" {
 }
 
 resource "docker_container" "workspace" {
-  count      = data.coder_workspace.me.start_count
-  name       = "qa-${data.coder_workspace.me.name}"
-  image      = var.image
-  user       = "1000:1000"
-  entrypoint = ["sh", "-c", coder_agent.main.init_script]
-  env        = ["CODER_AGENT_TOKEN=${coder_agent.main.token}"]
+  count        = data.coder_workspace.me.start_count
+  name         = "qa-${data.coder_workspace.me.name}"
+  image        = var.image
+  user         = "1000:1000"
+  entrypoint   = ["sh", "-c", coder_agent.main.init_script]
+  env          = ["CODER_AGENT_TOKEN=${coder_agent.main.token}"]
+  network_mode = data.docker_network.control.name
+  lifecycle {
+    precondition {
+      condition = (
+        can(regex("^osi-qa-[a-z0-9]{8}$", data.coder_workspace.me.name)) &&
+        data.docker_network.control.internal &&
+        data.docker_network.control.driver == "bridge" &&
+        data.docker_network.control.scope == "local"
+      )
+      error_message = "Require a dedicated internal local bridge for this QA workspace."
+    }
+  }
   capabilities {
     drop = ["ALL"]
   }

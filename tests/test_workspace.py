@@ -61,6 +61,12 @@ def scenario(fault):
         config = "sha256:" + "b" * 64
         if a[:2] == ("docker", "image"):
             return config + " linux/amd64 1000:1000"
+        if a[:2] == ("docker", "network"):
+            assert a[-1] == "control-" + NAME
+            nid = "f" if restarts and fault == "bridge-swap" else "e"
+            return nid * 64 + (
+                " bridge local false" if fault == "egress" else " bridge local true"
+            )
         if a[:2] == ("docker", "container"):
             cid = "1" * 64 if fault == "stale" or not restarts else "2" * 64
             if a[-1] == cid:
@@ -82,6 +88,14 @@ def scenario(fault):
                         ["SYS_ADMIN"] if fault == "capadd" else None,
                         [] if fault == "nnp" else ["no-new-privileges:true"],
                         [] if fault == "missing" else [mount],
+                        {
+                            "control-" + NAME: {
+                                "NetworkID": ("d" if fault == "wrong-net" else "e") * 64
+                            },
+                            **({"other": {}} if fault == "extra-net" else {}),
+                        },
+                        {"22/tcp": []} if fault == "published" else {},
+                        fault == "publish-all",
                     ]
                 )
             return (
@@ -128,6 +142,12 @@ def scenario(fault):
         "bind",
         "offline",
         "samebuild",
+        "egress",
+        "bridge-swap",
+        "wrong-net",
+        "extra-net",
+        "published",
+        "publish-all",
     ],
 )
 def test_block(fault):

@@ -2865,13 +2865,21 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-21T04:32:51.864276+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
         }
       ],
       "allowed_paths": [
         ".github/workflows/coder-control.yml",
         "tests/e2e/control.py",
         "docs/STATUS.md",
-        "examples/coder/README.md"
+        "examples/coder/README.md",
+        "tests/test_control.py"
       ],
       "commands": "make lint test validate and gh workflow run coder-control.yml",
       "base_commit": "11186a5cca55198e8c8c70440fa70ac279a17f98",
@@ -2880,7 +2888,7 @@
       "finished_at": null,
       "owner": "/root",
       "started_at": "2026-12-21T04:29:07.212927+00:00",
-      "heartbeat_at": "2026-12-21T04:29:07.212927+00:00",
+      "heartbeat_at": "2026-12-21T04:32:51.864276+00:00",
       "reason": null
     },
     {
@@ -2890,9 +2898,13 @@
       "depends_on": [
         "coder-pebble"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "11186a5:tests/e2e/workspace.py",
+        "11186a5:examples/coder/main.tf",
+        "coder/coder@10ead11128edc2c218368bb8c70fe430f1942958 cli/ssh.go cli/server.go cli/setuptoken.go codersdk/deployment.go"
+      ],
       "expected_output": "examples/coder/README.md",
       "gates": "Upstream QA only, no A08 approval",
       "history": [
@@ -2902,6 +2914,17 @@
           "owner": "/root/security",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-21T04:32:15.008964+00:00",
+          "owner": "/root/security",
+          "reason": "Found implicit bridge and tunnel risk. SSH PTY compatible by inspection. No live agent approval.",
+          "evidence": [
+            "11186a5:tests/e2e/workspace.py",
+            "11186a5:examples/coder/main.tf",
+            "coder/coder@10ead11128edc2c218368bb8c70fe430f1942958 cli/ssh.go cli/server.go cli/setuptoken.go codersdk/deployment.go"
+          ]
         }
       ],
       "allowed_paths": [],
@@ -2909,10 +2932,65 @@
       "base_commit": "11186a5cca55198e8c8c70440fa70ac279a17f98",
       "branch": "work/security",
       "worktree": ".worktrees/security",
-      "finished_at": null,
+      "finished_at": "2026-12-21T04:32:15.008964+00:00",
       "owner": "/root/security",
       "started_at": "2026-12-21T04:29:07.213273+00:00",
       "heartbeat_at": "2026-12-21T04:29:07.213273+00:00",
+      "reason": null
+    },
+    {
+      "id": "coder-network",
+      "role": "qa",
+      "objective": "Require isolated workspace bridge and verify runtime network continuity",
+      "depends_on": [
+        "coder-cli-review"
+      ],
+      "state": "completed",
+      "attempt": 1,
+      "evidence": [
+        "examples/coder/main.tf",
+        "tests/e2e/workspace.py",
+        "tests/test_workspace.py",
+        "terraform validate succeeded, 169 tests and 75 subtests passed"
+      ],
+      "expected_output": "Template precondition and negative tests",
+      "gates": "Fixture only",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-21T04:32:15.009242+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-21T04:32:51.864021+00:00",
+          "owner": "/root",
+          "reason": "Template and negative cases only. Live workspace network remains unverified.",
+          "evidence": [
+            "examples/coder/main.tf",
+            "tests/e2e/workspace.py",
+            "tests/test_workspace.py",
+            "terraform validate succeeded, 169 tests and 75 subtests passed"
+          ]
+        }
+      ],
+      "allowed_paths": [
+        "tests/e2e/workspace.py",
+        "tests/test_workspace.py",
+        "examples/coder/main.tf",
+        "examples/coder/README.md",
+        "docs/STATUS.md"
+      ],
+      "commands": "make lint test validate and terraform validate",
+      "base_commit": "e1e714cef2606a0f5b358336c3e2d09538bd7398",
+      "branch": "main",
+      "worktree": ".",
+      "finished_at": "2026-12-21T04:32:51.864021+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-21T04:32:15.009242+00:00",
+      "heartbeat_at": "2026-12-21T04:32:15.009242+00:00",
       "reason": null
     }
   ]
