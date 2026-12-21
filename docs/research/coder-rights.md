@@ -87,3 +87,11 @@ cmp docs/research/coder-notices.json .private/notices/replay.json
 ```
 
 The pinned evidence is for this upstream digest only. Acquire and check new evidence for each candidate. A matching hash establishes file identity. A03 remains blocked.
+
+## Workspace behavior with Pebble masked
+
+On December 21 UTC the [first run](https://github.com/0basedHuman/opensecure-images/actions/runs/50727754758) passed the original case and failed the masked case. A local reproduction showed that Bash type -P could resolve an empty, non-executable file. Commit fb4c5ed checks executable access in every PATH directory and places the test repository in a dedicated directory under the home.
+
+The [hosted retry](https://github.com/0basedHuman/opensecure-images/actions/runs/50727851208) passed four phases on the original amd64 digest. The [probe](../../tests/e2e/upstream.sh) verified the Bash default command and original Pebble hash. It repeated the offline workspace checks with an empty read-only file mounted over /usr/bin/pebble. It then created a Git commit on a fresh Docker home volume and verified the committed file and clean tree after removing the container and attaching that volume to a replacement. Both volume phases masked Pebble. Containers had no network or capabilities. The runner removed the containers and test volume.
+
+Exclude Pebble from the proposed minimal input list unless agent testing demonstrates a dependency. Masking leaves the original bytes in the upstream layer and does not resolve source obligations. Use independently reviewed inputs for any future construction. Login profiles, agent bootstrap, control plane, SSH and custom CA trust remain untested in this run. Repeat against a qualified candidate before accepting parity.

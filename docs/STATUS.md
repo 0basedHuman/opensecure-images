@@ -21,7 +21,7 @@ No eligible project builds, released digests, trusted signatures, public attesta
 
 | Hosted Linux amd64 test | Scope |
 |---|---|
-| [Coder](https://github.com/0basedHuman/opensecure-images/actions/runs/50471656524) | Passed default user, privilege limits, shell, locale, CA bundle, curl, local Git commit and cleanup. No agent or persistent home. [Package obligations](research/coder-rights.md) are open. |
+| [Coder](https://github.com/0basedHuman/opensecure-images/actions/runs/50471656524) | Passed default user, privilege limits, shell, locale, CA bundle, curl, local Git commit and cleanup. A [follow-up](https://github.com/0basedHuman/opensecure-images/actions/runs/50727851208) passed with Pebble masked and recovered Git state after container replacement. No agent or SSH. [Package obligations](research/coder-rights.md) are open. |
 | [llama.cpp](https://github.com/0basedHuman/opensecure-images/actions/runs/50524872232) | Offline Qwen CPU completion returned 12 tokens. Malformed JSON returned 400. Shutdown passed. |
 | [Docling Serve](https://github.com/0basedHuman/opensecure-images/actions/runs/50524900418) | Readiness, synthetic Markdown and PDF conversion, malformed document rejection and cleanup passed. No OCR or tables. |
 | [Infinity](https://github.com/0basedHuman/opensecure-images/actions/runs/50560885770) | Two distinct finite 384-dimensional embeddings, reranking, invalid request rejection and shutdown passed. |

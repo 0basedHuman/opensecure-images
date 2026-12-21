@@ -2799,9 +2799,14 @@
         "workspace-baseline",
         "coder-notices"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/50727851208",
+        "docs/research/coder-rights.md",
+        "fb4c5ed",
+        "tests/e2e/upstream.sh"
+      ],
       "expected_output": "Hosted workspace-baseline run and scope in docs/STATUS.md",
       "gates": "Historical upstream only, no A08 approval",
       "history": [
@@ -2811,6 +2816,18 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-21T04:25:08.115379+00:00",
+          "owner": "/root",
+          "reason": "Four upstream phases and cleanup passed after resolving PATH lookup. No candidate or A08 approval.",
+          "evidence": [
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/50727851208",
+            "docs/research/coder-rights.md",
+            "fb4c5ed",
+            "tests/e2e/upstream.sh"
+          ]
         }
       ],
       "allowed_paths": [
@@ -2823,7 +2840,7 @@
       "base_commit": "19b9683773807b7c5cc8d8eec63a12a11c064368",
       "branch": "main",
       "worktree": ".",
-      "finished_at": null,
+      "finished_at": "2026-12-21T04:25:08.115379+00:00",
       "owner": "/root",
       "started_at": "2026-12-21T04:23:07.357929+00:00",
       "heartbeat_at": "2026-12-21T04:23:07.357929+00:00",
