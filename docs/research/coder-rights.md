@@ -68,3 +68,22 @@ and LGPL (62) overlap.
    and patent questions, verify notices and source delivery, and archive
    the license inventory and evidence. Keep redistribution pending until
    independent approval covers the exact artifact.
+
+## File evidence recovered on 2026-12-21 UTC
+
+The [notice manifest](coder-notices.json) traces the 22 incomplete license records in the original Syft report. The [offline verifier](../../tools/coder_notices.py) pins both the Syft report and upstream manifest, checks each compressed layer digest, reads regular files without extraction and compares every observed copyright file occurrence to its Syft hash. All 12 Debian package records matched. They map to ten paths and seven distinct file hashes. Three GCC packages share one path and four Kerberos paths have identical bytes. These observations concern the archived layers. They do not establish final filesystem visibility or legal sufficiency.
+
+All ten Go records point to /usr/bin/pebble. Nine dependency archives from the [Go module proxy](https://proxy.golang.org/) matched the embedded h1 values when recomputed from the complete file lists and contents. Fourteen root license, notice and patent documents were hashed. Review the GPL version 3 text in canonical/x-go, both YAML modules' libyaml terms, and the PATENTS files in x/sys and x/term. Check actual included files and any exceptions before drawing conclusions. This review did not establish complete notice coverage.
+
+The main module has no embedded h1. Its [reported source revision](https://github.com/canonical/pebble/commit/f036f355de3580c85ce04b30d4cf284e928b8afb) returned HTTP 422 from the GitHub commit API and the exact pseudo-version returned HTTP 404 from the proxy. These observations do not establish why it was unavailable. Require authenticated source correspondence from the supplier before considering reuse. Prefer leaving Pebble out of a new minimal input set if a tested workspace lifecycle can operate without it. Keep the review open even if a different release is accessible.
+
+### Reproduction
+
+Use the original private OCI layout and Syft report in .private/raw/coder. Populate .private/notices/modules/cache/download with the nine exact proxy ZIP URLs in the manifest, preserving the path after the host. The collection used Go 1.25.4 with local toolchain selection and a private module cache. The x/sys and x/term requests reported a Go 1.26 minimum after caching their archives. Only the archive hashes and files were used. No build or source execution was attempted. Compare a new rendering from the repository root.
+
+```sh
+python3 -m tools.coder_notices > .private/notices/replay.json
+cmp docs/research/coder-notices.json .private/notices/replay.json
+```
+
+The pinned evidence is for this upstream digest only. Acquire and check new evidence for each candidate. A matching hash establishes file identity. A03 remains blocked.
