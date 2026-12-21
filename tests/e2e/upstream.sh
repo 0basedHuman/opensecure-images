@@ -69,15 +69,23 @@ probe=$(cat <<'SHELL'
       test ! -s /usr/bin/pebble
       test ! -x /usr/bin/pebble
       test ! -w /usr/bin/pebble
-      ! type -P pebble >/dev/null || exit 1
+      # Bash type -P can return a non-executable file. Check every PATH entry.
+      [[ $PATH != *: && $PATH != *$'\n'* ]]
+      IFS=: read -ra dirs <<< "$PATH"
+      for dir in "${dirs[@]}"; do
+        [[ $dir == /* && ! -x $dir/pebble ]]
+      done
     fi
     if [[ $1 == restored ]]; then
+      cd "$HOME/workspace-check"
       test -d .git
       test "$(cat probe.txt)" = "offline fixture"
       test "$(git show HEAD:probe.txt)" = "offline fixture"
       test -z "$(git status --porcelain)"
       exit 0
     fi
+    mkdir "$HOME/workspace-check"
+    cd "$HOME/workspace-check"
     test ! -e .git
     git init -q .
     printf "offline fixture\n" > probe.txt
