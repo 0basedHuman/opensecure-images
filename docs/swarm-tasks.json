@@ -2544,6 +2544,141 @@
       "base_commit": "be32e54121674594752d306457b145b1b486af27",
       "branch": "main",
       "worktree": "."
+    },
+    {
+      "id": "governance-review",
+      "role": "security",
+      "objective": "Read-only engineering challenge of Coder G00, A03 and release separation of duties",
+      "depends_on": [
+        "rights",
+        "interim"
+      ],
+      "state": "completed",
+      "attempt": 2,
+      "evidence": [
+        "docs/adr/003-release-governance.md",
+        "433f554:docs/research/coder-rights.md",
+        "433f554:.github/CODEOWNERS",
+        "433f554:docs/review.md"
+      ],
+      "expected_output": "docs/adr/003-release-governance.md",
+      "gates": "G00, A03 and release controls, advisory only",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:54:54.951482+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "block",
+          "at": "2026-12-21T04:04:12.976709+00:00",
+          "owner": "/root/security",
+          "reason": "Worker quota interrupted read-only review.",
+          "evidence": [
+            "work/security at 0757ced, clean"
+          ]
+        },
+        {
+          "action": "requeue",
+          "at": "2026-12-21T04:04:12.977107+00:00",
+          "owner": "/root",
+          "reason": "New day after quota window, inspected unchanged isolated worktree.",
+          "evidence": []
+        },
+        {
+          "action": "claim",
+          "at": "2026-12-21T04:04:12.977232+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-21T04:05:01.792815+00:00",
+          "owner": "/root/security",
+          "reason": "Read-only challenge complete, disposition blocked. No qualification or release approval.",
+          "evidence": [
+            "docs/adr/003-release-governance.md",
+            "433f554:docs/research/coder-rights.md",
+            "433f554:.github/CODEOWNERS",
+            "433f554:docs/review.md"
+          ]
+        }
+      ],
+      "allowed_paths": [],
+      "commands": "git show 433f554 and review",
+      "base_commit": "433f554941f8fdc30ebc2fac0fbbd070d213d782",
+      "branch": "work/security",
+      "worktree": ".worktrees/security",
+      "finished_at": "2026-12-21T04:05:01.792815+00:00",
+      "owner": "/root/security",
+      "started_at": "2026-12-21T04:04:12.977232+00:00",
+      "heartbeat_at": "2026-12-21T04:04:12.977232+00:00",
+      "reason": null
+    },
+    {
+      "id": "release-decision",
+      "role": "release",
+      "objective": "Record license recommendation, qualification disposition and protected release design with observed GitHub settings",
+      "depends_on": [
+        "rights",
+        "interim"
+      ],
+      "state": "completed",
+      "attempt": 1,
+      "evidence": [
+        "docs/adr/003-release-governance.md",
+        "docs/STATUS.md",
+        ".github/CODEOWNERS",
+        "make lint test validate passed with 137 tests and 75 subtests"
+      ],
+      "expected_output": "docs/adr/003-release-governance.md",
+      "gates": "G00, A03 and release controls, advisory only",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-20T00:54:54.951960+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-21T04:04:12.977443+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-21T04:05:01.793053+00:00",
+          "owner": "/root",
+          "reason": "Documented hold, selected license recommendation and control rollout. No settings changed.",
+          "evidence": [
+            "docs/adr/003-release-governance.md",
+            "docs/STATUS.md",
+            ".github/CODEOWNERS",
+            "make lint test validate passed with 137 tests and 75 subtests"
+          ]
+        }
+      ],
+      "allowed_paths": [
+        "docs/adr/003-release-governance.md",
+        "docs/STATUS.md",
+        "CONTRIBUTING.md",
+        ".github/CODEOWNERS"
+      ],
+      "commands": "make lint test validate",
+      "base_commit": "433f554941f8fdc30ebc2fac0fbbd070d213d782",
+      "branch": "main",
+      "worktree": ".",
+      "finished_at": "2026-12-21T04:05:01.793053+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-20T00:54:54.951960+00:00",
+      "heartbeat_at": "2026-12-21T04:04:12.977443+00:00",
+      "reason": null
     }
   ]
 }

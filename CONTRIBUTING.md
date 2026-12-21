@@ -5,3 +5,5 @@ Start with a reproducible test, observed failure and exact platform. Include ups
 Run `make bootstrap lint test validate` from a clean checkout. Use a focused branch. Keep generated measurements separate from fixtures. Changes to builders, workflows, locks, licensing, evidence checks and exceptions need independent review. A protected human approval cannot be supplied by an agent. No project license grant or contribution agreement is presumed. Resolve terms before accepting external code.
 
 Useful first contributions include a fixture for conflicting OCI descriptors, comparisons of official offline fixture licenses and a reproducible Coder custom CA test in a disposable environment. See [upstream leads](docs/upstream-contributions.md).
+
+See the [release governance decision](docs/adr/003-release-governance.md) for the proposed license scope, required human approvals and protected release controls.
