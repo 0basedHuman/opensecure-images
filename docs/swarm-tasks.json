@@ -2790,6 +2790,44 @@
       "started_at": "2026-12-21T04:20:08.173390+00:00",
       "heartbeat_at": "2026-12-21T04:20:08.173390+00:00",
       "reason": null
+    },
+    {
+      "id": "coder-pebble",
+      "role": "qa",
+      "objective": "Compare upstream workspace with Pebble available and masked, verify offline Git persistence across replacement",
+      "depends_on": [
+        "workspace-baseline",
+        "coder-notices"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Hosted workspace-baseline run and scope in docs/STATUS.md",
+      "gates": "Historical upstream only, no A08 approval",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-21T04:23:07.357929+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "tests/e2e/upstream.sh",
+        ".github/workflows/workspace-baseline.yml",
+        "docs/research/coder-rights.md",
+        "docs/STATUS.md"
+      ],
+      "commands": "shellcheck, make lint test validate, gh workflow run workspace-baseline.yml",
+      "base_commit": "19b9683773807b7c5cc8d8eec63a12a11c064368",
+      "branch": "main",
+      "worktree": ".",
+      "finished_at": null,
+      "owner": "/root",
+      "started_at": "2026-12-21T04:23:07.357929+00:00",
+      "heartbeat_at": "2026-12-21T04:23:07.357929+00:00",
+      "reason": null
     }
   ]
 }

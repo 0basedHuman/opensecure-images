@@ -21,6 +21,6 @@ jobs:
           sparse-checkout: |
             /tests/e2e/upstream.sh
             /docs/baseline/coder.json
-      - name: Run fixed probes without network or host mounts
+      - name: Compare offline workspaces with a read-only empty file masking Pebble
         shell: bash
         run: bash tests/e2e/upstream.sh
