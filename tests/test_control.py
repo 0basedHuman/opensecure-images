@@ -59,6 +59,12 @@ def test_control(monkeypatch, tmp_path, fault):
             if control.CODER in args:
                 assert "CODER_ACCESS_URL=http://127.0.0.1:3000" in args
                 assert "CODER_TELEMETRY_ENABLE=false" in args
+                assert "CODER_CACHE_DIRECTORY=/cache" in args
+                assert (
+                    "--tmpfs=/cache:rw,noexec,nodev,nosuid,size=1024m,uid=999,gid=999,mode=0700"
+                    in args
+                )
+                assert "--memory=1536m" in args
                 assert "--external-auth-github-default-provider-enable=false" in args
                 assert not any(arg.startswith("CODER_EXTERNAL_AUTH_") for arg in args)
                 assert args[args.index("--mount") + 1].endswith(",readonly")
@@ -79,7 +85,7 @@ def test_control(monkeypatch, tmp_path, fault):
             removed.append(args[-1])
             if fault == "cleanup" and len(removed) == 1:
                 raise subprocess.CalledProcessError(1, "docker")
-        return SimpleNamespace(stdout=result,stderr=b"")
+        return SimpleNamespace(stdout=result, stderr=b"")
 
     monkeypatch.setattr(subprocess, "run", run)
     if fault == "none":
