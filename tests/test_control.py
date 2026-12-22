@@ -9,7 +9,8 @@ from e2e import control
 
 
 @pytest.mark.parametrize(
-    "fault", ["none", "identity", "auth", "version", "oom", "cleanup", "start"]
+    "fault",
+    ["none", "identity", "auth", "version", "oom", "cleanup", "start", "killed"],
 )
 def test_control(monkeypatch, tmp_path, fault):
     created = []
@@ -53,6 +54,7 @@ def test_control(monkeypatch, tmp_path, fault):
                 "--log-driver=json-file",
             } <= set(args)
             if control.CLIENT in args:
+                assert "--init" in args
                 assert "--network=container:" + created[1] in args
             else:
                 assert "--network=none" in args
@@ -70,7 +72,11 @@ def test_control(monkeypatch, tmp_path, fault):
                 assert args[args.index("--mount") + 1].endswith(",readonly")
         elif cmd == "inspect":
             result = json.dumps(
-                {"Running": True, "OOMKilled": fault == "oom", "ExitCode": 0}
+                {
+                    "Running": True,
+                    "OOMKilled": fault == "oom",
+                    "ExitCode": 137 if fault == "killed" else 0,
+                }
             ).encode()
         elif cmd == "start" and fault == "start" and args[0].endswith("-api"):
             raise subprocess.CalledProcessError(1, "docker")

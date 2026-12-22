@@ -174,6 +174,8 @@ def probe(directory):
             client,
             "--network=container:" + api,
             "--user=1000:1000",
+            # PID 1 must forward TERM to the otherwise idle sleep process.
+            "--init",
             "--entrypoint=/bin/sleep",
             CLIENT,
             "180",
