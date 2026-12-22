@@ -15,6 +15,14 @@ The three maintenance executions were manual dispatches. [Full discovery](https:
 
 No eligible project builds, released digests, trusted signatures, public attestations, GPU or FIPS variants. There is no verified adoption, latency or reliability estimate.
 
+## Coder control plane, December 22 UTC
+
+[Isolated Coder control plane](https://github.com/0basedHuman/opensecure-images/actions/runs/50973794983) passed on Linux amd64 at 25f1e2d. Coder v2.39.7 started against PostgreSQL 16.16 over a peer-authenticated local socket. Health and build version checks passed. Anonymous requests to the current user and workspace list endpoints each returned HTTP 401. All three containers stopped and cleanup passed. [Failure history and reproduction](../examples/coder/README.md#replaying-the-isolated-api-check) cover the startup, storage and termination fixes. No Coder login, agent connection, SSH or candidate was exercised.
+
+The security worker reviewed the CLI and exposed an implicit network assumption. The template now requires a dedicated internal bridge and the probe checks its identity before and after restart. Terraform validation passed locally using the existing locked provider cache. Negative cases used fixtures. [Validation](https://github.com/0basedHuman/opensecure-images/actions/runs/50973796753) passed 170 tests and 75 subtests. Real authenticated testing still requires an isolated provisioner, authorized disposable identity, private credential and state handling, custom CA fixture and qualified image.
+
+[Scheduled discovery](https://github.com/0basedHuman/opensecure-images/actions/runs/50936885570) reported no eligible catalog targets. The read-only governance audit at 42f794f still reported unprotected main, fewer than two writer accounts and no release environment. Licensing and independent review remain open.
+
 ## Upstream checks, December 19–20 UTC
 
 [Matched rescans](rescans/2026-12-19/README.md) covered all six original upstream digests with common database and binary hashes. A separate [Linux Coder scan](https://github.com/0basedHuman/opensecure-images/actions/runs/50471800685) ran all three scanners, generated three SBOM formats and measured the same 150 inventory records, 239 advisory-package groups and zero KEV matches as the December 19 local replay. Raw reports remain private. Review scanner differences before inferring applicability.
