@@ -162,12 +162,12 @@ def probe(directory):
             "CODER_UPDATE_CHECK=false",
             "-e",
             "CODER_OAUTH2_GITHUB_DEFAULT_PROVIDER_ENABLE=false",
-            "-e",
-            "CODER_EXTERNAL_AUTH_GITHUB_DEFAULT_PROVIDER_ENABLE=false",
             "--entrypoint=/opt/coder",
             CODER,
             "server",
             "--derp-server-stun-addresses=disable",
+            # The legacy CODER_EXTERNAL_AUTH_ parser expects a numeric provider index.
+            "--external-auth-github-default-provider-enable=false",
         )
         start(
             client,
@@ -206,6 +206,15 @@ def probe(directory):
     except Exception:
         for target in created:
             try:
+                result = state(target)
+                if type(result.get("ExitCode")) is int:
+                    print(
+                        "Exit code",
+                        target.rsplit("-", 1)[-1],
+                        result["ExitCode"],
+                        "OOM",
+                        result.get("OOMKilled") is True,
+                    )
                 log = docker("logs", "--tail", "80", target).lower()
             except subprocess.CalledProcessError as exc:
                 log = exc.stderr or b""
@@ -213,6 +222,30 @@ def probe(directory):
                 continue
             # Never emit raw output, user data, connection strings or credentials.
             for message in (
+                "parse number",
+                "directory is not",
+                "owner",
+                "directory permissions",
+                "cache dir",
+                "not writable",
+                "noexec",
+                "filesystem",
+                "bootstrap",
+                "bind",
+                "port",
+                "site",
+                "create directory",
+                "write",
+                "cannot",
+                "runtime",
+                "user:",
+                "uid",
+                "executable",
+                "not supported",
+                "process",
+                "not running",
+                "sync",
+                "failed to start",
                 "connect to postgres",
                 "unable to connect",
                 "database",

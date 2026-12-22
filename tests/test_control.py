@@ -59,6 +59,8 @@ def test_control(monkeypatch, tmp_path, fault):
             if control.CODER in args:
                 assert "CODER_ACCESS_URL=http://127.0.0.1:3000" in args
                 assert "CODER_TELEMETRY_ENABLE=false" in args
+                assert "--external-auth-github-default-provider-enable=false" in args
+                assert not any(arg.startswith("CODER_EXTERNAL_AUTH_") for arg in args)
                 assert args[args.index("--mount") + 1].endswith(",readonly")
         elif cmd == "inspect":
             result = json.dumps(
