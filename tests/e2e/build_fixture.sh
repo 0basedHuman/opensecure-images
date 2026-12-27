@@ -5,19 +5,24 @@ set -euo pipefail
 [[ ${RUNNER_ENVIRONMENT:-} == github-hosted && ${GITHUB_EVENT_NAME:-} == workflow_dispatch ]]
 [[ $(uname -sm) == 'Linux x86_64' ]]
 work=$(mktemp -d "$RUNNER_TEMP/fixture.XXXXXXXX")
-export DOCKER_CONFIG="$work/config" GOPROXY=off GOTOOLCHAIN=local CGO_ENABLED=0
+export DOCKER_CONFIG="$work/config" GOPROXY=off GOTOOLCHAIN=local CGO_ENABLED=0 GO111MODULE=off SOURCE_DATE_EPOCH=1704067200
 mkdir "$DOCKER_CONFIG" "$work/context"
 cp LICENSE tests/fixtures/build/Dockerfile "$work/context/"
 cp "$(go env GOROOT)/LICENSE" "$work/context/GO-LICENSE"
 go version
+[[ $(go env GOVERSION) == go1.26.11 ]]
 go build -buildvcs=false -trimpath -ldflags='-buildid=' -o "$work/context/probe" tests/fixtures/build/main.go
 readelf -l "$work/context/probe" > "$work/elf"
 if grep -q INTERP "$work/elf"; then exit 1; fi
+# COPY preserves input mtimes even when image creation uses SOURCE_DATE_EPOCH.
+touch -d "@$SOURCE_DATE_EPOCH" "$work/context/"*
+sha256sum "$work/context/"*
 docker buildx version
 docker buildx build --platform linux/amd64 --network none --no-cache --provenance=false \
-  --build-arg SOURCE_DATE_EPOCH=1704067200 --load --iidfile "$work/id" "$work/context"
+  --build-arg SOURCE_DATE_EPOCH --load --iidfile "$work/id" "$work/context"
 id=$(cat "$work/id")
 [[ $id =~ ^sha256:[0-9a-f]{64}$ ]]
+docker image inspect "$id" | jq '.[0] | [.Created,.RootFS.Layers]'
 docker image inspect "$id" | jq -e --arg id "$id" '.[0] |
   .Id==$id and .Architecture=="amd64" and .Os=="linux" and .Config.User=="65532:65532"
   and .Config.Entrypoint==["/probe"] and .Config.Labels["io.opensecure.scope"]=="fixture-only"
