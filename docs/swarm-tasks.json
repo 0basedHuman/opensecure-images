@@ -3084,6 +3084,75 @@
       "started_at": "2026-12-27T00:42:23.775362+00:00",
       "heartbeat_at": "2026-12-27T00:42:23.775362+00:00",
       "reason": null
+    },
+    {
+      "id": "build-rehearsal",
+      "role": "qa",
+      "objective": "Run offline BuildKit integration fixture, runtime negative checks and SBOM without promotion",
+      "depends_on": [
+        "builders"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "docs/STATUS.md",
+      "gates": "No product build or promotion. G00 remains mandatory.",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-27T02:55:59.178273+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "tests/fixtures/build",
+        "tests/e2e/build_fixture.sh",
+        ".github/workflows/build-fixture.yml",
+        "docs/STATUS.md"
+      ],
+      "commands": "make lint test validate and workflow dispatch",
+      "base_commit": "238587d5fa788785cff62cab7342fa87012137d4",
+      "branch": "main",
+      "worktree": ".",
+      "finished_at": null,
+      "owner": "/root",
+      "started_at": "2026-12-27T02:55:59.178273+00:00",
+      "heartbeat_at": "2026-12-27T02:55:59.178273+00:00",
+      "reason": null
+    },
+    {
+      "id": "build-review",
+      "role": "reviewer",
+      "objective": "Review remaining prerequisites and fixture boundaries for builder",
+      "depends_on": [
+        "builders"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "docs/STATUS.md",
+      "gates": "No product build or promotion. G00 remains mandatory.",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-27T02:55:59.178644+00:00",
+          "owner": "/root/security",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [],
+      "commands": "git show 238587d and review",
+      "base_commit": "238587d5fa788785cff62cab7342fa87012137d4",
+      "branch": "work/security",
+      "worktree": ".worktrees/security",
+      "finished_at": null,
+      "owner": "/root/security",
+      "started_at": "2026-12-27T02:55:59.178644+00:00",
+      "heartbeat_at": "2026-12-27T02:55:59.178644+00:00",
+      "reason": null
     }
   ]
 }
