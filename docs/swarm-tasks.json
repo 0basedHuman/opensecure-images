@@ -3104,6 +3104,13 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "heartbeat",
+          "at": "2026-12-27T02:57:54.529054+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
         }
       ],
       "allowed_paths": [
@@ -3119,7 +3126,7 @@
       "finished_at": null,
       "owner": "/root",
       "started_at": "2026-12-27T02:55:59.178273+00:00",
-      "heartbeat_at": "2026-12-27T02:55:59.178273+00:00",
+      "heartbeat_at": "2026-12-27T02:57:54.529054+00:00",
       "reason": null
     },
     {
@@ -3129,9 +3136,13 @@
       "depends_on": [
         "builders"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "238587d:src/images/buildkit.py",
+        "238587d:src/images/opportunity.py",
+        "238587d:catalog/README.md"
+      ],
       "expected_output": "docs/STATUS.md",
       "gates": "No product build or promotion. G00 remains mandatory.",
       "history": [
@@ -3141,6 +3152,17 @@
           "owner": "/root/security",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-27T02:57:54.528791+00:00",
+          "owner": "/root/security",
+          "reason": "Confirmed G00 and independent locks required. Fixture tests must stay separate and cannot authorize releases.",
+          "evidence": [
+            "238587d:src/images/buildkit.py",
+            "238587d:src/images/opportunity.py",
+            "238587d:catalog/README.md"
+          ]
         }
       ],
       "allowed_paths": [],
@@ -3148,7 +3170,7 @@
       "base_commit": "238587d5fa788785cff62cab7342fa87012137d4",
       "branch": "work/security",
       "worktree": ".worktrees/security",
-      "finished_at": null,
+      "finished_at": "2026-12-27T02:57:54.528791+00:00",
       "owner": "/root/security",
       "started_at": "2026-12-27T02:55:59.178644+00:00",
       "heartbeat_at": "2026-12-27T02:55:59.178644+00:00",
