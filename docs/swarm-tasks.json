@@ -3092,9 +3092,13 @@
       "depends_on": [
         "builders"
       ],
-      "state": "running",
+      "state": "completed",
       "attempt": 1,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/0basedHuman/opensecure-images/actions/runs/52047595512",
+        "docs/STATUS.md",
+        "b6ab0a5"
+      ],
       "expected_output": "docs/STATUS.md",
       "gates": "No product build or promotion. G00 remains mandatory.",
       "history": [
@@ -3111,6 +3115,17 @@
           "owner": "/root",
           "reason": null,
           "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-27T02:59:53.946180+00:00",
+          "owner": "/root",
+          "reason": "Independent runners matched local fixture image IDs and passed both runtime checks. Product decisions and promotion unchanged.",
+          "evidence": [
+            "https://github.com/0basedHuman/opensecure-images/actions/runs/52047595512",
+            "docs/STATUS.md",
+            "b6ab0a5"
+          ]
         }
       ],
       "allowed_paths": [
@@ -3123,7 +3138,7 @@
       "base_commit": "238587d5fa788785cff62cab7342fa87012137d4",
       "branch": "main",
       "worktree": ".",
-      "finished_at": null,
+      "finished_at": "2026-12-27T02:59:53.946180+00:00",
       "owner": "/root",
       "started_at": "2026-12-27T02:55:59.178273+00:00",
       "heartbeat_at": "2026-12-27T02:57:54.529054+00:00",

@@ -1,5 +1,15 @@
 # PARTIAL / BLOCKED
 
+## Disposable image build, December 27 UTC
+
+The [BuildKit rehearsal](../.github/workflows/build-fixture.yml) builds a static Go test executable on two fresh Linux amd64 runners. The executable uses no application packages beyond Go's standard library. The Dockerfile copies it and both license texts into an empty filesystem. The fixture uses UID and GID 65532, no capabilities, no new privileges, no network, a read-only root and bounded memory and processes. It requires a successful normal invocation and exit 64 for bad input. Syft checks the local Docker archive for Go standard library coverage and emits SPDX and CycloneDX. The scanner download requires network access on the host. The test uses the hosted Docker daemon and a version check on the installed Go compiler. It cannot attest to builder isolation or supply-chain provenance.
+
+The [initial attempt](https://github.com/0basedHuman/opensecure-images/actions/runs/52047381493) passed runtime and inventory tests but produced two different image IDs. [Normalizing input timestamps](https://github.com/0basedHuman/opensecure-images/actions/runs/52047482746) matched the executable layer. The second layer still differed despite identical license bytes. Commit b6ab0a5 moved both license files to the existing root to avoid an implicit directory creation.
+
+The [final run](https://github.com/0basedHuman/opensecure-images/actions/runs/52047595512) produced identical local image IDs on both runners, `sha256:8b02af54b01712a2b2a5850c2a723eca5fa3ba32559befc08c73462c04e5291b`. Both runtime checks passed on each runner. The separately generated SBOM files had different hashes. No byte-identical SBOM claim is made.
+
+The fixture is excluded from the product catalog and removed after testing. It exercises Docker Buildx independently of the qualified product adapter. It supplies no product qualification, vulnerability remediation, distribution rights or release approval. A local Docker image ID cannot be used as a registry manifest digest.
+
 ## Community terms and public evidence, December 27 UTC
 
 The maintainer authorized [Apache-2.0](../LICENSE) for original project code under their control and best-effort community maintenance. Third-party obligations remain open. [Six public package SBOMs](sboms/README.md) cover 3,672 historical upstream records. The coordinator verified source hashes, reproduced the exports and checked each against the CycloneDX 1.6 JSON schema. These files do not authorize image distribution or satisfy release attestation requirements.
