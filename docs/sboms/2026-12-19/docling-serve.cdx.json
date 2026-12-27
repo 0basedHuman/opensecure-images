@@ -1,0 +1,5590 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "container",
+      "name": "quay.io/docling-project/docling-serve-cpu:v1.43.0",
+      "version": "sha256:ae7f6a2846b5206652ec18c3a922865c7225a3b2ba50c9940870f9e9ae27abfc",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae7f6a2846b5206652ec18c3a922865c7225a3b2ba50c9940870f9e9ae27abfc"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "opensecure:scope",
+        "value": "historical upstream only"
+      },
+      {
+        "name": "opensecure:platform",
+        "value": "linux/amd64"
+      },
+      {
+        "name": "opensecure:source:sha256",
+        "value": "24aed620e8a9c780bbd712e1f86f6d8f53b5354a78b1b061dd127477258a6c88"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "package-1",
+      "name": "@jupyter-widgets/jupyterlab-manager",
+      "version": "5.0.16",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-2",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-3",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-4",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-5",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-6",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-7",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-8",
+      "name": "accelerate",
+      "version": "1.16.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-9",
+      "name": "accurate",
+      "version": "UNKNOWN",
+      "type": "machine-learning-model",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "model"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-10",
+      "name": "agent-detector",
+      "version": "2.0.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-11",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-12",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-13",
+      "name": "aiohttp",
+      "version": "3.14.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-14",
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-15",
+      "name": "aiohttp-cors",
+      "version": "0.8.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-16",
+      "name": "aiohttp-retry",
+      "version": "2.9.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-17",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-18",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-19",
+      "name": "alternatives",
+      "version": "1.30-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-20",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-21",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-22",
+      "name": "anyio",
+      "version": "4.16.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-23",
+      "name": "asgiref",
+      "version": "3.13.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-24",
+      "name": "asttokens",
+      "version": "3.0.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-25",
+      "name": "attrs",
+      "version": "26.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-26",
+      "name": "attrs",
+      "version": "26.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-27",
+      "name": "audit-libs",
+      "version": "4.2.1-3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-28",
+      "name": "autocommand",
+      "version": "2.2.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-29",
+      "name": "av",
+      "version": "19.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-30",
+      "name": "azure-core",
+      "version": "1.41.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-31",
+      "name": "azure-storage-blob",
+      "version": "12.31.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-32",
+      "name": "backports-tarfile",
+      "version": "1.2.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-33",
+      "name": "basesystem",
+      "version": "11-22.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-34",
+      "name": "bash",
+      "version": "5.2.26-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-35",
+      "name": "bcrypt",
+      "version": "5.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-36",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-37",
+      "name": "boto3",
+      "version": "1.44.23",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-38",
+      "name": "botocore",
+      "version": "1.44.23",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-39",
+      "name": "bzip2-libs",
+      "version": "1.0.8-25.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-40",
+      "name": "ca-certificates",
+      "version": "2026.2.92_v9.0.319-100.3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-41",
+      "name": "centos-gpg-keys",
+      "version": "10.0-23.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-42",
+      "name": "centos-stream-release",
+      "version": "10.0-23.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-43",
+      "name": "centos-stream-repos",
+      "version": "10.0-23.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-44",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-45",
+      "name": "cffi",
+      "version": "2.1.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-46",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-47",
+      "name": "cli",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-48",
+      "name": "cli-32",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-49",
+      "name": "cli-64",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-50",
+      "name": "cli-arm64",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-51",
+      "name": "click",
+      "version": "8.5.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-52",
+      "name": "codeflare-sdk",
+      "version": "0.40.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-53",
+      "name": "colorama",
+      "version": "0.4.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-54",
+      "name": "colorful",
+      "version": "0.5.8",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-55",
+      "name": "colorlog",
+      "version": "6.12.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-56",
+      "name": "comm",
+      "version": "0.2.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-57",
+      "name": "commons-io",
+      "version": "2.14.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-58",
+      "name": "commons-lang3",
+      "version": "3.18.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-59",
+      "name": "coreutils-single",
+      "version": "9.5-14.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-60",
+      "name": "croniter",
+      "version": "7.0.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-61",
+      "name": "crypto-policies",
+      "version": "20260811-1.git4dcd294.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-62",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-63",
+      "name": "curl",
+      "version": "8.12.1-9.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-64",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-65",
+      "name": "dejavu-sans-fonts",
+      "version": "2.37-25.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-66",
+      "name": "detect-installer",
+      "version": "0.2.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-67",
+      "name": "dill",
+      "version": "0.4.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-68",
+      "name": "distlib",
+      "version": "0.4.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-69",
+      "name": "dnf-data",
+      "version": "4.20.0-29.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-70",
+      "name": "dnspython",
+      "version": "2.9.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-71",
+      "name": "doclang",
+      "version": "0.11.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-72",
+      "name": "docling-core",
+      "version": "2.110.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-73",
+      "name": "docling-ibm-models",
+      "version": "4.0.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-74",
+      "name": "docling-jobkit",
+      "version": "3.11.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-75",
+      "name": "docling-mcp",
+      "version": "3.5.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-76",
+      "name": "docling-parse",
+      "version": "7.29.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-77",
+      "name": "docling-project--docling-layout-heron",
+      "version": "UNKNOWN",
+      "type": "machine-learning-model",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "model"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-78",
+      "name": "docling-serve",
+      "version": "1.43.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-79",
+      "name": "docling-serve",
+      "version": "1.43.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-80",
+      "name": "docling-slim",
+      "version": "2.159.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-81",
+      "name": "durationpy",
+      "version": "0.12",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-82",
+      "name": "easyocr",
+      "version": "1.7.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-83",
+      "name": "efficientnet-b0",
+      "version": "UNKNOWN",
+      "type": "machine-learning-model",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "model"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-84",
+      "name": "einops",
+      "version": "0.8.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-85",
+      "name": "elfutils-libelf",
+      "version": "0.197-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-86",
+      "name": "email-validator",
+      "version": "2.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-87",
+      "name": "error_prone_annotations",
+      "version": "2.27.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-88",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-89",
+      "name": "executing",
+      "version": "2.2.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-90",
+      "name": "expat",
+      "version": "2.7.3-4.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-91",
+      "name": "failureaccess",
+      "version": "1.0.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-92",
+      "name": "faker",
+      "version": "40.69.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-93",
+      "name": "fast",
+      "version": "UNKNOWN",
+      "type": "machine-learning-model",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "model"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-94",
+      "name": "fastapi",
+      "version": "0.168.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-95",
+      "name": "fastapi-cli",
+      "version": "0.0.34",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-96",
+      "name": "fastapi-cloud-cli",
+      "version": "0.29.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-97",
+      "name": "fastar",
+      "version": "0.12.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-98",
+      "name": "ffmpeg",
+      "version": "9.0.2",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-99",
+      "name": "ffmpeg",
+      "version": "9.1",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-100",
+      "name": "filelock",
+      "version": "4.5.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-101",
+      "name": "filesystem",
+      "version": "3.18-17.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-102",
+      "name": "filetype",
+      "version": "1.2.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-103",
+      "name": "findutils",
+      "version": "1:4.10.0-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-104",
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-105",
+      "name": "fonts-filesystem",
+      "version": "1:2.0.5-18.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-106",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-107",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-108",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-109",
+      "name": "fst",
+      "version": "2.57",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-110",
+      "name": "ftfy",
+      "version": "6.3.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-111",
+      "name": "gawk",
+      "version": "5.3.0-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-112",
+      "name": "gdbm-libs",
+      "version": "1:1.26-15.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-113",
+      "name": "giflib",
+      "version": "5.2.1-25.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-114",
+      "name": "glib2",
+      "version": "2.80.4-22.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-115",
+      "name": "glibc",
+      "version": "2.39-148.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-116",
+      "name": "glibc-common",
+      "version": "2.39-148.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-117",
+      "name": "glibc-langpack-en",
+      "version": "2.39-148.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-118",
+      "name": "glibc-minimal-langpack",
+      "version": "2.39-148.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-119",
+      "name": "gmp",
+      "version": "1:6.2.1-12.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-120",
+      "name": "gnutls",
+      "version": "3.8.10-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-121",
+      "name": "gobject-introspection",
+      "version": "1.79.1-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-122",
+      "name": "google-api-core",
+      "version": "2.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-123",
+      "name": "google-api-python-client",
+      "version": "2.204.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-124",
+      "name": "google-auth",
+      "version": "2.63.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-125",
+      "name": "google-auth-httplib2",
+      "version": "0.4.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-126",
+      "name": "google-auth-oauthlib",
+      "version": "1.5.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-127",
+      "name": "google-cloud-core",
+      "version": "2.9.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-128",
+      "name": "google-cloud-storage",
+      "version": "3.18.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-129",
+      "name": "google-crc32c",
+      "version": "1.9.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-130",
+      "name": "google-resumable-media",
+      "version": "2.11.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-131",
+      "name": "googleapis-common-protos",
+      "version": "1.76.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-132",
+      "name": "grep",
+      "version": "3.11-11.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-133",
+      "name": "grpcio",
+      "version": "1.86.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-134",
+      "name": "gson",
+      "version": "2.11.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-135",
+      "name": "guava",
+      "version": "32.0.1-jre",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-136",
+      "name": "gui",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-137",
+      "name": "gui-32",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-138",
+      "name": "gui-64",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-139",
+      "name": "gui-arm64",
+      "version": "UNKNOWN",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-140",
+      "name": "h11",
+      "version": "0.16.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-141",
+      "name": "haproxy",
+      "version": "2.8.25",
+      "type": "application",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-142",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-143",
+      "name": "hiredis",
+      "version": "3.5.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-144",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-145",
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-146",
+      "name": "httpcore5",
+      "version": "5.0.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-147",
+      "name": "httplib2",
+      "version": "0.32.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-148",
+      "name": "httptools",
+      "version": "0.9.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-149",
+      "name": "httpx",
+      "version": "0.29.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-150",
+      "name": "httpx2",
+      "version": "2.18.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-151",
+      "name": "huggingface-hub",
+      "version": "2.7.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-152",
+      "name": "hwdata",
+      "version": "0.379-10.10.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-153",
+      "name": "idna",
+      "version": "3.15",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-154",
+      "name": "idna",
+      "version": "3.22",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-155",
+      "name": "imageio",
+      "version": "2.38.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-156",
+      "name": "importlib-metadata",
+      "version": "8.7.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-157",
+      "name": "invoke",
+      "version": "2.2.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-158",
+      "name": "ipython",
+      "version": "9.19.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-159",
+      "name": "ipython-pygments-lexers",
+      "version": "1.2.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-160",
+      "name": "ipywidgets",
+      "version": "8.1.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-161",
+      "name": "isodate",
+      "version": "0.7.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-162",
+      "name": "istack-commons-runtime",
+      "version": "3.0.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-163",
+      "name": "j2objc-annotations",
+      "version": "2.8",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-164",
+      "name": "jackson-annotations",
+      "version": "2.18.8",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-165",
+      "name": "jackson-core",
+      "version": "2.18.8",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-166",
+      "name": "jackson-databind",
+      "version": "2.18.8",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-167",
+      "name": "jaraco-context",
+      "version": "6.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-168",
+      "name": "jaraco-functools",
+      "version": "4.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-169",
+      "name": "jaraco-text",
+      "version": "4.0.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-170",
+      "name": "javassist",
+      "version": "3.21.0-GA",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-171",
+      "name": "jaxb-api",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-172",
+      "name": "jaxb-core",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-173",
+      "name": "jaxb-core",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-174",
+      "name": "jaxb-impl",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-175",
+      "name": "jaxb-runtime",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-176",
+      "name": "jbigkit-libs",
+      "version": "2.1-31.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-177",
+      "name": "jedi",
+      "version": "0.20.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-178",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-179",
+      "name": "jmespath",
+      "version": "1.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-180",
+      "name": "joda-time",
+      "version": "2.10.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-181",
+      "name": "jopt-simple",
+      "version": "5.0.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-182",
+      "name": "jquery",
+      "version": "3.5.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-183",
+      "name": "json-c",
+      "version": "0.18-3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-184",
+      "name": "jsonref",
+      "version": "1.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-185",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-186",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-187",
+      "name": "jsr305",
+      "version": "3.0.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-188",
+      "name": "jupyterlab-widgets",
+      "version": "3.0.17",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-189",
+      "name": "kernels",
+      "version": "0.19.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-190",
+      "name": "keyutils-libs",
+      "version": "1.6.3-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-191",
+      "name": "krb5-libs",
+      "version": "1.22.3-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-192",
+      "name": "kube-authkit",
+      "version": "0.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-193",
+      "name": "kubernetes",
+      "version": "37.0.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-194",
+      "name": "langcodes",
+      "version": "3.5.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-195",
+      "name": "latex2mathml",
+      "version": "3.81.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-196",
+      "name": "lazy-loader",
+      "version": "0.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-197",
+      "name": "leptonica",
+      "version": "1.84.1-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-198",
+      "name": "libX11",
+      "version": "1.8.13-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-199",
+      "name": "libX11-common",
+      "version": "1.8.13-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-200",
+      "name": "libX11-xcb",
+      "version": "1.8.13-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-201",
+      "name": "libXau",
+      "version": "1.0.11-8.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-202",
+      "name": "libXext",
+      "version": "1.3.6-3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-203",
+      "name": "libXxf86vm",
+      "version": "1.1.5-8.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-204",
+      "name": "libacl",
+      "version": "2.4.0-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-205",
+      "name": "libarchive",
+      "version": "3.7.7-11.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-206",
+      "name": "libatomic",
+      "version": "14.4.1-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-207",
+      "name": "libattr",
+      "version": "2.6.0-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-208",
+      "name": "libblkid",
+      "version": "2.40.2-23.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-209",
+      "name": "libcap",
+      "version": "2.69-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-210",
+      "name": "libcap-ng",
+      "version": "0.9.3-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-211",
+      "name": "libcom_err",
+      "version": "1.47.1-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-212",
+      "name": "libcurl-minimal",
+      "version": "8.12.1-9.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-213",
+      "name": "libdnf",
+      "version": "0.73.1-17.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-214",
+      "name": "libdrm",
+      "version": "2.4.134-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-215",
+      "name": "libeconf",
+      "version": "0.6.2-4.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-216",
+      "name": "libedit",
+      "version": "3.1-52.20230828cvs.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-217",
+      "name": "libffi",
+      "version": "3.4.4-10.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-218",
+      "name": "libgcc",
+      "version": "14.4.1-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-219",
+      "name": "libglvnd",
+      "version": "1:1.7.0-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-220",
+      "name": "libglvnd-glx",
+      "version": "1:1.7.0-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-221",
+      "name": "libidn2",
+      "version": "2.3.7-3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-222",
+      "name": "libjpeg-turbo",
+      "version": "3.0.2-4.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-223",
+      "name": "liblerc",
+      "version": "4.0.0-8.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-224",
+      "name": "libmodulemd",
+      "version": "2.15.0-13.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-225",
+      "name": "libmount",
+      "version": "2.40.2-23.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-226",
+      "name": "libnghttp2",
+      "version": "1.68.0-6.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-227",
+      "name": "libpciaccess",
+      "version": "0.16-16.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-228",
+      "name": "libpeas1",
+      "version": "1.36.0-8.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-229",
+      "name": "libphonenumber",
+      "version": "8.11.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-230",
+      "name": "libpng",
+      "version": "2:1.6.40-13.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-231",
+      "name": "librepo",
+      "version": "1.19.0-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-232",
+      "name": "libselinux",
+      "version": "3.11-3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-233",
+      "name": "libsepol",
+      "version": "3.11-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-234",
+      "name": "libsmartcols",
+      "version": "2.40.2-23.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-235",
+      "name": "libsolv",
+      "version": "0.7.33-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-236",
+      "name": "libstdc++",
+      "version": "14.4.1-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-237",
+      "name": "libtasn1",
+      "version": "4.20.0-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-238",
+      "name": "libtiff",
+      "version": "4.6.0-11.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-239",
+      "name": "libunistring",
+      "version": "1.1-10.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-240",
+      "name": "libuuid",
+      "version": "2.40.2-23.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-241",
+      "name": "libverto",
+      "version": "0.3.2-10.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-242",
+      "name": "libwebp",
+      "version": "1.3.2-10.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-243",
+      "name": "libxcb",
+      "version": "1.17.0-3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-244",
+      "name": "libxml2",
+      "version": "2.12.5-16.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-245",
+      "name": "libxshmfence",
+      "version": "1.3.2-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-246",
+      "name": "libyaml",
+      "version": "0.2.5-16.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-247",
+      "name": "libzstd",
+      "version": "1.5.5-9.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-248",
+      "name": "listenablefuture",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-249",
+      "name": "llvm-filesystem",
+      "version": "23.1.3-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-250",
+      "name": "llvm-libs",
+      "version": "23.1.3-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-251",
+      "name": "log4j-api",
+      "version": "2.25.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-252",
+      "name": "log4j-core",
+      "version": "2.25.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-253",
+      "name": "log4j-slf4j-impl",
+      "version": "2.25.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-254",
+      "name": "lua-libs",
+      "version": "5.4.8-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-255",
+      "name": "lxml",
+      "version": "6.2.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-256",
+      "name": "lz4-libs",
+      "version": "1.9.4-8.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-257",
+      "name": "mail-parser",
+      "version": "4.15.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-258",
+      "name": "mailapi",
+      "version": "1.6.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-259",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-260",
+      "name": "marko",
+      "version": "2.2.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-261",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-262",
+      "name": "matplotlib-inline",
+      "version": "0.2.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-263",
+      "name": "mcp",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-264",
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-265",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-266",
+      "name": "mesa-dri-drivers",
+      "version": "26.3.1-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-267",
+      "name": "mesa-filesystem",
+      "version": "26.3.1-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-268",
+      "name": "mesa-libGL",
+      "version": "26.3.1-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-269",
+      "name": "mesa-libgbm",
+      "version": "26.3.1-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-270",
+      "name": "microdnf",
+      "version": "3.10.1-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-271",
+      "name": "ml-dtypes",
+      "version": "0.5.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-272",
+      "name": "mmh3",
+      "version": "5.3.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-273",
+      "name": "more-itertools",
+      "version": "10.8.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-274",
+      "name": "mpdecimal",
+      "version": "2.5.1-12.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-275",
+      "name": "mpfr",
+      "version": "4.2.1-8.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-276",
+      "name": "mpire",
+      "version": "2.10.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-277",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-278",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-279",
+      "name": "multidict",
+      "version": "6.7.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-280",
+      "name": "multidict",
+      "version": "7.2.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-281",
+      "name": "multiprocess",
+      "version": "0.70.19",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-282",
+      "name": "ncurses-base",
+      "version": "6.4-15.20240127.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-283",
+      "name": "ncurses-libs",
+      "version": "6.4-15.20240127.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-284",
+      "name": "networkx",
+      "version": "3.7",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-285",
+      "name": "ninja",
+      "version": "1.13.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-286",
+      "name": "nss_wrapper-libs",
+      "version": "1.1.15-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-287",
+      "name": "numpy",
+      "version": "2.5.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-288",
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-289",
+      "name": "odfdo",
+      "version": "3.28.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-290",
+      "name": "olefile",
+      "version": "0.47",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-291",
+      "name": "omegaconf",
+      "version": "2.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-292",
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-293",
+      "name": "open-clip-torch",
+      "version": "3.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-294",
+      "name": "opencensus",
+      "version": "0.11.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-295",
+      "name": "opencensus-context",
+      "version": "0.1.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-296",
+      "name": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-297",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-298",
+      "name": "openshift-client",
+      "version": "1.0.18",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-299",
+      "name": "openssl-fips-provider",
+      "version": "1:3.5.9-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-300",
+      "name": "openssl-libs",
+      "version": "1:3.5.9-2.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-301",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-302",
+      "name": "opentelemetry-exporter-http-transport",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-303",
+      "name": "opentelemetry-exporter-otlp",
+      "version": "1.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-304",
+      "name": "opentelemetry-exporter-otlp-common",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-305",
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-306",
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "version": "1.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-307",
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "version": "1.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-308",
+      "name": "opentelemetry-exporter-prometheus",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-309",
+      "name": "opentelemetry-instrumentation",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-310",
+      "name": "opentelemetry-instrumentation-asgi",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-311",
+      "name": "opentelemetry-instrumentation-fastapi",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-312",
+      "name": "opentelemetry-proto",
+      "version": "1.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-313",
+      "name": "opentelemetry-sdk",
+      "version": "1.46.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-314",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-315",
+      "name": "opentelemetry-util-http",
+      "version": "0.67b1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-316",
+      "name": "p11-kit",
+      "version": "0.26.6-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-317",
+      "name": "p11-kit-trust",
+      "version": "0.26.6-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-318",
+      "name": "packaging",
+      "version": "26.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-319",
+      "name": "packaging",
+      "version": "26.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-320",
+      "name": "pam-libs",
+      "version": "1.6.1-11.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-321",
+      "name": "pandas",
+      "version": "2.3.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-322",
+      "name": "paramiko",
+      "version": "5.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-323",
+      "name": "parso",
+      "version": "0.8.8",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-324",
+      "name": "pcre2",
+      "version": "10.44-1.4.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-325",
+      "name": "pcre2-syntax",
+      "version": "10.44-1.4.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-326",
+      "name": "peft",
+      "version": "0.22.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-327",
+      "name": "pexpect",
+      "version": "4.9.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-328",
+      "name": "pillow",
+      "version": "13.0.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-329",
+      "name": "pip",
+      "version": "25.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-330",
+      "name": "platformdirs",
+      "version": "4.14.10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-331",
+      "name": "platformdirs",
+      "version": "4.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-332",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-333",
+      "name": "polyfactory",
+      "version": "3.5.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-334",
+      "name": "popt",
+      "version": "1.19-9.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-335",
+      "name": "prometheus-client",
+      "version": "0.26.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-336",
+      "name": "prompt-toolkit",
+      "version": "3.0.53",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-337",
+      "name": "propcache",
+      "version": "0.5.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-338",
+      "name": "propcache",
+      "version": "0.5.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-339",
+      "name": "proto-plus",
+      "version": "1.29.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-340",
+      "name": "protobuf",
+      "version": "6.33.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-341",
+      "name": "psutil",
+      "version": "7.2.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-342",
+      "name": "psutil",
+      "version": "7.2.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-343",
+      "name": "ptyprocess",
+      "version": "0.7.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-344",
+      "name": "pure-eval",
+      "version": "0.2.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-345",
+      "name": "py-spy",
+      "version": "0.4.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-346",
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-347",
+      "name": "pyasn1",
+      "version": "0.6.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-348",
+      "name": "pyasn1-modules",
+      "version": "0.4.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-349",
+      "name": "pyclipper",
+      "version": "1.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-350",
+      "name": "pycparser",
+      "version": "3.12",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-351",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-352",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-353",
+      "name": "pydantic-extra-types",
+      "version": "2.11.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-354",
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-355",
+      "name": "pygments",
+      "version": "2.21.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-356",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-357",
+      "name": "pylatexenc",
+      "version": "2.11",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-358",
+      "name": "pynacl",
+      "version": "1.6.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-359",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-360",
+      "name": "pypdfium2",
+      "version": "5.15.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-361",
+      "name": "python-bidi",
+      "version": "0.6.12",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-362",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-363",
+      "name": "python-discovery",
+      "version": "1.9.12",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-364",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-365",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-366",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-367",
+      "name": "python-oxmsg",
+      "version": "0.0.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-368",
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-369",
+      "name": "python-rapidjson",
+      "version": "1.26",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-370",
+      "name": "python3.14",
+      "version": "3.14.10-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-371",
+      "name": "python3.14-libs",
+      "version": "3.14.10-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-372",
+      "name": "python3.14-pip-wheel",
+      "version": "25.2-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-373",
+      "name": "pytz",
+      "version": "2026.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-374",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-375",
+      "name": "qwen-vl-utils",
+      "version": "0.0.14",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-376",
+      "name": "rapidocr",
+      "version": "3.10.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-377",
+      "name": "ray",
+      "version": "2.58.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-378",
+      "name": "ray-haproxy",
+      "version": "2.8.25",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-379",
+      "name": "ray_dist",
+      "version": "UNKNOWN",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-380",
+      "name": "readline",
+      "version": "8.2-11.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-381",
+      "name": "redis",
+      "version": "7.4.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-382",
+      "name": "referencing",
+      "version": "0.37.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-383",
+      "name": "regex",
+      "version": "2026.12.10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-384",
+      "name": "requests",
+      "version": "2.34.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-385",
+      "name": "requests-oauthlib",
+      "version": "2.0.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-386",
+      "name": "rich",
+      "version": "14.3.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-387",
+      "name": "rich-toolkit",
+      "version": "0.20.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-388",
+      "name": "rignore",
+      "version": "0.8.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-389",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-390",
+      "name": "rpm",
+      "version": "4.19.1.1-30.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-391",
+      "name": "rpm-libs",
+      "version": "4.19.1.1-30.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-392",
+      "name": "rpm-sequoia",
+      "version": "1.10.2.3-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-393",
+      "name": "rq",
+      "version": "2.12.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-394",
+      "name": "rtree",
+      "version": "1.4.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-395",
+      "name": "s3transfer",
+      "version": "0.19.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-396",
+      "name": "safetensors",
+      "version": "0.8.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-397",
+      "name": "scalar-fastapi",
+      "version": "1.14.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-398",
+      "name": "scikit-image",
+      "version": "0.26.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-399",
+      "name": "scipy",
+      "version": "1.18.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-400",
+      "name": "sed",
+      "version": "4.9-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-401",
+      "name": "semchunk",
+      "version": "3.2.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-402",
+      "name": "sentry-sdk",
+      "version": "3.1.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-403",
+      "name": "setup",
+      "version": "2.14.5-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-404",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-405",
+      "name": "shapely",
+      "version": "2.2.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-406",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-407",
+      "name": "six",
+      "version": "1.17.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-408",
+      "name": "slf4j-api",
+      "version": "1.7.36",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-409",
+      "name": "smart-open",
+      "version": "10.0.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-410",
+      "name": "soupsieve",
+      "version": "4.1.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-411",
+      "name": "spirv-tools-libs",
+      "version": "2026.1-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-412",
+      "name": "sqlite-libs",
+      "version": "3.46.1-7.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-413",
+      "name": "sse-starlette",
+      "version": "3.8.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-414",
+      "name": "stack-data",
+      "version": "0.6.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-415",
+      "name": "starlette",
+      "version": "1.10.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-416",
+      "name": "sympy",
+      "version": "1.14.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-417",
+      "name": "tabulate",
+      "version": "0.10.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-418",
+      "name": "tesseract",
+      "version": "5.3.4-11.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-419",
+      "name": "tesseract-langpack-eng",
+      "version": "4.1.0-9.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-420",
+      "name": "tesseract-osd",
+      "version": "4.1.0-9.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-421",
+      "name": "tesseract-tessdata-doc",
+      "version": "4.1.0-9.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-422",
+      "name": "tesserocr",
+      "version": "2.13.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-423",
+      "name": "tifffile",
+      "version": "2026.12.12",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-424",
+      "name": "timm",
+      "version": "1.0.32",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-425",
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-426",
+      "name": "tomli",
+      "version": "2.4.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-427",
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-428",
+      "name": "torch",
+      "version": "2.15.0+cpu",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-429",
+      "name": "torchvision",
+      "version": "0.29.2+cpu",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-430",
+      "name": "tqdm",
+      "version": "4.70.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-431",
+      "name": "traitlets",
+      "version": "5.16.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-432",
+      "name": "transformers",
+      "version": "5.27.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-433",
+      "name": "tree-sitter",
+      "version": "0.26.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-434",
+      "name": "tree-sitter-c",
+      "version": "0.24.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-435",
+      "name": "tree-sitter-javascript",
+      "version": "0.25.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-436",
+      "name": "tree-sitter-python",
+      "version": "0.25.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-437",
+      "name": "tree-sitter-typescript",
+      "version": "0.23.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-438",
+      "name": "tritonclient",
+      "version": "2.75.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-439",
+      "name": "truststore",
+      "version": "0.10.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-440",
+      "name": "txw2",
+      "version": "2.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "java-archive"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-441",
+      "name": "typer",
+      "version": "0.27.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-442",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-443",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-444",
+      "name": "tzdata",
+      "version": "2026.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-445",
+      "name": "tzdata",
+      "version": "2026f-1.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-446",
+      "name": "uritemplate",
+      "version": "4.2.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-447",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-448",
+      "name": "uvicorn",
+      "version": "0.57.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-449",
+      "name": "uvloop",
+      "version": "0.24.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-450",
+      "name": "virtualenv",
+      "version": "21.17.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-451",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-452",
+      "name": "wcwidth",
+      "version": "0.9.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-453",
+      "name": "websocket-client",
+      "version": "1.9.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-454",
+      "name": "websockets",
+      "version": "17.4",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-455",
+      "name": "wheel",
+      "version": "0.46.3",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-456",
+      "name": "widgetsnbextension",
+      "version": "4.0.16",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-457",
+      "name": "wrapt",
+      "version": "2.5.2",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-458",
+      "name": "xlsxwriter",
+      "version": "3.3.6",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-459",
+      "name": "xz-libs",
+      "version": "1:5.6.2-5.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-460",
+      "name": "yarl",
+      "version": "1.24.5",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-461",
+      "name": "yarl",
+      "version": "1.25.1",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-462",
+      "name": "zipp",
+      "version": "3.23.0",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        }
+      ]
+    },
+    {
+      "bom-ref": "package-463",
+      "name": "zlib-ng-compat",
+      "version": "2.2.3-3.el10",
+      "type": "library",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "rpm"
+        }
+      ]
+    }
+  ]
+}

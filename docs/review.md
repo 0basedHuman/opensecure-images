@@ -45,7 +45,7 @@ Native workers reviewed other authors' scopes at a69946a by reading Git objects.
 | High, Release | Index platform conflict and interrupted copies. | 7482bd7 and tests/test_transport.py reject substitution and exercise partial readback, replay and rollback. Only a local rehearsal. Registry copy, evidence upload, revocation and reconciliation remain untested. |
 | Blocking, SRE | The public remote is verified. Main is unprotected and lacks required checks, a protected signer and consumer pull evidence. | Workflows have read-only permissions. The anonymous client in tools/consumer.py uses a proposed workflow identity. Verify OIDC, independent build provenance, attestations, public artifacts and schedule history before advertising anything. |
 | Blocking, AI and GPU | Selected CPU fixtures are pinned. No approved accelerator runner exists. | Require licensed pinned fixtures and native CPU inference. For GPU require an approved ephemeral runner, redistribution review, driver and ABI evidence, numerical computation and real model outputs. No GPU dispatch enabled. |
-| Blocking, Compliance | No approved license for project distribution, no complete package review or validated crypto boundary. | Keep GPU and FIPS variants disabled. Resolve source obligations and review exact module, certificate, operating environment and application crypto paths with an expert before claims. |
+| Blocking, Compliance | Apache-2.0 adopted for original code. Package review and validated crypto boundary remain open. | Keep GPU and FIPS variants disabled. Resolve source obligations and review exact module, certificate, operating environment and application crypto paths with an expert before claims. |
 
 ## Preliminary package and crypto inventory
 

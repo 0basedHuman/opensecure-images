@@ -1,5 +1,9 @@
 # PARTIAL / BLOCKED
 
+## Community terms and public evidence, December 27 UTC
+
+The maintainer authorized [Apache-2.0](../LICENSE) for original project code under their control and best-effort community maintenance. Third-party obligations remain open. [Six public package SBOMs](sboms/README.md) cover 3,672 historical upstream records. The coordinator verified source hashes, reproduced the exports and checked each against the CycloneDX 1.6 JSON schema. These files do not authorize image distribution or satisfy release attestation requirements.
+
 ## Public repository, 2026-12-19 UTC
 
 The owner authenticated as 0basedHuman. The coordinator created [0basedHuman/opensecure-images](https://github.com/0basedHuman/opensecure-images) as a public empty repository and pushed [364c9c4](https://github.com/0basedHuman/opensecure-images/commit/364c9c44aeca28404d47fcd4fa4632c231cba5ab) to main. The bootstrap used a direct push without a PR. The branch API reported main unprotected, no repository rulesets were listed, the Actions default token was read-only and no protected environment was observed. No protections or billing settings were changed. Treat the missing release controls as blocking.
@@ -73,7 +77,7 @@ The [Coder notice investigation](research/coder-rights.md#file-evidence-recovere
 
 ## External decisions and recovery
 
-* The maintainer and an independent licensing reviewer need to confirm the proposed project license and review the exact inputs, notices and source delivery in [the Coder assessment](research/coder-rights.md). Apache-2.0 remains a proposal. Supply evidence of an unmet workspace need or a significant improvement over accessible equivalents. Reassess each family independently.
+* The maintainer and an independent licensing reviewer need to review the exact inputs, notices and source delivery in [the Coder assessment](research/coder-rights.md). Apache-2.0 covers original project code only. Supply evidence of an unmet workspace need or a significant improvement over accessible equivalents. Reassess each family independently.
 * A repository administrator needs to provision protected review of main, require Verify code and catalog, designate an independent reviewer and review the protected release environment and signer identity. The coordinator did not change these settings. The release workflow and adapters still need implementation and negative tests before publication.
 * For Xinference, authorize an isolated disposable account lifecycle and review credential handling before implementing the authenticated test. Never use GitHub or release credentials. After review, run `gh workflow run service-smoke.yml --ref main -f family=xinference` and verify launch, list, embeddings, unload and cleanup.
 * GPU and validated crypto tracks stay disabled pending the resources, rights and review listed in [the acceptance table](review.md).

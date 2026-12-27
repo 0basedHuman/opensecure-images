@@ -3018,6 +3018,72 @@
       "started_at": "2026-12-21T04:32:15.009242+00:00",
       "heartbeat_at": "2026-12-21T04:32:15.009242+00:00",
       "reason": null
+    },
+    {
+      "id": "community-distribution",
+      "role": "release",
+      "objective": "Adopt Apache-2.0 for original code, document community terms and publish sanitized historical upstream SBOMs",
+      "depends_on": [
+        "release-decision",
+        "baseline"
+      ],
+      "state": "completed",
+      "attempt": 1,
+      "evidence": [
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "docs/sboms/README.md",
+        "tests/test_public_sbom.py",
+        "6 CycloneDX 1.6 schema checks, 3672 records, offline replay, Gitleaks clean"
+      ],
+      "expected_output": "LICENSE, README and historical package SBOMs",
+      "gates": "Project terms only, upstream evidence only, no release approval",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-27T00:42:23.775362+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        },
+        {
+          "action": "complete",
+          "at": "2026-12-27T00:43:17.725474+00:00",
+          "owner": "/root",
+          "reason": "Original code under Apache-2.0. Upstream package reports only. No image rights inferred.",
+          "evidence": [
+            "LICENSE",
+            "README.md",
+            "SECURITY.md",
+            "docs/sboms/README.md",
+            "tests/test_public_sbom.py",
+            "6 CycloneDX 1.6 schema checks, 3672 records, offline replay, Gitleaks clean"
+          ]
+        }
+      ],
+      "allowed_paths": [
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "CONTRIBUTING.md",
+        "pyproject.toml",
+        "docs/STATUS.md",
+        "docs/review.md",
+        "docs/adr/003-release-governance.md",
+        "docs/sboms",
+        "tools/public_sbom.py",
+        "tests/test_public_sbom.py"
+      ],
+      "commands": "make lint test validate, CycloneDX schema and Gitleaks",
+      "base_commit": "c048d4569b7a835b60d78920933b856720511202",
+      "branch": "main",
+      "worktree": ".",
+      "finished_at": "2026-12-27T00:43:17.725474+00:00",
+      "owner": "/root",
+      "started_at": "2026-12-27T00:42:23.775362+00:00",
+      "heartbeat_at": "2026-12-27T00:42:23.775362+00:00",
+      "reason": null
     }
   ]
 }
