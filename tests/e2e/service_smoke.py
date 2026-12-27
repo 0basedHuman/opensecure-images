@@ -7,6 +7,7 @@ import math
 import os
 import platform
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -40,7 +41,7 @@ def require(condition):
         raise ValueError("invalid evidence")
 
 
-def run(*args, timeout=60):
+def run(*args, timeout=60, payload=None):
     return subprocess.run(
         args,
         env={
@@ -48,7 +49,8 @@ def run(*args, timeout=60):
             "HOME": "/nonexistent",
             "DOCKER_CONFIG": "/nonexistent",
         },
-        stdin=subprocess.DEVNULL,
+        stdin=None if payload is not None else subprocess.DEVNULL,
+        input=payload,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
         check=True,
@@ -127,6 +129,27 @@ def model_api_ready(request, family):
     return code == 200
 
 
+def bootstrap(request, log):
+    code, status = request("/v1/admin/setup/status")
+    require(
+        code == 200
+        and status.get("needs_setup") is True
+        and status.get("initialized") is False
+    )
+    tokens = set(re.findall(rb"(?m)^  Setup token: ([A-Za-z0-9_.-]{12,256})\s*$", log))
+    require(len(tokens) == 1)
+    account = {"username": "fixtureadmin", "password": "Aa9!" + secrets.token_hex(20)}
+    code, _ = request(
+        "/v1/admin/setup", dict(account, setup_token=tokens.pop().decode("ascii"))
+    )
+    require(code in (200, 201))
+    code, session = request("/token", account)
+    require(code == 200)
+    token = session["access_token"]
+    require(re.fullmatch("[a-zA-Z0-9_.=-]{16,8192}", token))
+    return token
+
+
 def check_vectors(response):
     rows = response["data"]
     require(len(rows) == 2)
@@ -199,12 +222,24 @@ def probe(family, root):
             "UVICORN_HOST=127.0.0.1",
         ]
     else:
-        args = ["xinference-local", "--host", "127.0.0.1", "--port", "9997"]
+        args = [
+            "/bin/sh",
+            "-ec",
+            'umask 077; exec "$@" >/tmp/qa-startup.log 2>&1',
+            "qa",
+            "xinference-local",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "9997",
+        ]
         flags += [
             "XINFERENCE_HOME=/tmp/xinference",
             "XINFERENCE_ENABLE_VIRTUAL_ENV=0",
             "XINFERENCE_DISABLE_METRICS=1",
         ]
+
+    bearer = None
 
     def request(endpoint, data=None, extra=(), timeout=35):
         opts = (
@@ -212,9 +247,24 @@ def probe(family, root):
             if data is not None
             else []
         )
+        payload = None
+        if family == "xinference":
+            lines = []
+            if bearer:
+                lines.append('header = "Authorization: Bearer ' + bearer + '"')
+            if data is not None:
+                lines.extend(
+                    [
+                        'header = "Content-Type: application/json"',
+                        "data = " + json.dumps(json.dumps(data)),
+                    ]
+                )
+            payload = ("\n".join(lines) + "\n").encode()
+            opts = ["--config", "-"]
         result = run(
             "docker",
             "exec",
+            "-i",
             cid,
             "curl",
             "-q",
@@ -229,6 +279,7 @@ def probe(family, root):
             *extra,
             f"http://127.0.0.1:{port}" + endpoint,
             timeout=timeout + 5,
+            payload=payload,
         )
         body, code = result.rsplit(b"\n", 1)
         print(endpoint, int(code), flush=True)
@@ -261,9 +312,15 @@ def probe(family, root):
             "--memory-swap=5g",
             "--cpus=2",
             "--pids-limit=384",
-            "--log-driver=json-file",
-            "--log-opt=max-size=1m",
-            "--log-opt=max-file=1",
+            *(
+                ["--log-driver=none"]
+                if family == "xinference"
+                else [
+                    "--log-driver=json-file",
+                    "--log-opt=max-size=1m",
+                    "--log-opt=max-file=1",
+                ]
+            ),
             "--no-healthcheck",
             "--mount",
             f"type=bind,src={root},dst=/fixture,readonly",
@@ -278,13 +335,27 @@ def probe(family, root):
             ):
                 raise ValueError("stopped")
             try:
-                if model_api_ready(request, family):
+                if family == "xinference":
+                    code, _ = request("/v1/models", timeout=2)
+                    if code == 401:
+                        break
+                    require(code in (502, 503))
+                elif model_api_ready(request, family):
                     break
             except subprocess.CalledProcessError:
                 pass
             time.sleep(2)
         else:
             raise TimeoutError()
+        if family == "xinference":
+            bearer = bootstrap(
+                request,
+                run(
+                    "docker", "exec", cid, "head", "-c", "524288", "/tmp/qa-startup.log"
+                ),
+            )
+            require(model_api_ready(request, family))
+            print("Disposable authenticated session verified", flush=True)
         inputs = ["Clear blue sky", "Piano sonata"]
         if family == "infinity":
             check_vectors(ok("/v1/embeddings", {"model": "embed", "input": inputs}))
@@ -380,7 +451,9 @@ def probe(family, root):
             if sys.exc_info()[0] is not None:
                 # Only constant labels can reach the CI log.
                 out = subprocess.run(
-                    ["docker", "logs", "--tail", "100", cid],
+                    ["docker", "exec", cid, "tail", "-100", "/tmp/qa-startup.log"]
+                    if family == "xinference"
+                    else ["docker", "logs", "--tail", "100", cid],
                     check=False,
                     timeout=15,
                     env={
@@ -408,6 +481,20 @@ def probe(family, root):
                     "not supported",
                     "failed to load",
                     "invalid model",
+                    "unexpected keyword",
+                    "multiple values",
+                    "no space",
+                    "unsupported",
+                    "not available",
+                    "not registered",
+                    "no available",
+                    "model path",
+                    "not exist",
+                    "typeerror",
+                    "valueerror",
+                    "runtimeerror",
+                    "cannot import",
+                    "missing",
                     "offline mode",
                     "unrecognized arguments",
                     "not installed",

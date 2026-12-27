@@ -3190,6 +3190,78 @@
       "started_at": "2026-12-27T02:55:59.178644+00:00",
       "heartbeat_at": "2026-12-27T02:55:59.178644+00:00",
       "reason": null
+    },
+    {
+      "id": "coder-auth",
+      "role": "qa",
+      "objective": "Test authorized isolated first-run account and authenticated operations for coder-auth",
+      "depends_on": [
+        "coder-control"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Hosted run evidence",
+      "gates": "No release, ephemeral test credentials only",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-27T03:03:25.550036+00:00",
+          "owner": "/root/platform",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "tests/e2e/control.py",
+        "tests/test_control.py"
+      ],
+      "commands": "make lint test and upstream workflow",
+      "base_commit": "ddb5a295ba08ec56cdfebecf1d8c4f583e07ce04",
+      "branch": "work/coder-auth",
+      "worktree": ".worktrees/coder-auth",
+      "finished_at": null,
+      "owner": "/root/platform",
+      "started_at": "2026-12-27T03:03:25.550036+00:00",
+      "heartbeat_at": "2026-12-27T03:03:25.550036+00:00",
+      "reason": null
+    },
+    {
+      "id": "xinference-auth",
+      "role": "qa",
+      "objective": "Test authorized isolated first-run account and authenticated operations for xinference-auth",
+      "depends_on": [
+        "baseline"
+      ],
+      "state": "running",
+      "attempt": 1,
+      "evidence": [],
+      "expected_output": "Hosted run evidence",
+      "gates": "No release, ephemeral test credentials only",
+      "history": [
+        {
+          "action": "claim",
+          "at": "2026-12-27T03:03:25.550578+00:00",
+          "owner": "/root",
+          "reason": null,
+          "evidence": []
+        }
+      ],
+      "allowed_paths": [
+        "tests/e2e/service_smoke.py",
+        "tests/test_service_smoke.py",
+        "docs/research/service-fixtures.md",
+        "docs/STATUS.md"
+      ],
+      "commands": "make lint test and upstream workflow",
+      "base_commit": "ddb5a295ba08ec56cdfebecf1d8c4f583e07ce04",
+      "branch": "main",
+      "worktree": ".",
+      "finished_at": null,
+      "owner": "/root",
+      "started_at": "2026-12-27T03:03:25.550578+00:00",
+      "heartbeat_at": "2026-12-27T03:03:25.550578+00:00",
+      "reason": null
     }
   ]
 }
